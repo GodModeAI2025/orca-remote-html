@@ -1,0 +1,404 @@
+{
+  "name": "bedienung",
+  "engine": "firefox",
+  "version": "162.0.1",
+  "viewport": {
+    "width": 1376,
+    "height": 896
+  },
+  "sha256": "078c0736782b43342fe8a78228c154522baeefc5af70240fd237fb8815cd854b",
+  "checks": [
+    {
+      "title": "Kein Seitenüberlauf · Start",
+      "ok": true
+    },
+    {
+      "title": "GitHub-Ziel des privaten Projekts, ohne Referer",
+      "ok": true
+    },
+    {
+      "title": "Lokaler Browsercheck",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Browser",
+      "ok": true
+    },
+    {
+      "title": "Verbindungshilfe verfügbar",
+      "ok": true
+    },
+    {
+      "title": "WSS-Hinweis sichtbar",
+      "ok": true
+    },
+    {
+      "title": "Datenschutz und Lizenzen",
+      "ok": true
+    },
+    {
+      "title": "Alle 11 Lizenztexte lokal",
+      "ok": true
+    },
+    {
+      "title": "Orca-Lizenz einsehbar",
+      "ok": true
+    },
+    {
+      "title": "Ungültiger Zugangslink blockiert",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Abweisung",
+      "ok": true
+    },
+    {
+      "title": "Zugangsfeld nach Schließen aus dem Dokument entfernt",
+      "ok": true
+    },
+    {
+      "title": "Offline-Demo gestartet",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Uebersicht",
+      "ok": true
+    },
+    {
+      "title": "Suche ohne falsche Treffer",
+      "ok": true
+    },
+    {
+      "title": "Nur angeheftetes Projekt angezeigt",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Projekt",
+      "ok": true
+    },
+    {
+      "title": "Steuerung nicht ohne Bestätigung freigegeben",
+      "ok": true
+    },
+    {
+      "title": "Projektmetadaten geändert",
+      "ok": true
+    },
+    {
+      "title": "Fremdtext ist kein HTML",
+      "ok": true
+    },
+    {
+      "title": "Zeilenvergleich",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Git",
+      "ok": true
+    },
+    {
+      "title": "Diff geschlossen",
+      "ok": true
+    },
+    {
+      "title": "Entwurf bei Navigation behalten",
+      "ok": true
+    },
+    {
+      "title": "Datei nach Abbruch weiter editierbar",
+      "ok": true
+    },
+    {
+      "title": "Text gespeichert",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Chats",
+      "ok": true
+    },
+    {
+      "title": "Offene Rückfrage",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Rueckfrage",
+      "ok": true
+    },
+    {
+      "title": "Freie Antwort im richtigen Chat",
+      "ok": true
+    },
+    {
+      "title": "Nachricht als Text aufgenommen",
+      "ok": true
+    },
+    {
+      "title": "Zugeordnetes Projekt in Details",
+      "ok": true
+    },
+    {
+      "title": "Einmalige Entscheidung, Abbruch bleibt ohne Wirkung",
+      "ok": true
+    },
+    {
+      "title": "Start ohne Bestätigung blockiert",
+      "ok": true
+    },
+    {
+      "title": "Angelegter Chat",
+      "ok": true
+    },
+    {
+      "title": "Nur die bezeichnete Antwort gestoppt",
+      "ok": true
+    },
+    {
+      "title": "Konsolenansicht",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Terminal",
+      "ok": true
+    },
+    {
+      "title": "Terminalsymbol mit Name und Kontrast · Pfeil links",
+      "ok": true
+    },
+    {
+      "title": "Terminalsymbol mit Name und Kontrast · Pfeil nach oben",
+      "ok": true
+    },
+    {
+      "title": "Terminalsymbol mit Name und Kontrast · Pfeil nach unten",
+      "ok": true
+    },
+    {
+      "title": "Terminalsymbol mit Name und Kontrast · Pfeil rechts",
+      "ok": true
+    },
+    {
+      "title": "Terminalsymbol mit Name und Kontrast · Rücktaste",
+      "ok": true
+    },
+    {
+      "title": "Bestätigte Eingabe im gewählten Terminal",
+      "ok": true
+    },
+    {
+      "title": "Terminal neu verbunden",
+      "ok": true
+    },
+    {
+      "title": "Konsole umbenannt",
+      "ok": true
+    },
+    {
+      "title": "Neue Konsole geschlossen",
+      "ok": true
+    },
+    {
+      "title": "Aufgabendetail",
+      "ok": true
+    },
+    {
+      "title": "Auf dem Rechner offene Bot-Frage mit aktueller Zuordnung",
+      "ok": true
+    },
+    {
+      "title": "Antwortvorschlag noch bearbeitbar",
+      "ok": true
+    },
+    {
+      "title": "Entwurf nach Abbruch auf derselben Frage",
+      "ok": true
+    },
+    {
+      "title": "Aktive Bestätigung für die Bot-Antwort",
+      "ok": true
+    },
+    {
+      "title": "Aktualisierter Status der beantworteten Aufgabe",
+      "ok": true
+    },
+    {
+      "title": "Bestätigte Antwort nur an zugehöriger Aufgabe",
+      "ok": true
+    },
+    {
+      "title": "Geschlossene Rückfrage nicht erneut beantwortbar",
+      "ok": true
+    },
+    {
+      "title": "Zugehöriger Bot-Chat",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Rechnerwechsel",
+      "ok": true
+    },
+    {
+      "title": "Zweiter Rechner hat eigenes Projekt",
+      "ok": true
+    },
+    {
+      "title": "Steuerung nach Wechsel gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Zum letzten Chat zurückgekehrt",
+      "ok": true
+    },
+    {
+      "title": "Keine alte Eingabefreigabe wiederhergestellt",
+      "ok": true
+    },
+    {
+      "title": "Keine Netzanforderungen im gesamten Offline-Demolauf",
+      "ok": true
+    },
+    {
+      "title": "Keine Demo-Rechner gespeichert",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    },
+    {
+      "title": "Automatisierte Barrierefreiheitsprüfung der ausgewählten Ansichten",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T07:55:07.238Z",
+  "accessibility": [
+    {
+      "name": "Start",
+      "passed": 24,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Browserprüfung",
+      "passed": 16,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Koppeln",
+      "passed": 20,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Übersicht",
+      "passed": 23,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Arbeitsbereich",
+      "passed": 22,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Git",
+      "passed": 23,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Datei",
+      "passed": 25,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Chatliste",
+      "passed": 26,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Chat",
+      "passed": 25,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Terminal",
+      "passed": 26,
+      "incomplete": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ],
+      "violations": []
+    },
+    {
+      "name": "Bot-Aufgabe",
+      "passed": 18,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Rechnerwechsel",
+      "passed": 16,
+      "incomplete": [],
+      "violations": []
+    }
+  ],
+  "colorScheme": "light",
+  "symbols": [
+    {
+      "name": "← · Pfeil links",
+      "text": "←",
+      "key": "left",
+      "fg": "rgb(21, 29, 43)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.901198495504524,
+      "opaque": true
+    },
+    {
+      "name": "↑ · Pfeil nach oben",
+      "text": "↑",
+      "key": "up",
+      "fg": "rgb(21, 29, 43)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.901198495504524,
+      "opaque": true
+    },
+    {
+      "name": "↓ · Pfeil nach unten",
+      "text": "↓",
+      "key": "down",
+      "fg": "rgb(21, 29, 43)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.901198495504524,
+      "opaque": true
+    },
+    {
+      "name": "→ · Pfeil rechts",
+      "text": "→",
+      "key": "right",
+      "fg": "rgb(21, 29, 43)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.901198495504524,
+      "opaque": true
+    },
+    {
+      "name": "⌫ · Rücktaste",
+      "text": "⌫",
+      "key": "backspace",
+      "fg": "rgb(21, 29, 43)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.901198495504524,
+      "opaque": true
+    }
+  ],
+  "finished": "2026-12-21T07:55:31.636Z"
+}

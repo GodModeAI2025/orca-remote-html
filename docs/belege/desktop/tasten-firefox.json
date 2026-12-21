@@ -1,0 +1,236 @@
+{
+  "name": "tasten",
+  "engine": "firefox",
+  "version": "162.0.1",
+  "viewport": {
+    "width": 1376,
+    "height": 896
+  },
+  "sha256": "078c0736782b43342fe8a78228c154522baeefc5af70240fd237fb8815cd854b",
+  "checks": [
+    {
+      "title": "Tastaturfokus sichtbar · main [data-do=pair]",
+      "ok": true
+    },
+    {
+      "title": "Fokus im Zugangsfeld",
+      "ok": true
+    },
+    {
+      "title": "Zurück zur Verbindung nach Escape",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · main [data-do=demo]",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · #bar [data-do=toggle]",
+      "ok": true
+    },
+    {
+      "title": "Eingabe bleibt nach Abbruch gesperrt und Fokus kehrt zurück",
+      "ok": true
+    },
+    {
+      "title": "Keine Freigabe auf Escape",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · #dialog-form button[type=submit]",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · nav [data-do=view][data-key=terms]",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · main [data-do=terminal]",
+      "ok": true
+    },
+    {
+      "title": "Tastatur öffnet Konsole",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-plain]",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=esc]",
+      "ok": true
+    },
+    {
+      "title": "Genau ein Signal · esc",
+      "ok": true
+    },
+    {
+      "title": "Fokusrückkehr nach Sondertaste · esc",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=left]",
+      "ok": true
+    },
+    {
+      "title": "Genau ein Signal · left",
+      "ok": true
+    },
+    {
+      "title": "Fokusrückkehr nach Sondertaste · left",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=up]",
+      "ok": true
+    },
+    {
+      "title": "Genau ein Signal · up",
+      "ok": true
+    },
+    {
+      "title": "Fokusrückkehr nach Sondertaste · up",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=down]",
+      "ok": true
+    },
+    {
+      "title": "Genau ein Signal · down",
+      "ok": true
+    },
+    {
+      "title": "Fokusrückkehr nach Sondertaste · down",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=right]",
+      "ok": true
+    },
+    {
+      "title": "Genau ein Signal · right",
+      "ok": true
+    },
+    {
+      "title": "Fokusrückkehr nach Sondertaste · right",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=tab]",
+      "ok": true
+    },
+    {
+      "title": "Genau ein Signal · tab",
+      "ok": true
+    },
+    {
+      "title": "Fokusrückkehr nach Sondertaste · tab",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · #command",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-type]",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · #dialog-form button[type=submit]",
+      "ok": true
+    },
+    {
+      "title": "Tippen ohne Eingabetaste",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=backspace]",
+      "ok": true
+    },
+    {
+      "title": "Rücktaste entfernt den letzten Buchstaben",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=enter]",
+      "ok": true
+    },
+    {
+      "title": "Fokus zurück auf Enter nach Abbruch",
+      "ok": true
+    },
+    {
+      "title": "Enter abgebrochen",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=enter]",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · #dialog-form button[type=submit]",
+      "ok": true
+    },
+    {
+      "title": "Nur korrigierter Text bestätigt",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=ctrlc]",
+      "ok": true
+    },
+    {
+      "title": "Fokus zurück auf Strg+C nach Abbruch",
+      "ok": true
+    },
+    {
+      "title": "Abbruch der Unterbrechung",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-key][data-key=ctrlc]",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · #dialog-form button[type=submit]",
+      "ok": true
+    },
+    {
+      "title": "Unterbrechung bestätigt",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=term-menu]",
+      "ok": true
+    },
+    {
+      "title": "Fokus nach Terminalmenü",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · [data-do=end-demo]",
+      "ok": true
+    },
+    {
+      "title": "Tastaturfokus sichtbar · #dialog-form button[type=submit]",
+      "ok": true
+    },
+    {
+      "title": "Demo und zugehörige Einträge geschlossen",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T07:55:37.127Z",
+  "hops": 75,
+  "finished": "2026-12-21T07:55:43.531Z"
+}

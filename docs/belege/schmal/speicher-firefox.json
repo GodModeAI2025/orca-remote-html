@@ -1,0 +1,83 @@
+{
+  "name": "speicher",
+  "engine": "firefox",
+  "version": "162.0.1",
+  "viewport": {
+    "width": 320,
+    "height": 760
+  },
+  "sha256": "078c0736782b43342fe8a78228c154522baeefc5af70240fd237fb8815cd854b",
+  "checks": [
+    {
+      "title": "Keine Verbindung über ungeprüfte URL-Parameter",
+      "ok": true
+    },
+    {
+      "title": "Unaufgeforderte URL-Parameter entfernt",
+      "ok": true
+    },
+    {
+      "title": "Gerätespeicher verfügbar",
+      "ok": true
+    },
+    {
+      "title": "Unabhängige Testdaten vorbereitet",
+      "ok": true
+    },
+    {
+      "title": "Unlesbare Liste gemeldet",
+      "ok": true
+    },
+    {
+      "title": "Abbruch lässt alle Daten unverändert",
+      "ok": true
+    },
+    {
+      "title": "Rückmeldung nach Zurücksetzen",
+      "ok": true
+    },
+    {
+      "title": "Nur eigener Testschlüssel und unlesbare Liste entfernt",
+      "ok": true
+    },
+    {
+      "title": "Fremde Schlüssel und andere Einstellungen unverändert",
+      "ok": true
+    },
+    {
+      "title": "Geräteliste startet wieder ohne Hinweis",
+      "ok": true
+    },
+    {
+      "title": "Hinweis eine Minute vor Ende",
+      "ok": true
+    },
+    {
+      "title": "Verlängerte Verbindung bleibt aktiv",
+      "ok": true
+    },
+    {
+      "title": "Trennung nach 15 Minuten ohne Eingabe",
+      "ok": true
+    },
+    {
+      "title": "Flüchtige Geräte nach Ablauf entfernt",
+      "ok": true
+    },
+    {
+      "title": "Keine Verbindung im gesamten Test",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T07:55:34.835Z",
+  "finished": "2026-12-21T07:55:36.458Z"
+}

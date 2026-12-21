@@ -1,0 +1,195 @@
+{
+  "name": "runtime",
+  "engine": "firefox",
+  "version": "162.0.1",
+  "viewport": {
+    "width": 1376,
+    "height": 896
+  },
+  "sha256": "078c0736782b43342fe8a78228c154522baeefc5af70240fd237fb8815cd854b",
+  "checks": [
+    {
+      "title": "Gekoppelter Orca-Server meldet 1.4.316",
+      "ok": true
+    },
+    {
+      "title": "Steuerung standardmäßig gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Nur Metadaten in der Geräteliste",
+      "ok": true
+    },
+    {
+      "title": "Keine Zugangslinks in localStorage",
+      "ok": true
+    },
+    {
+      "title": "Freigabe mit Escape verworfen",
+      "ok": true
+    },
+    {
+      "title": "Eigenes Testprojekt über die UI eingebunden",
+      "ok": true
+    },
+    {
+      "title": "Vorgemerkte Datei",
+      "ok": true
+    },
+    {
+      "title": "Lokale Änderungen",
+      "ok": true
+    },
+    {
+      "title": "Neue Datei",
+      "ok": true
+    },
+    {
+      "title": "Remote-Diff enthält neue Zeile",
+      "ok": true
+    },
+    {
+      "title": "Remote-Diff enthält alte Zeile",
+      "ok": true
+    },
+    {
+      "title": "Aktueller Inhalt auf dem Rechner",
+      "ok": true
+    },
+    {
+      "title": "Abbruch verändert die Datei nicht",
+      "ok": true
+    },
+    {
+      "title": "Bearbeitung zurückgelesen",
+      "ok": true
+    },
+    {
+      "title": "UTF-8 und CRLF bytegenau erhalten",
+      "ok": true
+    },
+    {
+      "title": "Konflikt erkannt",
+      "ok": true
+    },
+    {
+      "title": "Parallele Änderung und Entwurf erhalten",
+      "ok": true
+    },
+    {
+      "title": "Entwurf verworfen",
+      "ok": true
+    },
+    {
+      "title": "Unterordner und eingebundene Textdatei gelesen",
+      "ok": true
+    },
+    {
+      "title": "Dateiinhalt als Text",
+      "ok": true
+    },
+    {
+      "title": "Kein HTML aus einer Remote-Datei ausgeführt",
+      "ok": true
+    },
+    {
+      "title": "Arbeitsbereich angeheftet",
+      "ok": true
+    },
+    {
+      "title": "Bereich umbenannt",
+      "ok": true
+    },
+    {
+      "title": "Notiz auf dem Server gelesen",
+      "ok": true
+    },
+    {
+      "title": "Echter Terminalstream",
+      "ok": true
+    },
+    {
+      "title": "Abgebrochene Terminaleingabe sendet nichts",
+      "ok": true
+    },
+    {
+      "title": "Shell-Ausgabe im Browser",
+      "ok": true
+    },
+    {
+      "title": "Shell-Befehl exakt einmal und im gewählten Ordner ausgeführt",
+      "ok": true
+    },
+    {
+      "title": "Bestätigte Eingabe aus dem Entwurf entfernt",
+      "ok": true
+    },
+    {
+      "title": "Nur tippen durch Orca bestätigt",
+      "ok": true
+    },
+    {
+      "title": "Nur tippen ohne voreiliges Enter",
+      "ok": true
+    },
+    {
+      "title": "Separate Eingabetaste",
+      "ok": true
+    },
+    {
+      "title": "Terminal umbenannt",
+      "ok": true
+    },
+    {
+      "title": "Schließen abgebrochen",
+      "ok": true
+    },
+    {
+      "title": "Testterminal geschlossen",
+      "ok": true
+    },
+    {
+      "title": "Arbeitsbereich erscheint physisch in Git",
+      "ok": true
+    },
+    {
+      "title": "Neuer Arbeitsbereich in Orca",
+      "ok": true
+    },
+    {
+      "title": "Nach Neustart kein automatischer Verbindungsaufbau",
+      "ok": true
+    },
+    {
+      "title": "Neuverbindung mit gespeichertem Schlüssel",
+      "ok": true
+    },
+    {
+      "title": "Gemerktes Gerät startet im Lesemodus",
+      "ok": true
+    },
+    {
+      "title": "Explizites Trennen und Wiederverbinden",
+      "ok": true
+    },
+    {
+      "title": "Gekoppeltes Gerät lokal entfernt",
+      "ok": true
+    },
+    {
+      "title": "Nur Verbindung zum lokalen Testprofil",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T07:58:17.512Z",
+  "finished": "2026-12-21T07:58:43.347Z"
+}

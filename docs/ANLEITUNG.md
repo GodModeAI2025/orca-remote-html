@@ -1,0 +1,124 @@
+# Orca Remote einrichten
+
+Die HTML-Datei läuft auf dem Gerät, das du gerade bedienst. Auf jedem Rechner, den du steuern möchtest, läuft Orca mit einer privaten Freigabe. Tailscale verbindet die Geräte. Du kannst einen Laptop auch als Ziel und einen zweiten Browser als Bediengerät nehmen.
+
+[Einzeldatei herunterladen](https://github.com/GodModeAI2025/orca-remote-html/releases/latest/download/Orca-Remote.html) · [Prüfbericht](PRUEFUNG.md) · [Zurück zum Projekt](../README.md)
+
+## 1. Die Seite öffnen
+
+1. Lade die Datei aus dem privaten Release herunter. Wenn nur Quelltext erscheint, sichere die Datei als `Orca-Remote.html`. Die Datei hat denselben Inhalt wie `index.html` im Repository.
+2. Öffne die Datei in einem aktuellen Browser. Bei einer Systemvorschau, die keine Skripte ausführt, verwende den Browser oder die unten beschriebene private HTTPS-Variante.
+3. Mit **Browser prüfen** siehst du, ob die nötigen Browserfunktionen und eine dauerhafte Schlüsselablage verfügbar sind. Der Test läuft lokal. Die Verbindung zum Ziel prüfst du erst nach der Kopplung.
+4. Über **Demo ausprobieren** kannst du zwei fiktive Rechner öffnen, eine Frage beantworten oder im Demo-Terminal `help` testen. **Demo beenden** verwirft den Demo-Zustand.
+
+![Startseite im Browser](bilder/start.png)
+
+## 2. Den Zielrechner freigeben
+
+Auf beiden Geräten muss Tailscale verbunden sein. Die Zugriffsregeln in deinem Tailnet müssen diesen Weg und den verwendeten Port erlauben. Nutze ausschließlich eigene oder ausdrücklich freigegebene Systeme.
+
+1. Öffne auf dem **Zielrechner** in Orca die Einstellungen *Settings → Remote Orca Servers*.
+2. Wähle im Bereich *This computer* bei *Share this computer* die Schaltfläche *Share*. Eine frühere Freigabe findest du über *Manage*.
+3. Wähle *Another device*. Wähle unter *Address* die Adresse dieses Rechners im Tailnet und prüfe sie mit Tailscale. Bei Bedarf die Adressliste aktualisieren.
+4. Wähle *Create link* und kopiere den *Access link*. Halte Orca geöffnet und den Rechner wach.
+
+Der Link ist vertraulich. Übertrage ihn auf einem geschützten Weg an dein Bediengerät. Gib ihn weder in eine Suchmaschine noch in einen Chat ein. Neue Links ersetzen die letzte ungenutzte Einladung. Bereits gekoppelte Geräte bleiben separat widerrufbar. Die [Orca-Dokumentation](https://orca.dev/docs/remote-servers) zeigt die Freigabe und die Verwaltung der Geräte.
+
+## 3. Im Browser koppeln
+
+1. Klicke **Rechner verbinden** und füge den vollständigen Link in das vorgesehene Feld ein. Die Seite akzeptiert Orcas Serverzugang der Version 2 und den dazugehörigen Weblink. Mobile QR-Einladungen haben einen anderen Berechtigungsumfang.
+2. Über **Ziel prüfen** siehst du zuerst die Zieladresse, den Transport und den Fingerabdruck des Schlüssels aus der Einladung. Prüfe insbesondere, dass du den Link selbst erzeugt oder seine Herkunft unabhängig bestätigt hast. Ein angezeigter Fingerabdruck allein beweist die Herkunft eines Links nicht.
+3. Gib einen kurzen, eindeutigen Namen ein. Auf einem eigenen, geschützten Gerät kannst du **Gerät in diesem Browser merken** aktivieren. Wenn die Auswahl fehlt, bietet der Browser in dieser Umgebung nur eine Sitzung an.
+4. Wähle **Verbinden**. Falls der Browser nach lokalem Netzwerkzugriff fragt, prüfe die Quelle und das Ziel der Anfrage. Nach erfolgreicher Anmeldung erscheint die Übersicht im **Lesemodus**.
+
+Wiederhole den Vorgang für jeden weiteren Rechner. Auf schmalen Bildschirmen wechselst du über den Namen oben links, auf großen über die Seitenleiste. Die Übersicht und deine Entwürfe sind dem jeweiligen Rechner zugeordnet. Ein gespeicherter Eintrag startet nach dem Öffnen der Seite erst mit **Verbinden**.
+
+## 4. Die erste Aktion ausführen
+
+Öffne zunächst **Projekte** und kontrolliere die angezeigten Arbeitsbereiche. Dort kannst du Dateien und Änderungen lesen. Über **Lesemodus → Steuerung erlauben** bestätigst du das konkrete Ziel. Ein Klick auf eine schreibende Aktion kann die gleiche Rückfrage öffnen. Die Rückkehr in den Lesemodus ist jederzeit über **Steuerung** möglich.
+
+- **Projekte** zeigt vorhandene Ordner und Git-Arbeitsbereiche. Zum Einbinden brauchst du den absoluten Pfad auf dem gewählten Rechner. Bei einem neuen Arbeitsbereich prüfst du Projekt, Bezeichnung und Basisbranch. Änderungen an Git-Dateien kannst du getrennt nach vorgemerkten und übrigen Änderungen ansehen.
+- **Dateien** zeigt Text an. Bearbeiten und Speichern sind für geeignete vollständige UTF-8-Dateien bis 256 KiB mit einheitlichen Zeilenenden vorgesehen. Beim Speichern überprüft Orca den zuvor gelesenen Stand. Bei einer zwischenzeitlichen Änderung sichere zuerst den Entwurf und gleiche ihn mit der aktuellen Datei ab. Der Editor führt keine automatische Zusammenführung aus.
+- **Chats** zeigt die vom Server gelieferten Sitzungen. Wähle zum Start eines neuen Agenten den Arbeitsbereich, den verfügbaren Agenten und die Aufgabe. Je nach Laufzeit öffnet sich ein strukturierter Chat oder ein Terminal. Lies Rückfragen und einmalige Freigaben vollständig, bevor du entscheidest. Ein gestoppter Auftrag kann bereits Änderungen bewirkt haben.
+- **Terminals** zeigt laufende Ausgaben. Über **Neues Terminal** öffnest du eine Shell im gewählten Arbeitsbereich. Für einen ersten Test kannst du in einer eigenen, freien macOS- oder Linux-Shell `pwd` eingeben. **Nur tippen** sendet die Zeile ohne Eingabetaste. **Ausführen** sendet sie mit Eingabetaste. Kontrolliere in der Rückfrage Rechner, Terminal und Eingabe. Schon einzelne Tasten können in einem laufenden Programm etwas auslösen. Eine bestätigte Zustellung sagt noch nichts über den Erfolg des Befehls aus.
+- **Bots** zeigt verfügbare Aufgaben und Verläufe. Bei einer aktuellen offenen Textfrage mit passenden Serverfunktionen kannst du eine Antwort auswählen oder selbst schreiben und ausdrücklich bestätigen. Diese Antwort kann den Bot weiterarbeiten lassen. Bildfragen und nicht eindeutig zuordenbare Anfragen öffnest du in Orca.
+
+Der Server und seine verbundenen Agenten bestimmen die verfügbaren Funktionen. Die Seite verzichtet auf globale Desktopsteuerung und stellt keine WebMCP-Werkzeuge für Fernbefehle bereit.
+
+## 5. Unterbrechungen, Entwürfe und Beenden
+
+Bei einem kurzen Ausfall sperrt die Seite die Steuerung und versucht etwa eine Minute lang, die Verbindung wiederherzustellen. Ein automatischer Wiederaufbau kehrt in den Lesemodus zurück. Derselbe Schutz gilt beim Rechnerwechsel.
+
+**Fehlt die Bestätigung einer Aktion, prüfe zuerst das Ergebnis.** Ein Befehl kann angekommen sein, selbst wenn seine Antwort verloren ging. Die Seite wiederholt ihn in diesem Fall nicht selbstständig.
+
+Unter **… → Rechner verwalten → Entwürfe sichern** wählst du einen vorhandenen Entwurf aus. **Textdatei sichern** legt eine lesbare Datei auf deinem Bediengerät ab. Prüfe vor dem Download, ob du den Inhalt dort speichern möchtest. Du kannst diese Funktion auch bei einer unterbrochenen Verbindung nutzen.
+
+Nach 15 Minuten ohne Bedienung beendet die Seite die Sitzung. Kurz davor erscheint bei aktiver Seite die Option **Verbunden bleiben**. Speichere wichtige Texte rechtzeitig. Ein Tab-Absturz, Neuladen oder Trennen kann ungesendete Eingaben verlieren. Gespeicherte Arbeitsdateien liegen auf dem Zielrechner. Ob dort Sitzungen weiterlaufen, hängt von der jeweiligen [Orca-Betriebsart](https://orca.dev/docs/ways-to-run) ab.
+
+| Aktion | Folge |
+| --- | --- |
+| Steuerung sperren | Du kannst weiter lesen. Neue Schreibaktionen brauchen wieder deine Bestätigung. |
+| Trennen | Die Seite schließt diese Verbindung und verwirft ihre offenen Entwürfe. Eine gemerkte Kopplung bleibt erhalten. |
+| Alle trennen | Die Seite trennt die aktuell im Tab geöffneten Rechner. |
+| Gerät vergessen | Dieser Browser entfernt den lokalen Eintrag und den zugehörigen Geräteschlüssel. |
+| *Revoke* auf dem Zielrechner | Orca widerruft den ausgewählten Zugang unter *Remote Orca Servers → This computer → Manage → Active links*. |
+
+Bei einem verlorenen Gerät oder versehentlich geteilten Link widerrufe den Zugang direkt auf dem Zielrechner. Die Steuersperre ist ein Schutz vor Fehleingaben in dieser Oberfläche. Die eigentliche Zugriffskontrolle liegt bei Orca, dem Betriebssystem und dem Tailnet.
+
+## Häufige Probleme
+
+| Beobachtung | Sinnvoller nächster Schritt |
+| --- | --- |
+| Der Link wird abgewiesen. | Erzeuge einen neuen vollständigen Serverlink für *Another device*. Eine IP-Adresse allein enthält keine Kopplung. |
+| Der Rechner antwortet nicht. | Prüfe Freigabe, Ruhezustand, Tailnet, Port und Browserberechtigungen. Eine Adresse wie `127.0.0.1` zeigt immer auf das Bediengerät selbst. |
+| Die Adresse ist ungeeignet. | Der Client akzeptiert die [Tailscale-IPv4-Spanne](https://tailscale.com/kb/1015/100.x-addresses) `100.64.0.0/10`, Tailscale-IPv6 `fd7a:115c:a1e0::/48`, den [vollständigen MagicDNS-Namen](https://tailscale.com/kb/1081/magicdns) mit `.ts.net` sowie lokale Loopback-Adressen. Die Form einer Adresse garantiert keine Zugehörigkeit zu deinem Tailnet. |
+| Die Seite verlangt WSS. | Für ein entferntes Ziel einer HTTPS-Seite ist `wss://` vorgesehen. Öffne alternativ die Datei direkt im Browser, sofern dieser die Verbindung erlaubt. [Gemischte Inhalte im Browser](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content) |
+| Der Browser meldet lokalen Netzwerkzugriff. | Erteile die Freigabe nur der geprüften Seite. Deaktiviere keine Schutzfunktionen. [Hinweise von Chrome](https://developer.chrome.com/blog/local-network-access) |
+| „Gerät merken“ fehlt oder der Schlüssel ist weg. | Prüfe Browserprofil und **Browser prüfen**. Ein privates Fenster, geänderte Dateipfade, Browserbereinigung oder ein anderer Ursprung können eine neue Kopplung erfordern. Widerrufe ungenutzte Zugänge in Orca. |
+| Die Liste ist beschädigt. | Versuche die angebotene Rücksetzung nur, wenn du die lokalen Kopplungen aufgeben und neu anlegen möchtest. Serverrechte bleiben bestehen. |
+| Ein Agent oder eine Aktion fehlt. | Prüfe Version, verfügbare Berechtigungen und die Einrichtung des Anbieters auf dem gewählten Orca-Rechner. Die Zielversion der Prüfung war 1.4.316. |
+
+## Optional für Betreiber
+
+Für die Freigabe aus der Desktop-App sind keine zusätzlichen Serverbefehle nötig. Für eine Installation ohne Orca-Fenster unterstützt [Orca Serve](https://orca.dev/docs/remote-servers) einen eigenen Serverbetrieb. Unter Linux heißt der CLI-Aufruf je nach Installation `orca-ide serve`. Starte keine zweite Instanz mit demselben Datenverzeichnis oder Port.
+
+### Direkter Zugriff auf die Tailscale-Adresse
+
+Ersetze die Beispiel-IP an **beiden** Stellen durch die tatsächliche Tailscale-IP des Ziels. Begrenze die Erreichbarkeit auf die benötigten Geräte. `--bind` wählt die Schnittstelle, `--pairing-address` setzt das im Link angekündigte Ziel.
+
+```sh
+orca serve --port 6768 --bind 100.64.1.20 --pairing-address 100.64.1.20 --refuse-public
+```
+
+### Privater HTTPS- und WSS-Zugang
+
+Wenn eine mobile Dateivorschau keine Web-App ausführen kann, kannst du die HTML-Datei unter einer **eigenen, vertrauenswürdigen HTTPS-Adresse** im Tailnet bereitstellen. Verwende einen eigenen Ursprung, auf dem ausschließlich vertrauenswürdiger Code läuft. Für jedes entfernte Orca-Ziel brauchst du dann einen WSS-Link.
+
+Das folgende Beispiel nutzt [Tailscale Serve](https://tailscale.com/kb/1312/serve) als privaten Reverse Proxy. Voraussetzungen sind HTTPS im Tailnet, ein freier Dienstanschluss, ein auflösbarer Gerätename und passende Zugriffsregeln. Prüfe vorher mit `tailscale serve status` und `tailscale funnel status`, ob bestehende Dienste betroffen wären. Verwende **keine öffentliche Freigabe**. Bei einer Überschneidung lass die bestehende Konfiguration unverändert.
+
+Auf dem Ziel startest du bei Bedarf Orca an Loopback. Ersetze den vollständigen Beispielnamen durch den Namen deines Ziels. Halte den erzeugten Link privat.
+
+```sh
+orca serve --bind 127.0.0.1 --port 6768 --pairing-address wss://mein-rechner.beispiel.ts.net --refuse-public
+```
+
+Ein zweites Terminal auf diesem Ziel leitet den privaten HTTPS-Port an Orca weiter.
+
+```sh
+tailscale serve 6768
+```
+
+Soll die HTML-Datei ebenfalls im Tailnet erreichbar sein, kannst du sie auf einem vertrauenswürdigen Gerät separat bereitstellen. Lege **nur** die einzelne Datei als `index.html` in einen neuen, leeren Ordner. Ein Beispiel für eine zeitweilige Bereitstellung mit Python 3 und einem zweiten, freien HTTPS-Port folgt. Führe die beiden Befehle in getrennten Terminals aus. Ersetze den Beispielpfad durch den Pfad zu diesem Ein-Datei-Ordner.
+
+```sh
+python3 -m http.server 8087 --bind 127.0.0.1 --directory "/Pfad/zum/Ein-Datei-Ordner"
+tailscale serve --https=8443 8087
+```
+
+Öffne am Bediengerät die von Tailscale für **8443** angezeigte private HTTPS-Adresse. Füge dort den Orca-Link erst im Dialog ein. Die Beispiele laufen im Vordergrund. Beende die von dir gestarteten Prozesse mit Strg+C und kontrolliere den Status. Details zum Betrieb und zu macOS-Einschränkungen stehen in der [Serve-CLI-Dokumentation](https://tailscale.com/kb/1242/tailscale-serve). Die Beispiele sind Einrichtungshinweise. Die Testläufe haben keine persönlichen Tailnet-Routen eingerichtet.
+
+## Welche Daten bleiben wo?
+
+Bei einer Verbindung verwendet der Browser Orcas Kopplung, Serverprüfung und verschlüsseltes Protokoll. Die Sitzung nutzt Arbeitsspeicher. Wenn du das Gerät merkst, speichert der Browser Zuordnungsdaten wie Name, Ziel und öffentlichen Schlüssel sowie einen [nicht exportierbaren privaten Geräteschlüssel](https://developer.mozilla.org/en-US/docs/Web/API/CryptoKey/extractable) in IndexedDB. Der Browser kann außerdem öffentliche Schlüssel zur Erkennung von Protokollständen speichern. Der ursprüngliche Zugangslink wird von der Seite nicht als Zugang abgelegt.
+
+Der Schutz vor Schlüsselexport verhindert keinen Missbrauch durch fremden Code im selben Browserkontext. Öffne daher nur überprüfte Kopien, teile das Profil nicht und widerrufe fragliche Zugänge in Orca. Persönliche Verbindungsdaten gehören in keine Screenshots, Fehlerberichte oder Git-Commits.
