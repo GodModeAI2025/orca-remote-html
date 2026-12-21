@@ -88,6 +88,7 @@ const links = {
   '@xterm/xterm': 'https://github.com/xtermjs/xterm.js',
   diff: 'https://github.com/kpdecker/jsdiff',
   lucide: 'https://github.com/lucide-icons/lucide',
+  qr: 'https://github.com/paulmillr/qr',
   tweetnacl: 'https://github.com/dchest/tweetnacl-js',
   zod: 'https://github.com/colinhacks/zod'
 }
@@ -109,13 +110,20 @@ const projects = [
 for (const [name, version] of Object.entries(pkg.dependencies)) {
   const meta = JSON.parse(await load(lib + name + '/package.json'))
   if (!links[name] || meta.version !== version) throw Error('Paket oder Version prüfen · ' + name)
-  projects.push([name + ' ' + version, meta.license, links[name], lib + name + '/LICENSE'])
+  // qr is dual licensed. Use the included MIT notice for both directions.
+  const qr = name === 'qr'
+  projects.push([
+    name + ' ' + version,
+    qr ? 'MIT' : meta.license,
+    links[name],
+    lib + name + (qr ? '/LICENSE-MIT' : '/LICENSE')
+  ])
 }
 let legal = '',
   notices =
     '# Quellen und Lizenzen\n\nOrca Remote HTML ' +
     pkg.version +
-    ' ist ein eigenständiges, privates Projekt. Die Rechte der ursprünglichen Urheber bleiben bei ihnen. Die beiden Designreferenzen dienen als Gestaltungsleitfaden. Die nachfolgenden Hinweise und Lizenztexte sind auch in der HTML-Datei enthalten.\n'
+    ' ist ein eigenständiges Projekt. Die Rechte der ursprünglichen Urheber bleiben bei ihnen. Die beiden Designreferenzen dienen als Gestaltungsleitfaden. Die nachfolgenden Hinweise und Lizenztexte sind auch in der HTML-Datei enthalten.\n'
 for (const [name, license, url, file] of projects) {
   const text = (await load(file)).replace(/\r\n/g, '\n').trimEnd()
   legal += `<details><summary>${e(name)} · ${e(license)}</summary><p><a rel="noopener noreferrer" target="_blank" href="${url}">Quelle öffnen</a></p><pre tabindex="0" lang="en">${e(text)}</pre></details>`

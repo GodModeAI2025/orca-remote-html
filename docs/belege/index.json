@@ -1,9 +1,9 @@
 {
-  "sha256": "3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662",
+  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
   "live": true,
   "pass": true,
-  "total": 42,
-  "checks": 2138,
+  "total": 51,
+  "checks": 2399,
   "failed": [],
   "reports": [
     {
@@ -71,6 +71,24 @@
     },
     {
       "number": 8,
+      "engine": "chrome",
+      "version": "159.0.8154.113",
+      "profile": "desktop",
+      "suite": "qr",
+      "file": "desktop/qr-chrome.json",
+      "checks": 34
+    },
+    {
+      "number": 9,
+      "engine": "chrome",
+      "version": "159.0.8154.113",
+      "profile": "schmal",
+      "suite": "qr",
+      "file": "schmal/qr-chrome.json",
+      "checks": 34
+    },
+    {
+      "number": 10,
       "engine": "webkit",
       "version": "27.2",
       "profile": "desktop",
@@ -79,7 +97,7 @@
       "checks": 66
     },
     {
-      "number": 9,
+      "number": 11,
       "engine": "webkit",
       "version": "27.2",
       "profile": "schmal",
@@ -88,7 +106,7 @@
       "checks": 66
     },
     {
-      "number": 10,
+      "number": 12,
       "engine": "webkit",
       "version": "27.2",
       "profile": "mobil",
@@ -97,7 +115,7 @@
       "checks": 66
     },
     {
-      "number": 11,
+      "number": 13,
       "engine": "webkit",
       "version": "27.2",
       "profile": "schmal",
@@ -106,7 +124,7 @@
       "checks": 17
     },
     {
-      "number": 12,
+      "number": 14,
       "engine": "webkit",
       "version": "27.2",
       "profile": "desktop",
@@ -115,7 +133,7 @@
       "checks": 55
     },
     {
-      "number": 13,
+      "number": 15,
       "engine": "webkit",
       "version": "27.2",
       "profile": "mobil",
@@ -124,7 +142,7 @@
       "checks": 55
     },
     {
-      "number": 14,
+      "number": 16,
       "engine": "webkit",
       "version": "27.2",
       "profile": "breiten",
@@ -133,7 +151,25 @@
       "checks": 147
     },
     {
-      "number": 15,
+      "number": 17,
+      "engine": "webkit",
+      "version": "27.2",
+      "profile": "desktop",
+      "suite": "qr",
+      "file": "desktop/qr-webkit.json",
+      "checks": 29
+    },
+    {
+      "number": 18,
+      "engine": "webkit",
+      "version": "27.2",
+      "profile": "schmal",
+      "suite": "qr",
+      "file": "schmal/qr-webkit.json",
+      "checks": 29
+    },
+    {
+      "number": 19,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "desktop",
@@ -142,7 +178,7 @@
       "checks": 66
     },
     {
-      "number": 16,
+      "number": 20,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "schmal",
@@ -151,7 +187,7 @@
       "checks": 66
     },
     {
-      "number": 17,
+      "number": 21,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "mobil",
@@ -160,7 +196,7 @@
       "checks": 66
     },
     {
-      "number": 18,
+      "number": 22,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "schmal",
@@ -169,7 +205,7 @@
       "checks": 17
     },
     {
-      "number": 19,
+      "number": 23,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "desktop",
@@ -178,7 +214,7 @@
       "checks": 55
     },
     {
-      "number": 20,
+      "number": 24,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "mobil",
@@ -187,7 +223,7 @@
       "checks": 55
     },
     {
-      "number": 21,
+      "number": 25,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "breiten",
@@ -196,16 +232,43 @@
       "checks": 147
     },
     {
-      "number": 22,
+      "number": 26,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "profile": "desktop",
+      "suite": "qr",
+      "file": "desktop/qr-firefox.json",
+      "checks": 29
+    },
+    {
+      "number": 27,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "profile": "schmal",
+      "suite": "qr",
+      "file": "schmal/qr-firefox.json",
+      "checks": 29
+    },
+    {
+      "number": 28,
       "engine": "chrome",
       "version": "159.0.8154.113",
       "profile": "mobil",
       "suite": "pairing",
       "file": "mobil/einladung-chrome.json",
-      "checks": 23
+      "checks": 24
     },
     {
-      "number": 23,
+      "number": 29,
+      "engine": "chrome",
+      "version": "159.0.8154.113",
+      "profile": "mobil",
+      "suite": "qr-live",
+      "file": "mobil/qr-live-chrome.json",
+      "checks": 28
+    },
+    {
+      "number": 30,
       "engine": "chrome",
       "version": "159.0.8154.113",
       "profile": "desktop",
@@ -214,7 +277,7 @@
       "checks": 45
     },
     {
-      "number": 24,
+      "number": 31,
       "engine": "chrome",
       "version": "159.0.8154.113",
       "profile": "mobil",
@@ -223,7 +286,7 @@
       "checks": 45
     },
     {
-      "number": 25,
+      "number": 32,
       "engine": "chrome",
       "version": "159.0.8154.113",
       "profile": "mobil",
@@ -232,7 +295,7 @@
       "checks": 25
     },
     {
-      "number": 26,
+      "number": 33,
       "engine": "chrome",
       "version": "159.0.8154.113",
       "profile": "desktop",
@@ -241,7 +304,7 @@
       "checks": 20
     },
     {
-      "number": 27,
+      "number": 34,
       "engine": "webkit",
       "version": "27.2",
       "profile": "mobil",
@@ -250,7 +313,16 @@
       "checks": 21
     },
     {
-      "number": 28,
+      "number": 35,
+      "engine": "webkit",
+      "version": "27.2",
+      "profile": "mobil",
+      "suite": "qr-live",
+      "file": "mobil/qr-live-webkit.json",
+      "checks": 24
+    },
+    {
+      "number": 36,
       "engine": "webkit",
       "version": "27.2",
       "profile": "desktop",
@@ -259,7 +331,7 @@
       "checks": 45
     },
     {
-      "number": 29,
+      "number": 37,
       "engine": "webkit",
       "version": "27.2",
       "profile": "mobil",
@@ -268,7 +340,7 @@
       "checks": 45
     },
     {
-      "number": 30,
+      "number": 38,
       "engine": "webkit",
       "version": "27.2",
       "profile": "mobil",
@@ -277,7 +349,7 @@
       "checks": 25
     },
     {
-      "number": 31,
+      "number": 39,
       "engine": "webkit",
       "version": "27.2",
       "profile": "desktop",
@@ -286,7 +358,7 @@
       "checks": 20
     },
     {
-      "number": 32,
+      "number": 40,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "mobil",
@@ -295,7 +367,16 @@
       "checks": 21
     },
     {
-      "number": 33,
+      "number": 41,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "profile": "mobil",
+      "suite": "qr-live",
+      "file": "mobil/qr-live-firefox.json",
+      "checks": 24
+    },
+    {
+      "number": 42,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "desktop",
@@ -304,7 +385,7 @@
       "checks": 45
     },
     {
-      "number": 34,
+      "number": 43,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "mobil",
@@ -313,7 +394,7 @@
       "checks": 45
     },
     {
-      "number": 35,
+      "number": 44,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "mobil",
@@ -322,7 +403,7 @@
       "checks": 25
     },
     {
-      "number": 36,
+      "number": 45,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "desktop",
@@ -331,7 +412,7 @@
       "checks": 20
     },
     {
-      "number": 37,
+      "number": 46,
       "engine": "chrome",
       "version": "159.0.8154.113",
       "profile": "desktop",
@@ -340,7 +421,7 @@
       "checks": 42
     },
     {
-      "number": 38,
+      "number": 47,
       "engine": "chrome",
       "version": "159.0.8154.113",
       "profile": "mobil",
@@ -349,7 +430,7 @@
       "checks": 42
     },
     {
-      "number": 39,
+      "number": 48,
       "engine": "webkit",
       "version": "27.2",
       "profile": "desktop",
@@ -358,7 +439,7 @@
       "checks": 42
     },
     {
-      "number": 40,
+      "number": 49,
       "engine": "webkit",
       "version": "27.2",
       "profile": "mobil",
@@ -367,7 +448,7 @@
       "checks": 42
     },
     {
-      "number": 41,
+      "number": 50,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "desktop",
@@ -376,7 +457,7 @@
       "checks": 42
     },
     {
-      "number": 42,
+      "number": 51,
       "engine": "firefox",
       "version": "162.0.1",
       "profile": "mobil",

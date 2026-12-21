@@ -6,7 +6,7 @@
     "width": 1376,
     "height": 896
   },
-  "sha256": "3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662",
+  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
   "checks": [
     {
       "title": "Echte PTY am Testrechner",
@@ -118,7 +118,7 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T08:02:55.290Z",
+  "started": "2026-12-21T13:34:16.027Z",
   "signals": [
     {
       "key": "left",
@@ -166,5 +166,5 @@
       "received": "03"
     }
   ],
-  "finished": "2026-12-21T08:03:19.202Z"
+  "finished": "2026-12-21T13:34:37.432Z"
 }

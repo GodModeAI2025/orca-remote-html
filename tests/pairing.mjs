@@ -63,7 +63,10 @@ try {
   await checkText('#feedback', 'Mobile', 'Mobile Linkart getrennt erklärt')
   if (chrome) {
     await start(code('ws://100.64.10.17:6768/'))
-    await checkText('#feedback', 'WSS', 'HTTPS erklärt die nötige WSS-Zieladresse vor dem Öffnen')
+    await checkText('#sheet', 'WSS', 'HTTPS erklärt die nötige WSS-Zieladresse vor dem Öffnen')
+    await fill('secure', 'wss://public.example.invalid/')
+    await submit()
+    await checkText('#feedback', 'Tailscale', 'Der alternative Zugang bleibt auf das Tailnet begrenzt')
   }
   await cancel()
   for (const [endpoint, expect] of [

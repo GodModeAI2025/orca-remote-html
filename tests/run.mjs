@@ -36,6 +36,8 @@ const names = {
   restart: 'neustart',
   pairing: 'einladung',
   layout: 'layout',
+  qr: 'qr',
+  'qr-live': 'qr-live',
   keyboard: 'tasten',
   state: 'speicher'
 }
@@ -61,10 +63,13 @@ for (const engine of engines) {
   add('keyboard', engine, 'desktop')
   add('keyboard', engine, 'mobil', 390, 844)
   add('layout', engine, 'breiten')
+  add('qr', engine, 'desktop')
+  add('qr', engine, 'schmal', 320, 760, true)
 }
 if (live) {
   for (const engine of engines) {
     add('pairing', engine, 'mobil', 390, 844)
+    add('qr-live', engine, 'mobil', 390, 844)
     add('live', engine, 'desktop')
     add('live', engine, 'mobil', 390, 844)
     add('chat', engine, 'mobil', 390, 844)

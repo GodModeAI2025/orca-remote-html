@@ -101,7 +101,7 @@ try {
   check(
     (await repo.getAttribute('href')) === 'https://github.com/GodModeAI2025/orca-remote-html' &&
       (await repo.getAttribute('rel')) === 'noopener noreferrer',
-    'GitHub-Ziel des privaten Projekts, ohne Referer'
+    'GitHub-Ziel des Projekts, ohne Referer'
   )
   await click('diagnostics', loc('#bar'))
   await checkText('#sheet', 'WebSocket', 'Lokaler Browsercheck')
@@ -115,7 +115,7 @@ try {
   await cancel()
   await click('privacy', main)
   await checkText('#sheet', 'Quellen', 'Datenschutz und Lizenzen')
-  check((await loc('#sheet details').count()) === 11, 'Alle 11 Lizenztexte lokal')
+  check((await loc('#sheet details').count()) === 12, 'Alle 12 Lizenztexte lokal')
   await loc('#sheet summary').first().click()
   await checkText('#sheet details[open] pre', 'Lovecast', 'Orca-Lizenz einsehbar')
   await cancel()

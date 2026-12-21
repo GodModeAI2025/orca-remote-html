@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662",
+  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
   "checks": [
     {
       "title": "Zugangslink beim Einfügen verdeckt",
@@ -30,6 +30,10 @@
     },
     {
       "title": "HTTPS erklärt die nötige WSS-Zieladresse vor dem Öffnen",
+      "ok": true
+    },
+    {
+      "title": "Der alternative Zugang bleibt auf das Tailnet begrenzt",
       "ok": true
     },
     {
@@ -102,6 +106,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T08:04:30.454Z",
-  "finished": "2026-12-21T08:04:43.105Z"
+  "started": "2026-12-21T13:35:44.894Z",
+  "finished": "2026-12-21T13:36:00.688Z"
 }

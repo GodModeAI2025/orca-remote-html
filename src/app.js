@@ -511,14 +511,16 @@ async function choose(id) {
   }
   return render(!!p.ready)
 }
-async function newPeer() {
+async function newPeer(scan = false) {
   dismiss()
   const choice = await pairing(
     startupWarning ? capability.then((cap) => ({ ...cap, persistent: false })) : capability,
-    records
+    records,
+    scan === true
   )
   if (!choice) return
   const p = new Remote(choice.record, notify)
+  p.mobileOffer = choice.offer.scope === 'mobile'
   add(p)
   const old = current()
   if (old) markLocked(old.peer)
@@ -651,7 +653,11 @@ async function details(id) {
     ['Modus', p.locked ? 'Lesemodus' : 'Steuerung'],
     ['Zugang', p.demo ? 'Demo' : p.saved ? 'Gerät gemerkt' : 'Nur diese Sitzung']
   ]
-  if (!p.demo) values.push(['Adresse', r.endpoint])
+  if (!p.demo)
+    values.push(
+      ['Adresse', r.endpoint],
+      ['Freigabe', p.mobileOffer ? 'Orca Mobile · direkt' : 'Orca-Server']
+    )
   if (s)
     values.push(
       ['Rechnername', s.machineName],
@@ -741,7 +747,8 @@ const actions = {
     if (m) return m.drafts.rescue(m.peer.record.name)
   },
   home: () => choose(null),
-  pair: newPeer,
+  pair: () => newPeer(),
+  scan: () => newPeer(true),
   demo,
   help,
   privacy,

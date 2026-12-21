@@ -1,6 +1,6 @@
 {
   "name": "orca-remote-html",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Privater Browserclient für Orca über Tailscale",
   "private": true,
   "license": "UNLICENSED",
@@ -24,6 +24,7 @@
     "@xterm/xterm": "6.1.0-beta.340",
     "diff": "8.0.4",
     "lucide": "1.94.0",
+    "qr": "0.7.2",
     "tweetnacl": "1.0.3",
     "zod": "4.6.7"
   },

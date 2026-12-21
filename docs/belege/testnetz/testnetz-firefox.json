@@ -6,7 +6,7 @@
     "width": 320,
     "height": 760
   },
-  "sha256": "3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662",
+  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
   "checks": [
     {
       "title": "Zwei getrennte tsnet-Knoten mit lokalem Test-Control und eigenem DERP",
@@ -17,7 +17,7 @@
       "ok": true
     },
     {
-      "title": "Kopplung im Lesemodus",
+      "title": "Kopplung über einen eingescannten Testcode im Lesemodus",
       "ok": true
     },
     {
@@ -74,19 +74,19 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T08:03:56.769Z",
+  "started": "2026-12-21T13:34:08.535Z",
   "transport": {
     "applicationReceived": 104763,
     "applicationSent": 19220,
     "clientReceived": 120908,
-    "clientSent": 33532,
+    "clientSent": 34156,
     "connections": 3,
-    "hostReceived": 32420,
+    "hostReceived": 32996,
     "hostSent": 122284,
     "separateNodes": true,
     "testRelay": true,
     "unexpected": 0,
     "version": "1.102.2"
   },
-  "finished": "2026-12-21T08:04:03.257Z"
+  "finished": "2026-12-21T13:34:15.265Z"
 }

@@ -1,0 +1,151 @@
+{
+  "name": "qr",
+  "engine": "chrome",
+  "version": "159.0.8154.113",
+  "viewport": {
+    "width": 1376,
+    "height": 896
+  },
+  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
+  "checks": [
+    {
+      "title": "Bedienfläche vollständig und mindestens 44 Pixel · #qr-camera",
+      "ok": true
+    },
+    {
+      "title": "Bedienfläche vollständig und mindestens 44 Pixel · #qr-upload",
+      "ok": true
+    },
+    {
+      "title": "Bedienfläche vollständig und mindestens 44 Pixel · #qr-show",
+      "ok": true
+    },
+    {
+      "title": "Keine Kamera beim Start oder Öffnen des Verbindungsdialogs",
+      "ok": true
+    },
+    {
+      "title": "Gerät beim Zeigen des QR-Codes erkennbar",
+      "ok": true
+    },
+    {
+      "title": "Beim Zeigen ausschließlich Bildpunkte, kein Link in URL, Markup oder Formular",
+      "ok": true
+    },
+    {
+      "title": "Code nach Ausblenden gelöscht",
+      "ok": true
+    },
+    {
+      "title": "Angezeigten QR-Code aus dem echten Browserbild wieder eingelesen",
+      "ok": true
+    },
+    {
+      "title": "Nach der Erkennung kein Link im Ziel, Formular oder Webspeicher",
+      "ok": true
+    },
+    {
+      "title": "Unpassender Dateiinhalt erkannt",
+      "ok": true
+    },
+    {
+      "title": "Fremden Code verworfen",
+      "ok": true
+    },
+    {
+      "title": "Ungeeignetes Netzwerk schon beim Scan gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Unvollständige Mobilfreigabe gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Kleiner gedrehter Code im vollständigen Screenshot",
+      "ok": true
+    },
+    {
+      "title": "QR-Bild über simuliertes Browserereignis paste",
+      "ok": true
+    },
+    {
+      "title": "QR-Bild über simuliertes Browserereignis drop",
+      "ok": true
+    },
+    {
+      "title": "Verweigerte Kamera mit Bildalternative",
+      "ok": true
+    },
+    {
+      "title": "Spät erteilte Kamerafreigabe nach Abbruch beendet",
+      "ok": true
+    },
+    {
+      "title": "Kein verspäteter Dialog",
+      "ok": true
+    },
+    {
+      "title": "Kameravorschau mit synthetischer Leerspur",
+      "ok": true
+    },
+    {
+      "title": "Kamera aus beendet die Spur",
+      "ok": true
+    },
+    {
+      "title": "Kamera erneut gestartet",
+      "ok": true
+    },
+    {
+      "title": "Hintergrundereignis beendet die Kamera",
+      "ok": true
+    },
+    {
+      "title": "Synthetische Videospur durch Kamera- und QR-Pipeline erkannt",
+      "ok": true
+    },
+    {
+      "title": "Treffer beendet die Kamera",
+      "ok": true
+    },
+    {
+      "title": "Kamera immer ohne Ton angefragt",
+      "ok": true
+    },
+    {
+      "title": "Kein Ziel vor Bestätigung kontaktiert, kein Upload",
+      "ok": true
+    },
+    {
+      "title": "Virtuelle Chromium-Kamera erkennt den QR-Code ohne API-Ersatz",
+      "ok": true
+    },
+    {
+      "title": "Virtuelle Kamera liefert das erwartete Ziel",
+      "ok": true
+    },
+    {
+      "title": "Virtuelle Kamera ohne Verbindungsversuch vor Bestätigung",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T13:33:53.228Z",
+  "finished": "2026-12-21T13:33:55.959Z"
+}

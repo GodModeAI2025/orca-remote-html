@@ -1,8 +1,8 @@
-# Prüfbericht für Orca Remote HTML 1.0.0
+# Prüfbericht für Orca Remote HTML 1.1.0
 
 **21. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
 
-Die geprüfte HTML-Datei hat 769.286 Bytes. Ihr SHA-256-Wert lautet `3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
+Die geprüfte HTML-Datei hat 837.674 Bytes. Ihr SHA-256-Wert lautet `12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
 
 Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, gespeicherte Dateien zurücklesen und die Ausgabe einer echten Test-Shell empfangen. Zwei getrennte Testprofile ließen sich parallel verbinden. Nach einem Verbindungsverlust blieb die Steuerung gesperrt. Die Prüfung umfasst drei lokale Browser-Engines und ein eigenes Testnetz auf einem Rechner.
 
@@ -14,19 +14,30 @@ Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, 
 | [Seitenbreiten und Trefferflächen](../tests/layout.mjs) | 3 | 441 |
 | [Tastatur und Fokusrückkehr](../tests/keyboard.mjs) | 6 | 330 |
 | [Speicher, Rücksetzung und Leerlauf](../tests/state.mjs) | 3 | 51 |
-| [Kopplung und Ablehnung](../tests/pairing.mjs) | 3 | 65 |
+| [Kopplung und Ablehnung](../tests/pairing.mjs) | 3 | 66 |
+| [QR-Code, Bild und Kamerazugriff](../tests/qr.mjs) | 6 | 184 |
+| [QR-Kopplung mit isolierter Orca-Laufzeit](../tests/qr-live.mjs) | 3 | 76 |
 | [Server, Arbeitsbereiche, Dateien und Shell](../tests/live.mjs) | 6 | 270 |
 | [Agentensitzung mit lokalem Testanbieter](../tests/chat.mjs) | 3 | 75 |
 | [Neustarts des Browsers und des Servers](../tests/restart.mjs) | 3 | 60 |
 | [Zwei Server, zweiter Tab, Ausfälle und echte Downloads](../tests/network.mjs) | 6 | 252 |
-| **Browser gesamt** | **42** | **2.138** |
+| **Browser gesamt** | **51** | **2.399** |
 | Zusätzliches Tailscale-Testnetz | 3 | 48 |
 | [Zusätzliche Terminalprüfung](../tests/pty.mjs) | 3 | 81 |
-| [Verträge und Schutzregeln](../tests/contract.test.mjs) | 1 | 21 |
+| [Verträge und Schutzregeln](../tests/contract.test.mjs) | 1 | 23 |
 
 Eine Einzelprüfung ist eine im Programm ausgewertete Bedingung. Wiederholungen in verschiedenen Browsern, Größen und Betriebsarten zählen getrennt. Geometrie, Fokuswege, Klicks und inhaltliche Resultate sind unterschiedliche Messungen. Die folgenden Detailwerte sind bereits in den zugehörigen Läufen enthalten.
 
 Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0.1 auf macOS mit Apple Silicon. Die Seiten wurden lokal per Datei, im Test über Loopback-HTTP sowie in Chrome zusätzlich über HTTPS geöffnet. Die Dateien in [desktop](belege/desktop), [mobil](belege/mobil), [schmal](belege/schmal) und [breiten](belege/breiten) enthalten pro Lauf Version, Dateiprüfsumme, Zeitraum, benannte Ergebnisse und Fehlerliste. [tools/evidence.mjs](../tools/evidence.mjs) vergleicht die Zuordnung mit der HTML-Datei.
+
+### QR-Code bis zur Arbeit am Projekt
+
+Der Test verwendete neue direkte Zugänge der Version 2, die eine isolierte Orca-Laufzeit erstellt hatte. Nach der lokalen Bilderkennung zeigte der Dialog das erwartete Gerät an. Bis zur Bestätigung gab es keinen Verbindungsversuch. Danach ließ sich im Lesemodus der tatsächliche Serverstatus lesen. Ein mobiler Zugang erreichte das angelegte Testprojekt und lieferte die richtige Dateiänderung. Beim Trennen verschwand der Sitzungseintrag.
+
+- [Chrome](belege/mobil/qr-live-chrome.json) prüfte zusätzlich die Übergabe eines WS-Ziels an einen privaten WSS-Testeingang desselben Servers. Beide Adressen waren vor dem Verbinden sichtbar.
+- [WebKit](belege/mobil/qr-live-webkit.json) und [Firefox](belege/mobil/qr-live-firefox.json) nutzten direkte Testverbindungen mit eigenständiger Kopplung.
+- Die [Bildprüfung](belege/schmal/qr-webkit.json) umfasste auch einen gedrehten Code, das Einlesen eines tatsächlich angezeigten Codes, die Ablehnung fremder Codes, eine beschädigte Bilddatei sowie simulierte Einfüge- und Ziehereignisse. In keinem geprüften Fall speicherte die Seite den Einladungstext als neuen Zugang im Webspeicher.
+- Für die Kamera liefen in allen drei Browsern synthetische Videospuren einschließlich Abbruch, später Erlaubnis, Hintergrundereignis und automatischem Stopp beim Treffer. In [Chrome](belege/desktop/qr-chrome.json) lieferte zusätzlich eine virtuelle Kamera den Code über die unersetzte Browser-API. Die Tests verwendeten weder eine physische Kamera noch Zugangsdaten eines bestehenden Geräts.
 
 ### Stabiler Dateidownload
 
@@ -55,7 +66,7 @@ Der Browser öffnete ein echtes Terminal in einem temporären Projekt. Ein darin
 
 Je Browser liefen zwei voneinander getrennte [tsnet-Knoten](https://tailscale.com/kb/1244/tsnet) mit Tailscale 1.102.2, eigenem [Test-Koordinator](https://pkg.go.dev/tailscale.com/tstest/integration/testcontrol) und lokalem DERP-Relay. Der Browser erreichte den ersten Knoten über einen lokalen Eingang. Ausschließlich der zweite Knoten verband den Testdatenstrom mit der isolierten Orca-Laufzeit. Ein Build-Overlay beschränkte die UDP-Bindung der temporären Testknoten auf Loopback. Die Übertragung lief über das Test-Relay. Auf dem Mac installierte Tailscale-Routen und Benutzerfreigaben blieben unverändert.
 
-Der Test verband genau ein bestätigtes Orca-Ziel mit dem Client. Die drei WebSocket-Verbindungen jedes Durchlaufs entsprachen den beobachteten eingehenden Verbindungen über den zweiten Knoten. Für beide Richtungen wurden die Datenzähler beider Knoten geprüft. Der Browser empfing einen Git-Diff, speicherte Text mit Umlaut und CRLF und las den Inhalt erneut. Die Shell schrieb genau eine Zeile in die Testdatei und sendete eine Antwort an das Terminal.
+Für die Kopplung las die App das QR-Bild ein. Der Test verband genau ein bestätigtes Orca-Ziel mit dem Client. Die drei WebSocket-Verbindungen jedes Durchlaufs entsprachen den beobachteten eingehenden Verbindungen über den zweiten Knoten. Für beide Richtungen wurden die Datenzähler beider Knoten geprüft. Der Browser empfing einen Git-Diff, speicherte Text mit Umlaut und CRLF und las den Inhalt erneut. Die Shell schrieb genau eine Zeile in die Testdatei und sendete eine Antwort an das Terminal.
 
 | Browser | Prüfungen | Verbindungen | Unerwartete Verbindungen am Testziel |
 | --- | ---: | ---: | ---: |
@@ -70,7 +81,7 @@ Die ergänzenden Chrome-Prüfungen mit HTTPS und WSS verwendeten einen lokal abg
 ![Rückfrage auf schmalem Bildschirm](bilder/frage.png) ![Terminal mit Sondertasten im dunklen Modus](bilder/terminal.png)
 
 - **432 Layoutzustände** ergeben sich aus acht Ansichten mit neun Fenstergrößen bei 100 und 135 Prozent der Ausgangsschrift in drei Browsern. Der Bereich reicht von 320 bis 1.440 CSS-Pixeln, einschließlich Querformat und der Umschaltgrenze von 860 auf 861 Pixel.
-- **7.308 Geometriemessungen** betreffen sichtbare Schaltflächen, Links, Auswahlbeschriftungen und Klapptexte. Die Prüfung erfasst Überstand, Breite, bei sichtbarer Mitte Überdeckung und bei gemeldetem groben Zeiger die 44-Pixel-Zielflächen außerhalb der verschachtelten Hilfetexte. [Beispiel für WebKit](belege/breiten/layout-webkit.json)
+- **7.524 Geometriemessungen** betreffen sichtbare Schaltflächen, Links, Auswahlbeschriftungen und Klapptexte. Die Prüfung erfasst Überstand, Breite, bei sichtbarer Mitte Überdeckung und bei gemeldetem groben Zeiger die 44-Pixel-Zielflächen außerhalb der verschachtelten Hilfetexte. [Beispiel für WebKit](belege/breiten/layout-webkit.json)
 - Die [Tastaturprüfung](belege/mobil/tasten-webkit.json) nutzte reale Tastendrücke, darunter Tabulator, Rückwärtsnavigation und Escape. Ein eigener Fokuspunkt am scrollbaren Dialoginhalt behebt den beim Browsercheck gefundenen Fehler.
 - **108 Prüfungen mit axe-core** in zwölf Ansichten ergaben im gewählten Regelsatz keine gemeldete Verletzung. Bei Pfeilen und Rücktaste im Terminal ließ axe zwei Regeln offen. Für die fünf Symbole wurden zusätzlich in neun Profilen Zeichen, Rolle, zugänglicher Name, Zielkennung, Bedienbarkeit und Kontrast geprüft. Die 45 Einzelwerte ergeben 16,90 zu 1 im hellen und 14,64 zu 1 im dunklen Modus. [Helle Darstellung](belege/desktop/bedienung-chrome.json) · [Dunkle Darstellung](belege/schmal/bedienung-webkit.json)
 
@@ -79,6 +90,7 @@ Die Gestaltung orientiert sich an [Peilin Wus Apple Design Skill](https://github
 ## Grenzen
 
 - Kein Login in ein persönliches Tailnet, kein Test über zwei physisch getrennte Geräte, öffentliche Netze oder reale Mobilfunkstrecken. Mobile Fenster und Touch sind simuliert. WebKit im Test ist kein Nachweis für Safari auf einem physischen iPhone.
+- Die QR-Prüfung umfasst direkte Orca-Einladungen. Verbindungen über Orca Relay und Einladungen ohne direkte Zieladresse gehören nicht zum Betriebsmodell dieser Seite.
 - Die Serverprüfungen verwenden Orca 1.4.316 mit temporären Datenverzeichnissen, eigenen Git-Projekten und Test-Shells. Es wurde kein privates Projekt gesteuert. Versionsabweichungen und Berechtigungen können die Funktionsauswahl verändern.
 - Für Agentensitzungen lief hinter dem echten Server ein [lokaler Anbieterersatz](../tests/provider-fixture.mjs). Kein externer Modellaufruf. Die Antworten auf Bot-Aufgaben wurden mit Demo und Vertragstests geprüft. Es wurde keine Nachricht an einen echten Bot gesendet.
 - Die Entwurfsrettung setzt einen laufenden Tab voraus. Abstürze, Deinstallation oder Verlust eines Geräts können ungesicherte Entwürfe und lokale Kopplungen kosten.

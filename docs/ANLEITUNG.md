@@ -2,12 +2,12 @@
 
 Die HTML-Datei läuft auf dem Gerät, das du gerade bedienst. Auf jedem Rechner, den du steuern möchtest, läuft Orca mit einer privaten Freigabe. Tailscale verbindet die Geräte. Du kannst einen Laptop auch als Ziel und einen zweiten Browser als Bediengerät nehmen.
 
-[Einzeldatei herunterladen](https://github.com/GodModeAI2025/orca-remote-html/releases/latest/download/Orca-Remote.html) · [Prüfbericht](PRUEFUNG.md) · [Zurück zum Projekt](../README.md)
+[Orca Remote öffnen](https://godmodeai2025.github.io/orca-remote-html/) · [Einzeldatei herunterladen](https://github.com/GodModeAI2025/orca-remote-html/releases/latest/download/Orca-Remote.html) · [Prüfbericht](PRUEFUNG.md) · [Zurück zum Projekt](../README.md)
 
 ## 1. Die Seite öffnen
 
-1. Lade die Datei aus dem privaten Release herunter. Wenn nur Quelltext erscheint, sichere die Datei als `Orca-Remote.html`. Die Datei hat denselben Inhalt wie `index.html` im Repository.
-2. Öffne die Datei in einem aktuellen Browser. Bei einer Systemvorschau, die keine Skripte ausführt, verwende den Browser oder die unten beschriebene private HTTPS-Variante.
+1. Öffne die [Webseite](https://godmodeai2025.github.io/orca-remote-html/) oder lade die Datei aus dem Release herunter. Wenn nur Quelltext erscheint, sichere die Datei als `Orca-Remote.html`. Die Datei hat denselben Inhalt wie `index.html` im Repository.
+2. Verwende einen aktuellen Browser. Bei einer Systemvorschau, die keine Skripte ausführt, verwende den Browser oder die unten beschriebene private HTTPS-Variante.
 3. Mit **Browser prüfen** siehst du, ob die nötigen Browserfunktionen und eine dauerhafte Schlüsselablage verfügbar sind. Der Test läuft lokal. Die Verbindung zum Ziel prüfst du erst nach der Kopplung.
 4. Über **Demo ausprobieren** kannst du zwei fiktive Rechner öffnen, eine Frage beantworten oder im Demo-Terminal `help` testen. **Demo beenden** verwirft den Demo-Zustand.
 
@@ -16,6 +16,12 @@ Die HTML-Datei läuft auf dem Gerät, das du gerade bedienst. Auf jedem Rechner,
 ## 2. Den Zielrechner freigeben
 
 Auf beiden Geräten muss Tailscale verbunden sein. Die Zugriffsregeln in deinem Tailnet müssen diesen Weg und den verwendeten Port erlauben. Nutze ausschließlich eigene oder ausdrücklich freigegebene Systeme.
+
+### Direkt mit dem QR-Code aus Orca
+
+Öffne auf dem Ziel die Orca-Einstellungen **Mobile**. Wähle die direkte Verbindung und die Tailscale-Adresse dieses Geräts. Halte den neuen QR-Code zum Scannen bereit. Ein Relay-Code kann hier keine direkte Verbindung herstellen. Die Rechte der Mobilfreigabe legt Orca fest.
+
+### Alternativ mit dem Serverlink
 
 1. Öffne auf dem **Zielrechner** in Orca die Einstellungen *Settings → Remote Orca Servers*.
 2. Wähle im Bereich *This computer* bei *Share this computer* die Schaltfläche *Share*. Eine frühere Freigabe findest du über *Manage*.
@@ -26,10 +32,16 @@ Der Link ist vertraulich. Übertrage ihn auf einem geschützten Weg an dein Bedi
 
 ## 3. Im Browser koppeln
 
-1. Klicke **Rechner verbinden** und füge den vollständigen Link in das vorgesehene Feld ein. Die Seite akzeptiert Orcas Serverzugang der Version 2 und den dazugehörigen Weblink. Mobile QR-Einladungen haben einen anderen Berechtigungsumfang.
-2. Über **Ziel prüfen** siehst du zuerst die Zieladresse, den Transport und den Fingerabdruck des Schlüssels aus der Einladung. Prüfe insbesondere, dass du den Link selbst erzeugt oder seine Herkunft unabhängig bestätigt hast. Ein angezeigter Fingerabdruck allein beweist die Herkunft eines Links nicht.
-3. Gib einen kurzen, eindeutigen Namen ein. Auf einem eigenen, geschützten Gerät kannst du **Gerät in diesem Browser merken** aktivieren. Wenn die Auswahl fehlt, bietet der Browser in dieser Umgebung nur eine Sitzung an.
+![Dialog auf einem schmalen Bildschirm mit Kamera, Bild und Link](bilder/qr-kopplung.png)
+
+1. Wähle auf dem zweiten Gerät **QR-Code scannen** und erlaube die Kamera. Halte einen einzelnen Code mit seinem hellen Rand ins Bild. Alternativ kannst du unter **Rechner verbinden** ein Bild öffnen, in den Dialog ziehen, einen Screenshot einfügen oder den vollständigen Link eingeben und **Ziel prüfen** wählen.
+2. Nach der Erkennung siehst du die Zieladresse, den Transport und den Fingerabdruck des Schlüssels aus der Einladung. Prüfe insbesondere, dass du den Link selbst erzeugt oder seine Herkunft unabhängig bestätigt hast. Ein angezeigter Fingerabdruck allein beweist die Herkunft eines Links nicht.
+3. Gib einen kurzen, eindeutigen Namen ein. Mobile-Zugänge und Verbindungen auf GitHub Pages gelten nur für diese Sitzung. Bei einem Serverzugang in einer lokalen oder selbst bereitgestellten Kopie kannst du auf deinem eigenen Gerät **Gerät in diesem Browser merken** wählen, wenn es der Browser unterstützt.
 4. Wähle **Verbinden**. Falls der Browser nach lokalem Netzwerkzugriff fragt, prüfe die Quelle und das Ziel der Anfrage. Nach erfolgreicher Anmeldung erscheint die Übersicht im **Lesemodus**.
+
+Der Scan unterstützt direkte Mobile- und Servereinladungen der Version 2. Die Browser-App prüft den Code lokal. Erst nach deiner Bestätigung baut sie eine Verbindung zum Ziel auf. Wenn die Seite **Sicherer Zugang** anzeigt, verwende die lokale HTML-Datei oder trage die bereits eingerichtete private WSS-Adresse desselben Rechners ein. Kontrolliere beim Wechsel die ursprüngliche und die neue Adresse. Der Rechner muss weiterhin zum Schlüssel der Einladung passen.
+
+**Einen Link als QR-Code anzeigen** geht unter **Rechner verbinden** am Ziel. Füge dort den Link ein und wähle **QR-Code zeigen**. Scanne ihn mit Orca Remote auf dem zweiten Gerät. Nach 90 Sekunden blendet die Seite das Bild aus. Das Ausblenden widerruft den Zugang nicht.
 
 Wiederhole den Vorgang für jeden weiteren Rechner. Auf schmalen Bildschirmen wechselst du über den Namen oben links, auf großen über die Seitenleiste. Die Übersicht und deine Entwürfe sind dem jeweiligen Rechner zugeordnet. Ein gespeicherter Eintrag startet nach dem Öffnen der Seite erst mit **Verbinden**.
 
@@ -69,6 +81,8 @@ Bei einem verlorenen Gerät oder versehentlich geteilten Link widerrufe den Zuga
 
 | Beobachtung | Sinnvoller nächster Schritt |
 | --- | --- |
+| Der Scan startet nicht. | Erlaube den Kamerazugriff oder nutze **Rechner verbinden → Bild öffnen**. Ein gut lesbares PNG, JPEG oder WebP mit höchstens 16 MB eignet sich. |
+| Der Code wird abgewiesen. | Erzeuge einen neuen direkten Code für das Tailnet. Eine allgemeine Webadresse oder ein Relay-Code genügt nicht. |
 | Der Link wird abgewiesen. | Erzeuge einen neuen vollständigen Serverlink für *Another device*. Eine IP-Adresse allein enthält keine Kopplung. |
 | Der Rechner antwortet nicht. | Prüfe Freigabe, Ruhezustand, Tailnet, Port und Browserberechtigungen. Eine Adresse wie `127.0.0.1` zeigt immer auf das Bediengerät selbst. |
 | Die Adresse ist ungeeignet. | Der Client akzeptiert die [Tailscale-IPv4-Spanne](https://tailscale.com/kb/1015/100.x-addresses) `100.64.0.0/10`, Tailscale-IPv6 `fd7a:115c:a1e0::/48`, den [vollständigen MagicDNS-Namen](https://tailscale.com/kb/1081/magicdns) mit `.ts.net` sowie lokale Loopback-Adressen. Die Form einer Adresse garantiert keine Zugehörigkeit zu deinem Tailnet. |
@@ -118,6 +132,8 @@ tailscale serve --https=8443 8087
 Öffne am Bediengerät die von Tailscale für **8443** angezeigte private HTTPS-Adresse. Füge dort den Orca-Link erst im Dialog ein. Die Beispiele laufen im Vordergrund. Beende die von dir gestarteten Prozesse mit Strg+C und kontrolliere den Status. Details zum Betrieb und zu macOS-Einschränkungen stehen in der [Serve-CLI-Dokumentation](https://tailscale.com/kb/1242/tailscale-serve). Die Beispiele sind Einrichtungshinweise. Die Testläufe haben keine persönlichen Tailnet-Routen eingerichtet.
 
 ## Welche Daten bleiben wo?
+
+Die Kamera startet auf Wunsch ohne Ton. Nach einem Treffer, beim Abbrechen, beim Wechsel in den Hintergrund oder nach 90 Sekunden beendet die Seite den Scan. Bilder werden lokal ausgewertet. Achte auf Kopien in der Zwischenablage, in der Fotomediathek und in synchronisierten Ordnern. Zeige den Code nie während einer Bildschirmfreigabe.
 
 Bei einer Verbindung verwendet der Browser Orcas Kopplung, Serverprüfung und verschlüsseltes Protokoll. Die Sitzung nutzt Arbeitsspeicher. Wenn du das Gerät merkst, speichert der Browser Zuordnungsdaten wie Name, Ziel und öffentlichen Schlüssel sowie einen [nicht exportierbaren privaten Geräteschlüssel](https://developer.mozilla.org/en-US/docs/Web/API/CryptoKey/extractable) in IndexedDB. Der Browser kann außerdem öffentliche Schlüssel zur Erkennung von Protokollständen speichern. Der ursprüngliche Zugangslink wird von der Seite nicht als Zugang abgelegt.
 

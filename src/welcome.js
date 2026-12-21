@@ -1,7 +1,10 @@
 import { e, $, need } from './support.js'
-import { ic, tag, btn, sheet, tick, input, hint, outside } from './ui.js'
+import { QRSession, qrControls, cameraAvailable } from './qr.js'
+import { ic, tag, btn, sheet, tick, input, hint, outside, repo } from './ui.js'
 import {
   originOK,
+  privateProxy,
+  address,
   identity,
   parseAccess,
   proposeName,
@@ -70,8 +73,8 @@ const topology = `<svg class="topology" viewBox="0 0 400 296" aria-hidden="true"
 export function instructions() {
   return `<ol class="steps">
  <li><span>1</span><div><h3>Tailscale verbinden</h3><p>Beide Geräte brauchen Zugriff auf dasselbe Tailnet. Lass Orca auf dem Zielrechner geöffnet.</p></div></li>
- <li><span>2</span><div><h3>Zugang erstellen</h3><p>Öffne in Orca die Einstellungen unter „Remote Orca Servers“. Wähle „Share this computer“ und „Another device“.</p></div></li>
- <li><span>3</span><div><h3>Rechner koppeln</h3><p>Wähle die Tailscale-Adresse, erstelle den Link und füge ihn hier ein. Prüfe das Ziel vor dem Verbinden.</p></div></li>
+ <li><span>2</span><div><h3>Zugang erstellen</h3><p>Zeige in Orca unter „Mobile“ den QR-Code für die Tailscale-Adresse an. Alternativ erstelle unter „Remote Orca Servers“ einen Link für „Another device“.</p></div></li>
+ <li><span>3</span><div><h3>Rechner koppeln</h3><p>Scanne den Code mit dieser Seite oder füge den Link ein. Prüfe die Zieladresse. Nach dem Verbinden startest du im Lesemodus.</p></div></li>
  </ol>`
 }
 export function welcome() {
@@ -81,7 +84,8 @@ export function welcome() {
    <div class="eyebrow line">${ic('Network', 17)} Über Tailscale</div>
    <h1>Deine Rechner.<br>Ein Fenster.</h1>
    <p>Arbeite mit deinen Orca-Projekten, beantworte Fragen und steuere Terminals direkt im Browser.</p>
-   <div class="buttons">${btn('pair', 'Rechner verbinden', 'Plus', 'primary large')}${btn('demo', 'Demo ausprobieren', 'CirclePlay', 'quiet large')}</div>
+   <div class="buttons">${btn('pair', 'Rechner verbinden', 'Plus', 'primary large')}${btn('scan', 'QR-Code scannen', 'ScanQrCode', 'quiet large')}</div>
+   ${btn('demo', 'Demo ausprobieren', 'CirclePlay', 'text try-demo')}
   </div>
   ${topology}
  </section>
@@ -100,11 +104,14 @@ export function help() {
       `
  <details open><summary>Welcher Link funktioniert?</summary>
  <p>Verwende in „This computer“ den Serverzugang für ein anderes Gerät. Bei einer bestehenden Freigabe findest du ihn unter „Manage“. Wähle unter „Address“ die Tailscale-Adresse und kopiere den mit „Create link“ erzeugten Zugangslink. Jede neue Kopplung braucht einen frischen Link.</p>
- <p>Diese Seite akzeptiert Orca-Serverlinks der Version 2 und die zugehörigen Weblinks. Mobile Einladungen gehören in Orca Mobile. Behandle den Link wie ein Passwort.</p></details>
+ <p>Für einen QR-Code öffne „Mobile“ in Orca. Wähle eine direkte Tailscale-Adresse. Hier funktionieren direkte Mobile- und Serverzugänge der Version 2 sowie die zugehörigen Weblinks. Orca Relay wird nicht verwendet. Behandle Code und Bild wie ein Passwort.</p></details>
  <details><summary>Keine Verbindung?</summary>
  <p>Starte Tailscale auf beiden Geräten. Prüfe, ob die Zieladresse im Link stimmt, die Freigabe noch läuft und dein Tailnet den gewählten Port zulässt. Erlaube im Browser bei Bedarf den lokalen Netzwerkzugriff für diese Seite.</p>
  <p>Eine Seite über HTTPS kann eine ungesicherte WebSocket-Adresse im Tailnet blockieren. Öffne die HTML-Datei lokal auf deinem Rechner oder nutze einen von dir eingerichteten WSS-Zugang. Deaktiviere keine Sicherheitseinstellungen. Eine öffentliche Freigabe ist nicht erforderlich.</p>
  <p>Geeignet sind 100.64.0.0 bis 100.127.255.255, Tailscale-IPv6 und vollständige Gerätenamen mit der Endung .ts.net. Für einen Test am selben Rechner geht auch localhost. Der Browser kann die tatsächliche Tailnet-Mitgliedschaft nicht erkennen.</p></details>
+ <details><summary>Wie kopple ich mit einem QR-Code?</summary>
+ <p>Rufe Orca Remote auf dem zweiten Gerät auf und wähle „QR-Code scannen“. Erlaube die Kamera für diesen Scan. Du kannst im Verbindungsdialog auch ein QR-Bild öffnen, hineinziehen oder einen Screenshot einfügen.</p>
+ <p>Zeigt Orca nur einen Link, öffne auf dem Zielrechner diese Seite, wähle „Rechner verbinden“, füge den Link ein und wähle „QR-Code zeigen“. Vermeide beim Anzeigen jede Bildschirmfreigabe. Der Code verschwindet nach 90 Sekunden. Die Gültigkeit regelt Orca.</p></details>
  <details><summary>Wie beende ich den Zugriff?</summary><p>„Trennen“ schließt diese Verbindung. „Vergessen“ löscht die lokale Kopplung. Widerrufe den Gerätezugang zusätzlich auf dem Rechner in Orca unter „Remote Orca Servers“ in der Verwaltung der aktiven Zugänge.</p></details>
  <details><summary>Was lässt sich steuern?</summary>
  <p>Nach dem Verbinden kannst du Projekte, Git-Änderungen, Chats, Bot-Aufgaben und Terminals einsehen. Aktiviere die Steuerung für die aktuelle Verbindung, um Nachrichten zu senden, eine Eingabe zu beantworten, Arbeitsbereiche zu verwalten, Textdateien zu bearbeiten und Terminalbefehle abzusetzen.</p>
@@ -117,9 +124,10 @@ export function privacy() {
     title: 'Datenschutz & Lizenzen',
     body: `
  <p>Orca Remote ist ein unabhängiger Client. Diese HTML-Datei lädt weder Bibliotheken noch Schriften nach. Sie sendet keine Nutzungsstatistiken. Externe Links öffnen sich erst auf Wunsch.</p>
+ <h3>QR-Code</h3><p>Die Kamera startet erst auf Wunsch und ohne Ton. Die App wertet Bilder im Browser aus und beendet den Zugriff nach einem Treffer, beim Schließen, beim Wechsel in den Hintergrund oder nach 90 Sekunden. Sie speichert weder Kamerabilder noch QR-Codes. Lösche eigene Screenshots und Zwischenablagen nach Gebrauch.</p>
  <h3>Zugriff</h3><p>Beim Verbinden stellt der Browser eine direkte WebSocket-Verbindung zum bestätigten Ziel her. Orcas Client authentifiziert den Server mit dem im Link enthaltenen öffentlichen Schlüssel. Prüfe die Herkunft des Links. Die Adresse allein beweist keine Mitgliedschaft im Tailnet.</p>
  <p>Der Serverzugang kann weitreichende Rechte einschließlich Shell-Zugriff erteilen. Der Lesemodus verhindert Fehleingaben in dieser Oberfläche. Berechtigungen kontrollierst du auf dem Zielrechner und im Tailnet.</p>
- <h3>Lokale Daten</h3><p>Im Sitzungsmodus bleibt die Kopplung nur im Arbeitsspeicher. „Gerät merken“ speichert Name, Adresse, öffentlichen Schlüssel, Zuordnungsdaten und einen nicht exportierbaren privaten Geräteschlüssel im Browser. Orca kann sich die bereits verwendete Protokollversion für einen öffentlichen Schlüssel merken. Nutze das nur mit einem eigenen, vertrauenswürdigen Profil.</p>
+ <h3>Lokale Daten</h3><p>Im Sitzungsmodus bleibt die Kopplung nur im Arbeitsspeicher. Auf GitHub Pages sowie bei Mobile-Codes gilt die Kopplung nur für die Sitzung. „Gerät merken“ speichert bei einem Serverlink in der lokalen Datei oder auf einem eigenen Ursprung Name, Adresse, öffentlichen Schlüssel, Zuordnungsdaten und einen nicht exportierbaren privaten Geräteschlüssel im Browser. Orca kann sich die bereits verwendete Protokollversion für einen öffentlichen Schlüssel merken. Nutze das nur mit einem eigenen, vertrauenswürdigen Profil.</p>
  <p>Der Browser hält Entwürfe im offenen Tab. Unter „Rechner verwalten“ kannst du einzelne Entwürfe als Textdatei auf deinem Gerät sichern. Trennen, Neuladen und 15 Minuten Inaktivität beenden die Sitzung. Dauerhaft gemerkte Rechner kannst du im selben Browser wieder verbinden. Auf dem Zielsystem bleiben Sitzungen, Nachrichten, Shell-Verlauf und gespeicherte Dateien nach den dort geltenden Regeln erhalten.</p>
  <p>Agenten können externe Dienste verwenden. Teile keine Zugangsdaten in Chats. Die Demo sendet keine Nachrichten. Diese Seite stellt keine WebMCP-Werkzeuge zur Fernsteuerung bereit.</p>
  <h3>Quellen & Lizenzen</h3>${$('#legal').innerHTML}`
@@ -128,6 +136,7 @@ export function privacy() {
 export async function diagnostics(probe) {
   const ok = typeof WebSocket === 'function' && !!globalThis.crypto?.getRandomValues && originOK()
   const capable = await probe
+  const canSave = capable.persistent && !location.hostname.endsWith('.github.io')
   const rows = [
     [
       'Seitenadresse',
@@ -142,11 +151,18 @@ export async function diagnostics(probe) {
     ],
     ['WebSocket', typeof WebSocket === 'function', 'Verbindung zu Orca'],
     ['Zufallsquelle', !!globalThis.crypto?.getRandomValues, 'Sitzungsschlüssel'],
+    [
+      'QR-Kamera',
+      cameraAvailable(),
+      cameraAvailable()
+        ? 'Schnittstelle verfügbar. Zugriff erst beim Scan.'
+        : 'Bild öffnen oder Link einfügen.'
+    ],
     ['Lokaler Speicher', capable.local && capable.db, 'Geräteliste und Schlüsselspeicher'],
     [
       'Geräteschlüssel',
-      capable.persistent,
-      capable.persistent ? 'Speichern und Signieren geprüft' : 'Nur Verbindung für diese Sitzung'
+      canSave,
+      canSave ? 'Speichern und Signieren geprüft' : 'Nur Verbindung für diese Sitzung'
     ]
   ]
   return sheet({
@@ -162,61 +178,133 @@ export async function diagnostics(probe) {
  <p>Dieser Test läuft lokal. Er liest keine Netzwerkgeräte aus. Ob ein bestimmter Rechner erreichbar ist und Orca antwortet, zeigt erst der Verbindungsversuch.</p>`
   })
 }
-export async function pairing(probe, peers) {
+async function chooseEndpoint(offer) {
+  const original = address(offer.endpoint)
+  try {
+    return checkConnection(offer.endpoint)
+  } catch (err) {
+    if (err.code !== 'mixed') throw err
+  }
+  return sheet({
+    title: 'Sicherer Zugang',
+    save: 'Ziel prüfen',
+    body:
+      hint(
+        'Diese HTTPS-Seite braucht WSS für ein entferntes Ziel. Der Code enthält eine WS-Adresse.',
+        'warn'
+      ) +
+      `<p>Freigegebenes Ziel<br><code dir="ltr">${e(original.display)}</code></p>` +
+      '<p>Öffne die lokale HTML-Datei im Browser und scanne den Code dort erneut. Oder verwende unten die bereits eingerichtete WSS-Adresse desselben Orca-Rechners.</p>' +
+      outside(
+        repo + '/releases/latest/download/Orca-Remote.html',
+        'HTML-Datei laden',
+        'quiet',
+        'ExternalLink'
+      ) +
+      input(
+        'secure',
+        'Eigener WSS-Zugang im Tailnet',
+        '',
+        'type="url" autocapitalize="off" spellcheck="false" maxlength="512" placeholder="wss://rechner.team.ts.net"'
+      ) +
+      '<small>Nur verwenden, wenn du zum Beispiel Tailscale Serve für genau diesen Rechner eingerichtet hast. Der Schlüssel aus der Einladung bleibt verbindlich.</small>',
+    submit: ({ secure }) => privateProxy(secure, original.url)
+  })
+}
+
+export async function pairing(probe, peers, scan = false) {
+  let qr
   const result = await sheet({
     title: 'Rechner verbinden',
     save: 'Ziel prüfen',
     body: `
- <p>Kopiere auf dem Zielrechner in Orca den Zugangslink aus „Remote Orca Servers“ für ein anderes Gerät.</p>
- <label class="field"><span>Orca-Zugangslink</span><input id="f-link" name="link" type="password" maxlength="${MAX_INPUT}" autocomplete="new-password" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="orca://pair… oder Weblink" autofocus></label>
- ${hint('Der Link ermöglicht Zugriff auf den Rechner. Verwende nur einen Link, den du selbst erstellt oder geprüft hast.')}
- <details><summary>Wo finde ich den Link?</summary>${instructions()}</details>`,
-    submit: async ({ link }, form) => {
+ ${qrControls()}
+ <div id="qr-display" hidden>
+   <canvas role="img" aria-label="Geheimer Zugangscode für das zweite Gerät"></canvas>
+   <strong dir="ltr" id="qr-target"></strong>
+   <p>Auf dem zweiten Gerät in Orca Remote „QR-Code scannen“ wählen.</p>
+   <button id="qr-hide" class="quiet" type="button">Code ausblenden</button>
+ </div>
+ <div id="qr-text">
+ <label class="field"><span>Orca-Zugangslink</span><input id="f-link" name="link" type="password" maxlength="${MAX_INPUT}" autocomplete="new-password" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="orca://pair… oder Weblink" ${scan || matchMedia('(pointer:coarse)').matches ? '' : 'autofocus'}></label>
+ <button id="qr-show" class="text" type="button">${ic('QrCode')}<span>QR-Code zeigen</span></button>
+ ${hint('Code und Link gewähren Zugriff. Verwende nur eine vertrauenswürdige Einladung. Zeige den Code nie in einer Bildschirmfreigabe.')}
+ <details><summary>Wo finde ich den Code oder Link?</summary>${instructions()}</details></div>`,
+    opened: (form) => {
+      qr = QRSession(form, scan)
+    },
+    submit: ({ link }, form) => {
+      const raw = qr.take(link)
+      if (raw === null) return false
       let offer
       try {
-        offer = parseAccess(link)
+        offer = parseAccess(raw)
       } catch (err) {
         form.elements.link.select()
         throw err
       }
-      const target = checkConnection(offer.endpoint)
       const records = peers()
       need(
         !records.some((x) => x.publicKeyB64 === offer.publicKeyB64),
         'Für diesen Server gibt es bereits einen Eintrag. Verbinde ihn über die Rechnerliste oder vergiss ihn vor einer neuen Kopplung.'
       )
-      const [finger, cap] = await Promise.all([identity(offer.publicKeyB64), probe])
-      return { finger, offer, cap, target, name: proposeName(offer, records) }
+      return { offer, name: proposeName(offer, records) }
     }
-  })
+  }).finally(() => qr?.close())
   if (!result) return
-  const { finger, offer, cap, target, name } = result
-  const choice = await sheet({
-    title: 'Ziel bestätigen',
-    save: 'Verbinden',
-    body:
-      `<div class="peer-card">${ic('Laptop', 24)}<div><div class="eyebrow">${e(target.type)} · ${target.tls ? 'WSS' : 'WS'}</div><strong dir="ltr">${e(target.display)}</strong></div></div>` +
-      input('name', 'Name für diesen Rechner', name, 'autofocus autocorrect="off" maxlength="48"') +
-      `<div class="finger"><b>${e(finger.label)}</b><code>${e(finger.text)}</code></div>` +
-      (cap.persistent
-        ? tick('save', 'Gerät in diesem Browser merken') +
-          `<small>Nur auf einem eigenen Gerät. Dein Browser speichert dafür einen Geräteschlüssel.</small>`
-        : hint('In diesem Browser gilt der Zugang nur bis zum Trennen.')) +
-      hint('Prüfe die Adresse und Herkunft des Links. Die Verbindung startet im Lesemodus.'),
-    submit: (f) => {
-      const known = peers()
-      need(
-        !known.some((x) => x.publicKeyB64 === offer.publicKeyB64),
-        'Dieser Rechner ist bereits vorhanden.'
-      )
-      return {
-        record: newRecord(offer, checkAlias(f.name, known)),
-        offer,
-        mode: f.save && cap.persistent ? 'remember' : 'session',
-        capability: cap
+  const { offer, name } = result
+  let accepted = false
+  try {
+    const target = await chooseEndpoint(offer)
+    if (!target) return
+    const original = address(offer.endpoint)
+    offer.endpoint = target.url
+    const [finger, cap] = await Promise.all([identity(offer.publicKeyB64), probe])
+    const mobile = offer.scope === 'mobile'
+    const remember = cap.persistent && !mobile && !location.hostname.endsWith('.github.io')
+    const choice = await sheet({
+      title: 'Ziel bestätigen',
+      save: 'Verbinden',
+      body:
+        `<div class="peer-card">${ic('Laptop', 24)}<div><div class="eyebrow">${e(target.type)} · ${target.tls ? 'WSS' : 'WS'}</div><strong dir="ltr">${e(target.display)}</strong></div></div>` +
+        (original.url !== target.url
+          ? `<p>Ursprüngliches Ziel <code dir="ltr">${e(original.display)}</code>. Bestätige nur, wenn beide Adressen zu deinem Rechner gehören.</p>`
+          : '') +
+        (mobile
+          ? hint('Orca Mobile · nur für diese Sitzung. Der Rechner bestimmt die Mobilrechte.')
+          : '') +
+        input(
+          'name',
+          'Name für diesen Rechner',
+          name,
+          (matchMedia('(pointer:coarse)').matches ? '' : 'autofocus ') +
+            'autocorrect="off" maxlength="48"'
+        ) +
+        `<div class="finger"><b>${e(finger.label)}</b><code>${e(finger.text)}</code></div>` +
+        (remember
+          ? tick('save', 'Gerät in diesem Browser merken') +
+            `<small>Nur auf einem eigenen Gerät. Dein Browser speichert dafür einen Geräteschlüssel.</small>`
+          : mobile
+            ? ''
+            : '<small>Auf dieser Seite gilt der Zugang nur für diese Sitzung.</small>') +
+        hint('Prüfe Adresse und Herkunft der Einladung. Du startest im Lesemodus.'),
+      submit: (f) => {
+        const known = peers()
+        need(
+          !known.some((x) => x.publicKeyB64 === offer.publicKeyB64),
+          'Dieser Rechner ist bereits vorhanden.'
+        )
+        return {
+          record: newRecord(offer, checkAlias(f.name, known)),
+          offer,
+          mode: f.save && remember ? 'remember' : 'session',
+          capability: cap
+        }
       }
-    }
-  })
-  if (!choice) offer.deviceToken = ''
-  return choice
+    })
+    accepted = !!choice
+    return choice
+  } finally {
+    if (!accepted) offer.deviceToken = ''
+  }
 }

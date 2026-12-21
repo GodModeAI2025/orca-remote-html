@@ -840,6 +840,91 @@ code.id {
   position: relative;
   max-width: 600px;
 }
+.hero .try-demo {
+  margin: 8px 0 -7px -8px;
+  min-height: max(44px, var(--tap));
+}
+.qr-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 10px;
+}
+.qr-actions button,
+#qr-text button,
+#qr-display button {
+  min-height: max(var(--tap), 44px);
+  white-space: normal;
+  justify-content: center;
+}
+#qr-camera[aria-expanded='true'] {
+  color: var(--bad);
+  background: var(--bad-bg);
+}
+#qr-view {
+  margin-top: 16px;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #080d15;
+}
+.viewfinder {
+  height: clamp(150px, 40dvh, 350px);
+  display: grid;
+  place-items: center;
+}
+.viewfinder video {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+#qr-note {
+  font-size: 0.925rem;
+  margin: 10px 0 16px;
+  line-height: 1.4;
+  color: var(--secondary-label);
+}
+#qr-display {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#qr-hide {
+  margin: 14px auto 0;
+}
+#qr-display canvas {
+  display: block;
+  width: min(100%, max(52dvh, 210px), 370px);
+  height: auto;
+  aspect-ratio: 1;
+  background: white;
+  image-rendering: pixelated;
+  margin: 0 auto 15px;
+  border-radius: 12px;
+  forced-color-adjust: none;
+}
+#qr-text {
+  border-top: 1px solid var(--divider);
+  padding-top: 15px;
+}
+#qr-text .field {
+  margin: 0;
+}
+#qr-text button {
+  margin: 1px 0 6px -9px;
+}
+#qr-text details {
+  margin-bottom: 0;
+}
+@media (max-width: 480px) {
+  .hero .buttons button.large {
+    width: 100%;
+    justify-content: center;
+  }
+  .qr-actions {
+    gap: 8px;
+  }
+}
 .hero .eyebrow {
   margin-bottom: 16px;
   color: var(--tint);
