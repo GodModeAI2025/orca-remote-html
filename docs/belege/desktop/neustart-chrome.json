@@ -1,0 +1,95 @@
+{
+  "name": "neustart",
+  "engine": "chrome",
+  "version": "159.0.8154.113",
+  "viewport": {
+    "width": 1376,
+    "height": 896
+  },
+  "sha256": "48c58b7321e835759e18f1c50a9c3f76fe7d47b8e3f354d91635a9871a245985",
+  "checks": [
+    {
+      "title": "Ausgangsprojekt quittiert",
+      "ok": true
+    },
+    {
+      "title": "Ausgangszugriff freigeschaltet",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    },
+    {
+      "title": "Browser vollständig neu gestartet, Adressbuch erhalten",
+      "ok": true
+    },
+    {
+      "title": "Keine automatische Verbindung nach Browserneustart",
+      "ok": true
+    },
+    {
+      "title": "Wieder verbunden mit altem Geräteschlüssel",
+      "ok": true
+    },
+    {
+      "title": "Steuerung nach Browserneustart gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Flüchtiger Entwurf war nicht dauerhaft gespeichert",
+      "ok": true
+    },
+    {
+      "title": "Beim Serverstopp sofort gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Automatische Wiederverbindung nach Neustart des Servers",
+      "ok": true
+    },
+    {
+      "title": "Wiederverbunden im Lesemodus",
+      "ok": true
+    },
+    {
+      "title": "Projekt und Notiz unverändert",
+      "ok": true
+    },
+    {
+      "title": "Ungespeicherter Entwurf hat die Zieldatei nicht geändert",
+      "ok": true
+    },
+    {
+      "title": "Alle Verbindungen nur zum Testprofil",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    },
+    {
+      "title": "Vergessener Zugang nach weiterem Browserneustart entfernt",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T07:46:56.254Z",
+  "finished": "2026-12-21T07:47:10.353Z"
+}

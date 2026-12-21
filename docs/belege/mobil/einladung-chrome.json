@@ -1,0 +1,107 @@
+{
+  "name": "einladung",
+  "engine": "chrome",
+  "version": "159.0.8154.113",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sha256": "48c58b7321e835759e18f1c50a9c3f76fe7d47b8e3f354d91635a9871a245985",
+  "checks": [
+    {
+      "title": "Zugangslink beim Einfügen verdeckt",
+      "ok": true
+    },
+    {
+      "title": "Ungeeignete Adresse abgewiesen",
+      "ok": true
+    },
+    {
+      "title": "Zugangslink beim Einfügen verdeckt",
+      "ok": true
+    },
+    {
+      "title": "Mobile Linkart getrennt erklärt",
+      "ok": true
+    },
+    {
+      "title": "Zugangslink beim Einfügen verdeckt",
+      "ok": true
+    },
+    {
+      "title": "HTTPS erklärt die nötige WSS-Zieladresse vor dem Öffnen",
+      "ok": true
+    },
+    {
+      "title": "Zugangslink beim Einfügen verdeckt",
+      "ok": true
+    },
+    {
+      "title": "Bestätigung zeigt MagicDNS",
+      "ok": true
+    },
+    {
+      "title": "Geheimer Link aus dem ersten Formular entfernt",
+      "ok": true
+    },
+    {
+      "title": "Zugangslink beim Einfügen verdeckt",
+      "ok": true
+    },
+    {
+      "title": "Bestätigung zeigt Tailscale IPv6",
+      "ok": true
+    },
+    {
+      "title": "Geheimer Link aus dem ersten Formular entfernt",
+      "ok": true
+    },
+    {
+      "title": "Zugangslink beim Einfügen verdeckt",
+      "ok": true
+    },
+    {
+      "title": "Bestätigung zeigt 100.127.255.255",
+      "ok": true
+    },
+    {
+      "title": "Geheimer Link aus dem ersten Formular entfernt",
+      "ok": true
+    },
+    {
+      "title": "Keine Verbindungen von abgewiesenen oder abgebrochenen Eingaben",
+      "ok": true
+    },
+    {
+      "title": "Dateistart mit privatem WS-Zugang über die isolierte Testadresse",
+      "ok": true
+    },
+    {
+      "title": "Neue Kopplung gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Sitzungslink aus Seite, URL und Geräteliste ferngehalten",
+      "ok": true
+    },
+    {
+      "title": "Vorhandenes Gerät erkannt, keine zweite Kopplung",
+      "ok": true
+    },
+    {
+      "title": "Nur für die Sitzung gekoppelte Station entfernt",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T07:46:09.222Z",
+  "finished": "2026-12-21T07:46:23.538Z"
+}

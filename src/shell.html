@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '__HASH__'; style-src 'unsafe-inline'; connect-src ws: wss:; font-src data:; img-src data:; worker-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Deine eigenen Orca-Rechner im Tailnet. Projekte, Chats, Dateien und Terminals gemeinsam im Blick.">
+<title>Orca Remote</title>
+<link rel="icon" href="__LOGO__">
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<div id="app">
+ <aside id="rail" aria-label="Rechner und Navigation">
+  <div class="brandline">
+   <button class="brand" data-do="home" aria-label="Orca Remote · Start"><img width="37" height="37" alt="" src="__LOGO__"><span>Orca <strong>Remote</strong></span></button>
+   <button class="icon" id="add" data-do="pair" title="Rechner hinzufügen" aria-label="Rechner hinzufügen"></button>
+  </div>
+  <div id="systems"></div>
+  <nav id="wide-actions" aria-label="Ansichten"></nav>
+  <div class="rail-foot" id="foot"></div>
+ </aside>
+ <div id="space">
+  <header id="bar"></header>
+  <div id="notice"></div>
+  <div id="urgent" role="alert"></div>
+  <div id="soon" role="status"></div>
+  <main id="main" tabindex="-1">
+    <div class="startup">
+     <img width="56" height="56" alt="" src="__LOGO__">
+     <h1>Orca Remote</h1>
+     <p id="startup">Öffne die vollständige HTML-Datei in einem aktuellen Browser mit aktiviertem JavaScript.</p>
+    </div>
+  </main>
+  <div id="toast" role="status" aria-atomic="true"></div>
+  <nav id="narrow-actions" aria-label="Mobile Ansichten"></nav>
+ </div>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+ <form id="dialog-form" novalidate autocomplete="off">
+  <header></header>
+  <div id="sheet" role="region" tabindex="0" aria-labelledby="dialog-title"></div>
+  <div id="feedback" role="alert"></div>
+  <footer></footer>
+ </form>
+</dialog>
+<template id="legal">__LEGAL__</template>
+<script>__SCRIPT__</script>
+</body>
+</html>

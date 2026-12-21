@@ -1,0 +1,183 @@
+{
+  "name": "netz-datei",
+  "engine": "webkit",
+  "version": "27.2",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sha256": "48c58b7321e835759e18f1c50a9c3f76fe7d47b8e3f354d91635a9871a245985",
+  "checks": [
+    {
+      "title": "Echte WebSocket-Verbindung über lokale Teststrecke",
+      "ok": true
+    },
+    {
+      "title": "Genau ein nicht exportierbarer Geräteschlüssel in IndexedDB",
+      "ok": true
+    },
+    {
+      "title": "Erster Rechner hat ein echtes Terminal",
+      "ok": true
+    },
+    {
+      "title": "Ausführung nennt den ersten Rechner",
+      "ok": true
+    },
+    {
+      "title": "Wirkung vor der Antwort beobachtet",
+      "ok": true
+    },
+    {
+      "title": "Bei verlorener Empfangsbestätigung warnt die Seite vor Wiederholung",
+      "ok": true
+    },
+    {
+      "title": "Keine Steuerung bei abgerissener Verbindung",
+      "ok": true
+    },
+    {
+      "title": "Erneuter Stream auf dem ersten Rechner",
+      "ok": true
+    },
+    {
+      "title": "Steuerung nach Wiederverbindung gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Keine Wiederholung nach Verbindungsabbruch und Rückkehr",
+      "ok": true
+    },
+    {
+      "title": "Testterminal geschlossen und zum Arbeitsbereich zurückgekehrt",
+      "ok": true
+    },
+    {
+      "title": "Offener Speicherdialog bei Verbindungsverlust geschlossen",
+      "ok": true
+    },
+    {
+      "title": "Entwurf beim Verbindungsabbruch der richtigen Datei zugeordnet",
+      "ok": true
+    },
+    {
+      "title": "Download als lokale Textdatei",
+      "ok": true
+    },
+    {
+      "title": "Während der Unterbrechung gesicherter Entwurf mit CRLF unverändert",
+      "ok": true
+    },
+    {
+      "title": "Entwurf im selben Tab nach Wiederverbindung erhalten",
+      "ok": true
+    },
+    {
+      "title": "Keine veraltete Freigabe nach Dialogabbruch",
+      "ok": true
+    },
+    {
+      "title": "Wortlaut des Entwurfs bleibt erhalten",
+      "ok": true
+    },
+    {
+      "title": "Abbruch vor dem Speichern hat keine Dateiwirkung",
+      "ok": true
+    },
+    {
+      "title": "Zweiter Rechner startet gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Entwurf des ersten Rechners nicht unter zweitem Gerät zugänglich",
+      "ok": true
+    },
+    {
+      "title": "Zweiter Rechner zeigt ein eigenes Projekt",
+      "ok": true
+    },
+    {
+      "title": "Kein fremdes Projekt in der Auswahl",
+      "ok": true
+    },
+    {
+      "title": "Temporäres Gerät hinterlässt keinen weiteren Geräteschlüssel",
+      "ok": true
+    },
+    {
+      "title": "Bestätigung nennt das richtige Ziel",
+      "ok": true
+    },
+    {
+      "title": "Speicherwirkung auf dem zweiten Rechner",
+      "ok": true
+    },
+    {
+      "title": "Kein Überschreiben des ersten Rechners bei gleichnamiger Datei",
+      "ok": true
+    },
+    {
+      "title": "Zum ursprünglichen Entwurf zurückgekehrt",
+      "ok": true
+    },
+    {
+      "title": "Nach Wechsel zum ersten Rechner erneut gesperrt",
+      "ok": true
+    },
+    {
+      "title": "Entwürfe bleiben pro Rechner getrennt",
+      "ok": true
+    },
+    {
+      "title": "Neuer Tab kennt nur das gemerkte Gerät",
+      "ok": true
+    },
+    {
+      "title": "Eigenständiger Lesemodus im zweiten Tab",
+      "ok": true
+    },
+    {
+      "title": "Geänderter Gerätename im ersten Tab",
+      "ok": true
+    },
+    {
+      "title": "Keine Freigabe unter geändertem Namen",
+      "ok": true
+    },
+    {
+      "title": "Entfernung des Schlüssels beendet die Verbindung auch im anderen Tab",
+      "ok": true
+    },
+    {
+      "title": "Keine eigenen Schlüssel oder Gerätedaten nach Entfernen",
+      "ok": true
+    },
+    {
+      "title": "Temporärer Zugang endet beim Neuladen",
+      "ok": true
+    },
+    {
+      "title": "Verbindungen nur zu den beiden Testprofilen",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T07:50:15.645Z",
+  "finished": "2026-12-21T07:50:59.624Z"
+}

@@ -1,0 +1,115 @@
+{
+  "name": "chat",
+  "engine": "chrome",
+  "version": "159.0.8154.113",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sha256": "48c58b7321e835759e18f1c50a9c3f76fe7d47b8e3f354d91635a9871a245985",
+  "checks": [
+    {
+      "title": "Keine Bearbeitung ohne Bestätigung",
+      "ok": true
+    },
+    {
+      "title": "Keine Übergabe an das lokale Testprogramm vor Zustimmung",
+      "ok": true
+    },
+    {
+      "title": "Orca liefert die Meldung des lokalen Testprogramms",
+      "ok": true
+    },
+    {
+      "title": "Eine Übergabe an den simulierten Anbieter",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf TESTFREIGABE",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · TESTFREIGABE",
+      "ok": true
+    },
+    {
+      "title": "Konkreter Befehl vor Freigabe erkennbar",
+      "ok": true
+    },
+    {
+      "title": "Abgebrochene Freigabe sendet keine Entscheidung",
+      "ok": true
+    },
+    {
+      "title": "Ablehnung erreicht genau die Testanfrage",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf TESTFRAGE",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · TESTFRAGE",
+      "ok": true
+    },
+    {
+      "title": "Konkrete Auswahl an die richtige Frage",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf TESTFREIGABE2",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · TESTFREIGABE2",
+      "ok": true
+    },
+    {
+      "title": "Befehl auch im Bestätigungsdialog sichtbar",
+      "ok": true
+    },
+    {
+      "title": "Einmalige Zusage erreicht genau die lokale Testanfrage",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf TESTSTOPP",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · TESTSTOPP",
+      "ok": true
+    },
+    {
+      "title": "Stopp verworfen",
+      "ok": true
+    },
+    {
+      "title": "Laufenden Testauftrag angehalten",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf Fortsetzen",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · Fortsetzen",
+      "ok": true
+    },
+    {
+      "title": "Verlauf nach erneutem Öffnen",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T07:46:33.805Z",
+  "finished": "2026-12-21T07:47:13.220Z"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "orca-remote-html",
+  "version": "1.0.0",
+  "description": "Privater Browserclient für Orca über Tailscale",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "test": "npm run check && node --test tests/*.test.mjs",
+    "browser": "node tests/browser.mjs",
+    "qa:offline": "node tests/run.mjs",
+    "qa": "node tests/run.mjs --live",
+    "format:check": "prettier --check 'src/*.js' src/style.css 'tools/*.mjs' 'tests/*.mjs'"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.2",
+    "@primer/octicons": "19.44.0",
+    "@xterm/addon-fit": "0.12.0-beta.336",
+    "@xterm/xterm": "6.1.0-beta.340",
+    "diff": "8.0.4",
+    "lucide": "1.94.0",
+    "tweetnacl": "1.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}
