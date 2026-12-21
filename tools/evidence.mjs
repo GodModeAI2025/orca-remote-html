@@ -36,7 +36,7 @@ for (const engine of engines)
 assert.equal(summary.total, expected.size)
 assert.equal(summary.reports.length, expected.size)
 const versions = new Map()
-const total = { browser: 0, testnetz: 0, axe: 0, symbols: 0, geometry: 0, buttons: 0 }
+const total = { browser: 0, testnetz: 0, terminal: 0, axe: 0, symbols: 0, geometry: 0, buttons: 0 }
 const read = async (file, engine) => {
   const d = await json(file)
   assert.equal(d.sha256, sha256, file)
@@ -104,7 +104,20 @@ for (const engine of engines) {
     'hostReceived'
   ])
     assert.ok(m[k] > 100, k)
+  assert.equal(d.checks.length, 16)
   total.testnetz += d.checks.length
+  const pty = await read('terminal/signale-' + engine + '.json', engine)
+  assert.equal(pty.checks.length, 27)
+  assert.deepEqual(
+    pty.signals.map((k) => k.key),
+    ['left', 'right', 'up', 'down', 'esc', 'backspace', 'tab', 'enter', 'ctrlc']
+  )
+  assert.deepEqual(
+    pty.signals.map((k) => k.received),
+    ['1b5b44', '1b5b43', '1b5b41', '1b5b42', '1b', '7f', '09', '0d', '03']
+  )
+  assert.ok(pty.signals.every((k) => k.received === k.expected))
+  total.terminal += pty.checks.length
 }
 console.log('HTML', sha256)
 console.log('Profile', Object.fromEntries(versions))

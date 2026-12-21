@@ -69,6 +69,12 @@ test('Eine lokal ausführbare Seite mit genau einem Skript und passender Inhalts
     /<(?:link|script|img|iframe|form)\b[^>]+(?:src|href|action)=["'](?:https?:)?\/\//i
   )
 })
+test('Die einzelne HTML-Datei bleibt beim Textabruf frei von Terminal-Steuerbytes', async () => {
+  const html = await readFile(path.resolve(root, 'index.html'))
+  const invalid = html.filter((byte) => (byte < 32 && byte !== 10 && byte !== 9) || byte === 127)
+  assert.equal(invalid.length, 0)
+  assert.deepEqual(Buffer.from(html.toString('utf8')), html)
+})
 test('Adressen am Tailscale-Rand, IPv6, MagicDNS und lokale Testrechner', () => {
   for (const a of [
     'ws://100.64.0.0:80',

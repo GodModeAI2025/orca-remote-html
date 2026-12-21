@@ -2,7 +2,7 @@
 
 **21. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
 
-Die geprüfte HTML-Datei hat 769.271 Bytes. Ihr SHA-256-Wert lautet `48c58b7321e835759e18f1c50a9c3f76fe7d47b8e3f354d91635a9871a245985`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
+Die geprüfte HTML-Datei hat 769.298 Bytes. Ihr SHA-256-Wert lautet `078c0736782b43342fe8a78228c154522baeefc5af70240fd237fb8815cd854b`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
 
 Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, gespeicherte Dateien zurücklesen und die Ausgabe einer echten Test-Shell empfangen. Zwei getrennte Testprofile ließen sich parallel verbinden. Nach einem Verbindungsverlust blieb die Steuerung gesperrt. Die Prüfung umfasst drei lokale Browser-Engines und ein eigenes Testnetz auf einem Rechner.
 
@@ -21,11 +21,16 @@ Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, 
 | [Zwei Server, zweiter Tab, Ausfälle und echte Downloads](../tests/network.mjs) | 6 | 252 |
 | **Browser gesamt** | **42** | **2.138** |
 | Zusätzliches Tailscale-Testnetz | 3 | 48 |
-| [Verträge und Schutzregeln](../tests/contract.test.mjs) | 1 | 20 |
+| [Zusätzliche Terminalprüfung](../tests/pty.mjs) | 3 | 81 |
+| [Verträge und Schutzregeln](../tests/contract.test.mjs) | 1 | 21 |
 
 Eine Einzelprüfung ist eine im Programm ausgewertete Bedingung. Wiederholungen in verschiedenen Browsern, Größen und Betriebsarten zählen getrennt. Geometrie, Fokuswege, Klicks und inhaltliche Resultate sind unterschiedliche Messungen. Die folgenden Detailwerte sind bereits in den zugehörigen Läufen enthalten.
 
 Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0.1 auf macOS mit Apple Silicon. Die Seiten wurden lokal per Datei, im Test über Loopback-HTTP sowie in Chrome zusätzlich über HTTPS geöffnet. Die Dateien in [desktop](belege/desktop), [mobil](belege/mobil), [schmal](belege/schmal) und [breiten](belege/breiten) enthalten pro Lauf Version, Dateiprüfsumme, Zeitraum, benannte Ergebnisse und Fehlerliste. [tools/evidence.mjs](../tools/evidence.mjs) vergleicht die Zuordnung mit der HTML-Datei.
+
+### Stabiler Dateidownload
+
+Beim ersten Abruf des Entwicklungsstands über die Textausgabe der GitHub-CLI wurden neun rohe Steuerzeichen in JavaScript-Textkonstanten anders dargestellt. Der Git-Blob und der Checkout stimmten mit der lokalen Datei überein. Der Build schreibt diese Zeichen nun als Escape-Sequenzen, bevor er die Inhaltsrichtlinie berechnet. Ein eigener Vertragstest prüft die gesamte HTML-Datei auf solche Steuerbytes. Sämtliche aufgeführten Läufe beziehen sich auf die so erzeugte Fassung.
 
 ## Aussagekräftige Fälle
 
@@ -41,6 +46,10 @@ Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0.1 a
 | Ein Zugang wird im anderen Tab vergessen. | Die Verbindung des ersten Tabs endete und der eigene Geräteschlüssel wurde aus IndexedDB entfernt. | [Zweiter Tab](belege/desktop/netz-webkit.json) |
 | Browser oder Server werden neu gestartet. | Ein gespeichertes Gerät blieb nach Browserstart zunächst getrennt. Nach Serverneustart kehrte die laufende Seite in den Lesemodus zurück. Das vergessene Gerät blieb entfernt. | [Neustart](belege/desktop/neustart-firefox.json) |
 | Geräteliste beschädigt oder Sitzung inaktiv | Rücksetzung ließ fremde Schlüssel unberührt. Die Prüfung verwendete eine vorgestellte Browseruhr für Warnung, Verlängerung und Sitzungsende. | [Speicher und Leerlauf](belege/schmal/speicher-chrome.json) |
+
+### Sondertasten am empfangenden Terminal
+
+Der Browser öffnete ein echtes Terminal in einem temporären Projekt. Ein darin gestarteter lokaler Testprozess zeichnete die empfangenen Bytes auf und gab sie an die Oberfläche zurück. Alle neun Tasten lieferten einzeln die erwarteten Werte. Dazu gehörten die vier Pfeile, Esc, Rücktaste, Tab, Enter und Strg+C. Das Abbrechen vor Enter und Strg+C hinterließ keine Eingabe. Bei der Bestätigung empfing der Prozess jeweils genau die erwartete Folge. Die [Chrome-Prüfung](belege/terminal/signale-chrome.json) verwendete Klicks, die Prüfungen mit [WebKit](belege/terminal/signale-webkit.json) und [Firefox](belege/terminal/signale-firefox.json) simulierten Antippen.
 
 ### Transport über zwei Tailscale-Knoten
 
@@ -95,6 +104,9 @@ Für die Vollprüfung auf einem POSIX-System mit Git, OpenSSL, Chrome und Orca s
 export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 export ORCA_CLI_COMMAND="/Pfad/zur/orca-CLI"
 ORH_SCREENSHOTS=1 ORH_WORKERS=2 npm run qa -- chrome webkit firefox
+ORH_REPORT=artifacts/terminal node tests/pty.mjs chrome
+ORH_REPORT=artifacts/terminal WIDTH=390 HEIGHT=844 node tests/pty.mjs webkit
+ORH_REPORT=artifacts/terminal WIDTH=320 HEIGHT=760 node tests/pty.mjs firefox
 ```
 
 Neue Läufe erhalten unter `artifacts/` eigene Ordner. Das optionale separate Testnetz ist mit seinen Quellen und Reproduktionshinweisen im privaten Nachweispaket dokumentiert. Die Web-App benötigt keines dieser Testwerkzeuge.

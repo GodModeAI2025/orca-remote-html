@@ -60,7 +60,14 @@ if (sourceFiles.length !== Object.keys(data.files).length)
         .filter((f) => !sourceFiles.includes(src + f))
         .join(', ')
   )
-const script = framework.outputFiles[0].text.trim()
+// esbuild can emit literal terminal control bytes in xterm's character constants.
+// Escape these before calculating the CSP digest so text-only downloads stay identical.
+const script = framework.outputFiles[0].text
+  .trim()
+  .replace(
+    /"([\x00-\x08\x0b-\x1f\x7f])"/g,
+    (_, c) => '"\\x' + c.charCodeAt(0).toString(16).padStart(2, '0') + '"'
+  )
 if (/<\/script/i.test(script)) throw Error('Unerwartetes Skriptende')
 const cssText = (await load(lib + '@xterm/xterm/css/xterm.css')) + '\n' + (await load('src/style.css'))
 const style = (
@@ -123,6 +130,7 @@ const parts = {
   LEGAL: legal
 }
 const html = template.replace(/__(HASH|STYLE|LOGO|LEGAL|SCRIPT)__/g, (_, name) => parts[name])
+if (/[\x00-\x08\x0b-\x1f\x7f]/.test(html)) throw Error('Steuerzeichen in der HTML-Datei')
 const check = process.argv.includes('--check')
 for (const [file, body] of [
   ['index.html', html],
