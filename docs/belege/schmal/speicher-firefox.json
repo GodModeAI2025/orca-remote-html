@@ -6,7 +6,7 @@
     "width": 320,
     "height": 760
   },
-  "sha256": "078c0736782b43342fe8a78228c154522baeefc5af70240fd237fb8815cd854b",
+  "sha256": "3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662",
   "checks": [
     {
       "title": "Keine Verbindung über ungeprüfte URL-Parameter",
@@ -78,6 +78,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T07:55:34.835Z",
-  "finished": "2026-12-21T07:55:36.458Z"
+  "started": "2026-12-21T08:04:23.036Z",
+  "finished": "2026-12-21T08:04:24.731Z"
 }

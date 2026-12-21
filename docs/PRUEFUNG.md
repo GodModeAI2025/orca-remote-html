@@ -2,7 +2,7 @@
 
 **21. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
 
-Die geprüfte HTML-Datei hat 769.298 Bytes. Ihr SHA-256-Wert lautet `078c0736782b43342fe8a78228c154522baeefc5af70240fd237fb8815cd854b`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
+Die geprüfte HTML-Datei hat 769.286 Bytes. Ihr SHA-256-Wert lautet `3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
 
 Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, gespeicherte Dateien zurücklesen und die Ausgabe einer echten Test-Shell empfangen. Zwei getrennte Testprofile ließen sich parallel verbinden. Nach einem Verbindungsverlust blieb die Steuerung gesperrt. Die Prüfung umfasst drei lokale Browser-Engines und ein eigenes Testnetz auf einem Rechner.
 
@@ -30,7 +30,7 @@ Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0.1 a
 
 ### Stabiler Dateidownload
 
-Beim ersten Abruf des Entwicklungsstands über die Textausgabe der GitHub-CLI wurden neun rohe Steuerzeichen in JavaScript-Textkonstanten anders dargestellt. Der Git-Blob und der Checkout stimmten mit der lokalen Datei überein. Der Build schreibt diese Zeichen nun als Escape-Sequenzen, bevor er die Inhaltsrichtlinie berechnet. Ein eigener Vertragstest prüft die gesamte HTML-Datei auf solche Steuerbytes. Sämtliche aufgeführten Läufe beziehen sich auf die so erzeugte Fassung.
+Beim ersten Abruf des Entwicklungsstands über die Textausgabe der GitHub-CLI wurden neun rohe Steuerzeichen in JavaScript-Textkonstanten anders dargestellt. Der Git-Blob und der Checkout stimmten mit der lokalen Datei überein. Der Build schreibt diese Zeichen nun als Escape-Sequenzen, bevor er die Inhaltsrichtlinie berechnet. Die Textausgabe der GitHub-CLI 2.101.0 wandelte außerdem drei Unicode-Escape-Sequenzen in der Eingabeprüfung um. Die Regel verwendet deshalb für diese Zeichen die gleichwertige kurze Hex-Schreibweise. Der Vergleich aller 65.536 UTF-16-Codeeinheiten ergab keine Abweichung. Ein Vertragstest prüft die HTML-Datei auf beide Ursachen. Sämtliche aufgeführten Läufe beziehen sich auf die so erzeugte Fassung.
 
 ## Aussagekräftige Fälle
 
