@@ -21,6 +21,8 @@ const matrix = {
   state: { schmal: 'speicher' },
   keyboard: { desktop: 'tasten', mobil: 'tasten' },
   layout: { breiten: 'layout' },
+  qr: { desktop: 'qr', schmal: 'qr' },
+  'qr-live': { mobil: 'qr-live' },
   pairing: { mobil: 'einladung' },
   live: { desktop: 'runtime', mobil: 'runtime' },
   chat: { mobil: 'chat' },

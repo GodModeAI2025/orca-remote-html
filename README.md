@@ -2,15 +2,19 @@
 
 Mit einer einzigen HTML-Datei kannst du von einem zweiten Gerät aus auf deine Orca-Rechner zugreifen. Wähle im Browser den gewünschten Rechner, öffne das Projekt und prüfe zum Beispiel, ob ein Agent eine Rückfrage hat oder ein Terminal noch arbeitet.
 
-**[HTML-Datei herunterladen](https://github.com/GodModeAI2025/orca-remote-html/releases/latest/download/Orca-Remote.html)** · [Einrichtung und Hilfe](docs/ANLEITUNG.md) · [Prüfbericht](docs/PRUEFUNG.md) · [Quellen und Lizenzen](THIRD_PARTY_NOTICES.md)
+**[Orca Remote öffnen](https://godmodeai2025.github.io/orca-remote-html/)** · [HTML-Datei herunterladen](https://github.com/GodModeAI2025/orca-remote-html/releases/latest/download/Orca-Remote.html) · [Einrichtung und Hilfe](docs/ANLEITUNG.md) · [Prüfbericht](docs/PRUEFUNG.md) · [Quellen und Lizenzen](THIRD_PARTY_NOTICES.md)
 
 ![Übersicht mit zwei fiktiven Rechnern, Projekten und offenen Fragen](docs/bilder/uebersicht.png)
 
 ## In drei Schritten verbinden
 
-1. **Auf dem Zielrechner** öffnest du Orca und wählst unter *Settings → Remote Orca Servers → This computer* die Freigabe *Share* oder *Manage*. Wähle *Another device*, die Tailscale-Adresse und *Create link*. Halte den Zugangslink geheim. [Orca beschreibt die Serverfreigabe hier.](https://orca.dev/docs/remote-servers)
-2. **Auf dem zweiten Gerät** verbindest du Tailscale und öffnest die heruntergeladene `Orca-Remote.html` oder die hier enthaltene `index.html` im Browser. Über **Demo ausprobieren** kannst du die Oberfläche auch offline kennenlernen.
-3. **In der Seite** wählst du **Rechner verbinden**, fügst den Link ein und klickst auf **Ziel prüfen**. Prüfe Adresse und Herkunft, gib dem Gerät einen eindeutigen Namen und wähle **Verbinden**. Alle Verbindungen starten im Lesemodus.
+1. Verbinde beide Geräte mit deinem Tailnet. Öffne am Zielrechner in den Orca-Einstellungen **Mobile** und zeige den QR-Code für die direkte Tailscale-Adresse.
+2. Öffne [Orca Remote](https://godmodeai2025.github.io/orca-remote-html/) auf dem zweiten Gerät und wähle **QR-Code scannen**. Ohne Kamera kannst du unter **Rechner verbinden → Bild öffnen** einen Screenshot verwenden.
+3. Prüfe die Zieladresse und den Fingerabdruck. Benenne den Rechner und wähle **Verbinden**. Die Sitzung beginnt im Lesemodus.
+
+**Wenn die Seite „Sicherer Zugang“ anzeigt**, enthält der Code eine entfernte `ws://`-Adresse. Öffne die heruntergeladene HTML-Datei lokal und scanne erneut oder verwende die private `wss://`-Adresse, die du für denselben Rechner eingerichtet hast. [Anleitung für Tailscale Serve](docs/ANLEITUNG.md#privater-https--und-wss-zugang)
+
+**Wenn Orca nur einen Link anzeigt**, kannst du ihn unter **Rechner verbinden** direkt einfügen oder mit **QR-Code zeigen** auf dem Zielrechner zum Scannen bereitstellen. Behandle Code, Bild und Link wie ein Passwort. Unter [Remote Orca Servers](https://orca.dev/docs/remote-servers) findest du den Serverzugang für *Another device*.
 
 Für weitere Geräte wiederholst du die Kopplung mit dem Link des jeweiligen Rechners. Der Client braucht keine Installation oder eigene Vermittlung. Auf jedem Ziel muss die freigegebene Orca-Laufzeit erreichbar sein. Tailscale und die Zugriffsregeln verwaltest du auf deinen Geräten.
 
@@ -30,10 +34,10 @@ Das Zielsystem bestimmt, welche Dienste, Agenten und Rechte zur Verfügung stehe
 
 - Eine Kopplung kann weitreichende Rechte einschließlich Shell-Zugriff erteilen. Der Lesemodus schützt vor Fehleingaben in dieser Oberfläche. Er begrenzt keine Rechte auf dem Server.
 - Auf **Lesemodus → Steuerung erlauben** kannst du gezielt Eingaben erlauben. Nach einem Rechnerwechsel oder einer Verbindungsunterbrechung wird die Steuerung wieder gesperrt.
-- Der Zugang gilt standardmäßig für die Sitzung. **Gerät in diesem Browser merken** steht bei geeigneter Schlüsselablage zur Wahl. Mit **Gerät vergessen** entfernst du den lokalen Zugang. Den Zugriff widerrufst du auf dem Ziel in Orca.
+- Bei Mobile-Codes und auf GitHub Pages gilt der Zugang nur für die Sitzung. Bei Serverzugängen in einer lokalen oder selbst bereitgestellten Kopie steht **Gerät in diesem Browser merken** bei geeigneter Schlüsselablage zur Wahl. Mit **Gerät vergessen** entfernst du den lokalen Zugang. Den Zugriff widerrufst du auf dem Ziel in Orca.
 - **Entwürfe sichern** lädt offene Texte lokal herunter. Ungesendete Eingaben bleiben bis zum Trennen, Neuladen oder Ablauf der Sitzung im Speicher des Tabs.
 - Die Oberfläche enthält keine Telemetrie, keine extern geladenen Schriften und keine eingebetteten Drittseiten. Aufgerufene Agenten und Befehle können selbst externe Dienste ansprechen.
-- Nutze eine vertrauenswürdige Kopie. Eine Freigabe über öffentliche Webseiten, öffentliche Ports oder Tunnel ins öffentliche Internet ist für dieses Projekt nicht vorgesehen.
+- Die öffentliche Seite liefert ausschließlich die App. QR-Bilder werden im Browser ausgewertet. Halte den Dienst auf dem Zielrechner im privaten Netz. Verwende nur direkte Einladungen der Version 2. Relay-Codes werden hier nicht unterstützt.
 
 ## Technische Grundlage
 
@@ -53,4 +57,4 @@ npm test
 
 `npm test` vergleicht den Build mit der ausgelieferten Datei und führt die Vertragstests aus. Für die [Browser- und Serverprüfungen](docs/PRUEFUNG.md) gibt es getrennte Programme. Personenbezogene Einstellungen und Kopplungsdaten gehören in kein Repository.
 
-Der eigene Projektcode bleibt privat. Für die eingebundenen Komponenten gelten die [beigefügten Lizenzen](THIRD_PARTY_NOTICES.md).
+Für die eingebundenen Komponenten gelten die [beigefügten Lizenzen](THIRD_PARTY_NOTICES.md).

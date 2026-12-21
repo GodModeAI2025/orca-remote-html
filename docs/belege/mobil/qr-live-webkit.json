@@ -1,0 +1,121 @@
+{
+  "name": "qr-live",
+  "engine": "webkit",
+  "version": "27.2",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
+  "checks": [
+    {
+      "title": "Das Anzeigen sendet keine Daten",
+      "ok": true
+    },
+    {
+      "title": "Noch keine Verbindung in der Vorschau · Server",
+      "ok": true
+    },
+    {
+      "title": "Einladung nicht in URL, Markup, Eingaben oder Webspeicher · Server",
+      "ok": true
+    },
+    {
+      "title": "Genau ein bestätigtes Ziel · Server",
+      "ok": true
+    },
+    {
+      "title": "Status der wirklichen Orca-Laufzeit · Server",
+      "ok": true
+    },
+    {
+      "title": "Start im Lesemodus · Server",
+      "ok": true
+    },
+    {
+      "title": "Einladung nach Verbindung nicht im Webspeicher · Server",
+      "ok": true
+    },
+    {
+      "title": "Richtige Freigabe am Gerät · Server",
+      "ok": true
+    },
+    {
+      "title": "Einmaliger Zugang nach dem Trennen entfernt · Server",
+      "ok": true
+    },
+    {
+      "title": "Direkte Mobile-Einladung nach Scan erkannt",
+      "ok": true
+    },
+    {
+      "title": "Mobile-Freigabe nur für die Sitzung",
+      "ok": true
+    },
+    {
+      "title": "Noch keine Verbindung in der Vorschau · Mobil",
+      "ok": true
+    },
+    {
+      "title": "Einladung nicht in URL, Markup, Eingaben oder Webspeicher · Mobil",
+      "ok": true
+    },
+    {
+      "title": "Genau ein bestätigtes Ziel · Mobil",
+      "ok": true
+    },
+    {
+      "title": "Status der wirklichen Orca-Laufzeit · Mobil",
+      "ok": true
+    },
+    {
+      "title": "Start im Lesemodus · Mobil",
+      "ok": true
+    },
+    {
+      "title": "Einladung nach Verbindung nicht im Webspeicher · Mobil",
+      "ok": true
+    },
+    {
+      "title": "Nach QR-Mobilfreigabe temporäres Projekt geöffnet",
+      "ok": true
+    },
+    {
+      "title": "Richtige Änderung nach der mobilen Kopplung gelesen",
+      "ok": true
+    },
+    {
+      "title": "Nach der Projektprobe wieder im Lesemodus",
+      "ok": true
+    },
+    {
+      "title": "Richtige Freigabe am Gerät · Mobil",
+      "ok": true
+    },
+    {
+      "title": "Einmaliger Zugang nach dem Trennen entfernt · Mobil",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-21T13:37:06.243Z",
+  "channels": {
+    "Server": {
+      "connections": 2,
+      "unexpected": 0
+    },
+    "Mobil": {
+      "connections": 2,
+      "unexpected": 0
+    }
+  },
+  "finished": "2026-12-21T13:37:23.295Z"
+}

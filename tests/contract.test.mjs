@@ -145,10 +145,43 @@ test('Eingaben aus Orca, Weblink und Code ergeben dasselbe Ziel', () => {
     assert.equal(offer.scope, 'runtime')
   }
 })
-test('Mobile, abweichende, unvollständige und übergroße Einladungen verwerfen', () => {
+test('Eine direkte Mobile-Einladung behält ihre eigene Gerätekennung und den gebundenen Schlüssel', () => {
+  const mobile = code({ scope: 'mobile', pairedDeviceId: 'phone-123' })
+  for (const raw of [
+    mobile,
+    orca + mobile,
+    'orca://pair#' + mobile,
+    ui.nativeUrl(server) + '#pairing=' + mobile
+  ]) {
+    const offer = ui.parseAccess(raw)
+    assert.equal(offer.scope, 'mobile')
+    assert.equal(offer.pairedDeviceId, 'phone-123')
+    assert.equal(offer.publicKeyB64, key)
+    assert.equal(offer.endpoint, server + '/')
+  }
+})
+test('Separater WSS-Zugang nur für ein passendes WS-Ziel von einer HTTPS-Seite', () => {
+  const proxy = 'wss://station.qa.ts.net'
+  assert.equal(ui.privateProxy(proxy, server, loc('https:')).url, proxy + '/')
+  for (const alt of [
+    'ws://station.qa.ts.net',
+    'wss://127.0.0.1',
+    'wss://site.invalid',
+    'wss://station.qa.ts.net/?key=123',
+    'wss://100.64.10.17'
+  ])
+    assert.throws(() => ui.privateProxy(alt, server, loc('https:')), ui.Notice)
+  for (const source of ['ws://localhost:9000', 'ws://another.qa.ts.net', proxy])
+    assert.throws(() => ui.privateProxy(proxy, source, loc('https:')), ui.Notice)
+  assert.throws(() => ui.privateProxy(proxy, server, loc('file:')), ui.Notice)
+})
+test('Unvollständige Mobile-Codes, ungeeignete und übergroße Einladungen verwerfen', () => {
   for (const x of [
     code({ v: 1 }),
     code({ scope: 'mobile' }),
+    code({ scope: 'mobile', pairedDeviceId: 'wrong path' }),
+    code({ scope: 'mobile', pairedDeviceId: 'a'.repeat(129) }),
+    code({ scope: 'mobile', pairedDeviceId: 'dev1', endpoint: 'relay://example.invalid' }),
     code({ scope: 'other' }),
     code({ scope: undefined }),
     code({ deviceToken: '' }),

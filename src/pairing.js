@@ -102,6 +102,23 @@ export function checkConnection(endpoint, loc = location) {
   )
   return a
 }
+// An HTTPS page cannot dial an unencrypted remote WebSocket. Accept only the
+// user's explicitly configured Tailnet TLS endpoint, never a URL from a QR extension.
+export function privateProxy(value, original, loc = location) {
+  const target = address(original)
+  need(
+    loc.protocol === 'https:' && !target.tls && target.type !== 'Lokal',
+    'Für diesen Zugang ist keine alternative WSS-Adresse vorgesehen.'
+  )
+  const server = address(String(value || '').trim())
+  need(
+    server.type === 'MagicDNS' && server.tls,
+    'Verwende die eingerichtete WSS-Adresse im eigenen Tailnet, zum Beispiel wss://rechner.team.ts.net.'
+  )
+  if (target.type === 'MagicDNS')
+    need(target.hostName === server.hostName, 'Der Rechnername muss mit dem im QR-Code übereinstimmen.')
+  return server
+}
 export function nativeUrl(endpoint) {
   const a = address(endpoint)
   const u = new URL(a.url)
@@ -168,13 +185,21 @@ export function parseAccess(raw) {
     BAD
   )
   need(
-    offer.scope !== 'mobile',
-    'Das ist eine Einladung für Orca Mobile. Erstelle unter „Remote Orca Servers“ einen Zugangslink für ein anderes Gerät.'
+    offer.scope === 'runtime' || offer.scope === 'mobile',
+    'Dieser Code enthält keine eindeutige Orca-Freigabe. Erstelle einen neuen Zugang in Orca.'
   )
-  need(
-    offer.scope === 'runtime',
-    'Dieser Link enthält keine Freigabe als Orca-Server. Erstelle einen neuen Link in „Remote Orca Servers“.'
-  )
+  // Orca's direct mobile offers identify the paired device. No scope conversion
+  // or relay fallback. The host remains the authority for every operation.
+  if (offer.scope === 'mobile') {
+    need(
+      /^[A-Za-z0-9._:-]{1,128}$/.test(offer.pairedDeviceId || ''),
+      'Die Mobile-Einladung enthält keine gültige Gerätekennung. Zeige in Orca einen neuen QR-Code an.'
+    )
+    need(
+      /^wss?:\/\//.test(offer.endpoint),
+      'Dieser Mobile-Code hat kein direktes Ziel. Wähle in Orca die Tailscale-Adresse für eine lokale Verbindung ohne Relay.'
+    )
+  }
   const a = address(offer.endpoint)
   if (outer)
     need(

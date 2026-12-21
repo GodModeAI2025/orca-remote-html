@@ -1,5 +1,9 @@
 import {
   Plus,
+  ScanQrCode,
+  QrCode,
+  ImageUp,
+  CameraOff,
   Laptop,
   Monitor,
   ChevronRight,
@@ -66,6 +70,10 @@ import { e, say, $, $$ } from './support.js'
 
 const icons = {
   Plus,
+  ScanQrCode,
+  QrCode,
+  ImageUp,
+  CameraOff,
   Laptop,
   Monitor,
   ChevronRight,
@@ -154,7 +162,7 @@ export const ib = (action, text, icon, value, options = '', classes = '') =>
 export const outside = (link, text, cl = 'text', icon = 'ExternalLink') =>
   `<a href="${e(link)}" target="_blank" rel="noopener noreferrer" class="${cl}">${ic(icon)}<span>${e(text)}</span></a>`
 export const githubLink = () =>
-  `<a class="icon github" href="${repo}" aria-label="Privates Projekt auf GitHub öffnen" title="Privates Projekt auf GitHub öffnen" rel="noopener noreferrer" target="_blank">${ic('GitHub')}</a>`
+  `<a class="icon github" href="${repo}" aria-label="Projekt auf GitHub öffnen" title="Projekt auf GitHub öffnen" rel="noopener noreferrer" target="_blank">${ic('GitHub')}</a>`
 export const hint = (message, level = '') =>
   message
     ? `<div class="hint ${level}">${ic(level === 'error' || level === 'warn' ? 'TriangleAlert' : level === 'good' ? 'CircleCheck' : 'Info', 17)}<span>${e(message)}</span></div>`

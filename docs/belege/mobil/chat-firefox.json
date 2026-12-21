@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662",
+  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
   "checks": [
     {
       "title": "Keine Bearbeitung ohne Bestätigung",
@@ -110,6 +110,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T08:06:08.883Z",
-  "finished": "2026-12-21T08:06:50.325Z"
+  "started": "2026-12-21T13:38:56.592Z",
+  "finished": "2026-12-21T13:39:36.867Z"
 }
