@@ -462,7 +462,7 @@ export async function terminal(ctx, t) {
       need(!/[\r\n]/.test(text), 'Nur einzelne Zeilen lassen sich ohne Eingabetaste senden.')
     if (!special)
       need(
-        !/[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/.test(text),
+        !/[\x00-\x09\x0b-\x1f\x7f-\x9f\u202A-\u202E\u2066-\u2069]/.test(text),
         'Die Eingabe enthält nicht sichtbare Steuerzeichen.'
       )
     const action =

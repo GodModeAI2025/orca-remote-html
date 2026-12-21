@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "078c0736782b43342fe8a78228c154522baeefc5af70240fd237fb8815cd854b",
+  "sha256": "3fd05c120d3f6b4e6dc0f815f11d93bb7188558dc75a687bcc70bce263f58662",
   "checks": [
     {
       "title": "WSS an lokal abgebildeten .ts.net-Testnamen mit eigenem TLS-Zertifikat",
@@ -178,6 +178,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T07:59:26.795Z",
-  "finished": "2026-12-21T08:00:07.468Z"
+  "started": "2026-12-21T08:06:50.905Z",
+  "finished": "2026-12-21T08:07:30.750Z"
 }

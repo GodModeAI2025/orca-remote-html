@@ -73,6 +73,8 @@ test('Die einzelne HTML-Datei bleibt beim Textabruf frei von Terminal-Steuerbyte
   const html = await readFile(path.resolve(root, 'index.html'))
   const invalid = html.filter((byte) => (byte < 32 && byte !== 10 && byte !== 9) || byte === 127)
   assert.equal(invalid.length, 0)
+  // CLI text output also reformats JSON-style escapes for C0 and C1 control characters.
+  assert.doesNotMatch(html.toString('utf8'), /\\u00(?:0[0-8be-f]|1[0-9a-f]|[89][0-9a-f])/i)
   assert.deepEqual(Buffer.from(html.toString('utf8')), html)
 })
 test('Adressen am Tailscale-Rand, IPv6, MagicDNS und lokale Testrechner', () => {
