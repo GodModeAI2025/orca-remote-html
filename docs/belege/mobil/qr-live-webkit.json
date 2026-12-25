@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
+  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
   "checks": [
     {
       "title": "Das Anzeigen sendet keine Daten",
@@ -106,7 +106,7 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T21:18:37.880Z",
+  "started": "2026-12-25T22:59:35.220Z",
   "channels": {
     "Server": {
       "connections": 2,
@@ -117,5 +117,5 @@
       "unexpected": 0
     }
   },
-  "finished": "2026-12-25T21:19:01.415Z"
+  "finished": "2026-12-25T22:59:48.828Z"
 }

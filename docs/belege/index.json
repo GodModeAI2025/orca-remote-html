@@ -1,9 +1,9 @@
 {
-  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
+  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
   "live": true,
   "pass": true,
   "total": 57,
-  "checks": 2909,
+  "checks": 2927,
   "failed": [],
   "reports": [
     {
@@ -67,7 +67,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-chrome.json",
-      "checks": 42
+      "checks": 44
     },
     {
       "number": 8,
@@ -76,7 +76,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-chrome.json",
-      "checks": 42
+      "checks": 44
     },
     {
       "number": 9,
@@ -85,7 +85,7 @@
       "profile": "breiten",
       "suite": "layout",
       "file": "breiten/layout-chrome.json",
-      "checks": 203
+      "checks": 205
     },
     {
       "number": 10,
@@ -166,7 +166,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-webkit.json",
-      "checks": 42
+      "checks": 44
     },
     {
       "number": 19,
@@ -175,7 +175,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-webkit.json",
-      "checks": 42
+      "checks": 44
     },
     {
       "number": 20,
@@ -184,7 +184,7 @@
       "profile": "breiten",
       "suite": "layout",
       "file": "breiten/layout-webkit.json",
-      "checks": 203
+      "checks": 205
     },
     {
       "number": 21,
@@ -265,7 +265,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-firefox.json",
-      "checks": 42
+      "checks": 44
     },
     {
       "number": 30,
@@ -274,7 +274,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-firefox.json",
-      "checks": 42
+      "checks": 44
     },
     {
       "number": 31,
@@ -283,7 +283,7 @@
       "profile": "breiten",
       "suite": "layout",
       "file": "breiten/layout-firefox.json",
-      "checks": 203
+      "checks": 205
     },
     {
       "number": 32,

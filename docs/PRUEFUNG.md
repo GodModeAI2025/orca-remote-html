@@ -1,8 +1,8 @@
-# Prüfbericht für Orca Remote HTML 1.2.1
+# Prüfbericht für Orca Remote HTML 1.2.2
 
-**25. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
+**25. und 26. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
 
-Die geprüfte HTML-Datei hat 887.870 Bytes. Ihr SHA-256-Wert lautet `810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
+Die geprüfte HTML-Datei hat 888.442 Bytes. Ihr SHA-256-Wert lautet `2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
 
 Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, gespeicherte Dateien zurücklesen und die Ausgabe einer echten Test-Shell empfangen. Zwei getrennte Testprofile ließen sich parallel verbinden. Nach einem Verbindungsverlust blieb die Steuerung gesperrt. Die Prüfung umfasst drei lokale Browser-Engines und ein eigenes Testnetz auf einem Rechner.
 
@@ -11,8 +11,8 @@ Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, 
 | Teil | Läufe | Bestandene Einzelprüfungen |
 | --- | ---: | ---: |
 | [Offline-Bedienung](../tests/browser.mjs) einschließlich der Demo | 9 | 612 |
-| [Tastenfeld, Belegung und Diktat](../tests/deck.mjs) | 6 | 252 |
-| [Seitenbreiten und Trefferflächen](../tests/layout.mjs) | 3 | 609 |
+| [Tastenfeld, Belegung und Diktat](../tests/deck.mjs) | 6 | 264 |
+| [Seitenbreiten und Trefferflächen](../tests/layout.mjs) | 3 | 615 |
 | [Tastatur und Fokusrückkehr](../tests/keyboard.mjs) | 6 | 336 |
 | [Speicher, Rücksetzung und Leerlauf](../tests/state.mjs) | 3 | 51 |
 | [Kopplung und Ablehnung](../tests/pairing.mjs) | 3 | 66 |
@@ -22,7 +22,7 @@ Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, 
 | [Agentensitzung mit lokalem Testanbieter](../tests/chat.mjs) | 3 | 141 |
 | [Neustarts des Browsers und des Servers](../tests/restart.mjs) | 3 | 60 |
 | [Zwei Server, zweiter Tab, Ausfälle und echte Downloads](../tests/network.mjs) | 6 | 252 |
-| **Browser gesamt** | **57** | **2.909** |
+| **Browser gesamt** | **57** | **2.927** |
 | Zusätzliches Tailscale-Testnetz | 3 | 48 |
 | [Zusätzliche Terminalprüfung](../tests/pty.mjs) | 3 | 81 |
 | [Kontrast und Beschriftung der Tasten](../tests/contrast.mjs) | 3 | 48 |
@@ -36,13 +36,21 @@ Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0 auf
 
 Die Demo startet im bildschirmfüllenden Modus. Die Prüfung umfasst Chatwahl, Rückfrage, Ebenenwechsel, Belegung, Textvorlagen, Drehrad, Vollbild und die Rückkehr aus dem Chat. Am isolierten Orca-Server wurde die Denkstufe des aktiven Chats mit dem lokalen Testanbieter abgeglichen. Der Anbieter erhielt die gewählte Stufe und den bestätigten Auftrag genau einmal. Eine Trennung sperrte die Bedienung und entfernte die Belegung.
 
-Safari im iPhone-16-Simulator mit iOS 27.2 zeigte alle 15 Bedienelemente gleichzeitig. Die sichtbare Fläche maß 393 × 695 CSS-Pixel. Weder horizontal noch vertikal war Scrollen nötig. Simulierte Fingertipps wechselten zu A2, öffneten und schlossen den Chat, wechselten auf Ebene B und öffneten die Belegung von B1.
+Safari im iPhone-16-Simulator mit iOS 27.2 zeigte alle 15 Bedienelemente gleichzeitig. Die sichtbare Fläche maß 393 × 695 CSS-Pixel, im Vollbild 393 × 852 und nach dem Drehen 852 × 393. Weder horizontal noch vertikal war Scrollen nötig. Simulierte Fingertipps wechselten zu A2, öffneten und schlossen den Chat, wechselten auf Ebene B und öffneten die Belegung von B1.
 
 Beim schnellen zweiten Tipp auf A2 vergrößerte Safari die ursprüngliche Seite viermal um rund 24 Prozent. Dadurch geriet die Zurück-Taste teilweise aus dem Bild. Die korrigierte Fläche nimmt kurze Tippfolgen mit `touch-action: manipulation` an. Bei fünf Wiederholungen blieb der Maßstab bei 100 Prozent und die Rückkehr zum Tastenfeld gelang. Das Vergrößern mit zwei Fingern bleibt im Browser erlaubt.
 
-In einer separaten Prüfung koppelte ein temporäres Browserprofil die Versionen 1.1.0 und 1.2.0 jeweils mit einer eigenen Teststation. Nach Austausch der HTML-Datei am selben Pfad und Browserneustart öffnete sich die neue Fassung ohne Verbindung. Der gespeicherte Rechner ließ sich mit dem alten Schlüssel erneut im Lesemodus verbinden. Alle sechs Umstiege in Chrome, WebKit und Firefox bestanden die je 20 Prüfungen des Neustarttests.
+In einer separaten Prüfung koppelte ein temporäres Browserprofil die Versionen 1.1.0, 1.2.0 und 1.2.1 jeweils mit einer eigenen Teststation. Nach Austausch der HTML-Datei am selben Pfad und Browserneustart öffnete sich die neue Fassung ohne Verbindung. Der gespeicherte Rechner ließ sich mit dem alten Schlüssel erneut im Lesemodus verbinden. Alle neun Umstiege in Chrome, WebKit und Firefox bestanden die je 20 Prüfungen des Neustarttests.
 
-![Tasten auf dem iPhone im Simulator](bilder/handy.png)
+Im Vollbild verdeckte in Safari die Schließen-Taste das Raster für die Übersicht. Im iPhone-Simulator wanderte die Schließen-Taste beim Drehen mit dem sicheren Rand um 59 Pixel nach rechts. Der Abstand zum linken Rand beträgt dort jetzt 151 Pixel, im Hochformat 92 Pixel. In beiden Querformaten und nach dem Zurückdrehen öffnete ein Fingertipp die Übersicht. Der Wechsel zurück zu den Tasten ließ das Vollbild aktiv. Nach dem Beenden war wieder die ursprüngliche Fenstergröße verfügbar.
+
+Auf dem simulierten iPad Pro 13 mit M5 und iPadOS 27.2 wuchs die Fläche von 1.032 × 1.290 auf 1.032 × 1.376 CSS-Pixel. Alle 15 Bedienelemente blieben erreichbar. Ein Tipp auf die untere Ebenentaste und ein separater Wechsel in die Übersicht gelangen im Vollbild. Bei der Drehung in beide Querformate mit 1.376 × 1.032 Pixeln und zurück ins Hochformat blieb die Navigation erreichbar. Für die Beurteilung dienten auch Bildschirmaufnahmen und simulierte Fingertipps. In einem Vorversuch meldete `visualViewport` eine geringere Höhe als im Bildschirmfoto erkennbar. Beim abschließenden lokalen Lauf stimmten beide Maße überein.
+
+Ein zusätzliches Fenster von 568 × 240 Pixeln deckt eine flache Ansicht mit sichtbaren Browserleisten ab. Vor der Korrektur musste man zur unteren Zeile scrollen. Jetzt passt sie mit normaler und auf 135 Prozent vergrößerter Schrift ins Bild. Die Prüfung kontrolliert auch die Trefferflächen.
+
+[Hochformat auf dem iPhone](bilder/handy.png) · [Vollbild auf dem iPad](bilder/tablet.png)
+
+![Tastenfeld im Querformat mit Platz für die Safari-Steuerung](bilder/querformat.png)
 
 ### QR-Code bis zur Arbeit am Projekt
 
@@ -94,8 +102,8 @@ Die ergänzenden Chrome-Prüfungen mit HTTPS und WSS verwendeten einen lokal abg
 
 ![Rückfrage auf schmalem Bildschirm](bilder/frage.png) ![Terminal mit Sondertasten im dunklen Modus](bilder/terminal.png)
 
-- **600 Layoutzustände** ergeben sich aus zehn Ansichten bei neun Fenstergrößen und zehn weiteren Größen für das Tastenfeld. Jede Kombination lief in drei Browsern mit 100 und 135 Prozent der Ausgangsschrift. Das Tastenfeld reicht von 320 bis 3.840 CSS-Pixeln Breite. Alle 15 Bedienelemente müssen im sichtbaren Bereich liegen.
-- **12.798 Geometriemessungen** betreffen sichtbare Schaltflächen, Links, Auswahlbeschriftungen und Klapptexte. Die Prüfung erfasst Überstand, Breite, bei sichtbarer Mitte Überdeckung und bei gemeldetem groben Zeiger die 44-Pixel-Zielflächen außerhalb der verschachtelten Hilfetexte. [Beispiel für WebKit](belege/breiten/layout-webkit.json)
+- **606 Layoutzustände** ergeben sich aus zehn Ansichten bei neun Fenstergrößen und elf weiteren Größen für das Tastenfeld. Jede Kombination lief in drei Browsern mit 100 und 135 Prozent der Ausgangsschrift. Das Tastenfeld reicht von 320 bis 3.840 CSS-Pixeln Breite. Alle 15 Bedienelemente müssen im sichtbaren Bereich liegen.
+- **12.942 Geometriemessungen** betreffen sichtbare Schaltflächen, Links, Auswahlbeschriftungen und Klapptexte. Die Prüfung erfasst Überstand, Breite, bei sichtbarer Mitte Überdeckung und bei gemeldetem groben Zeiger die 44-Pixel-Zielflächen außerhalb der verschachtelten Hilfetexte. [Beispiel für WebKit](belege/breiten/layout-webkit.json)
 - Die [Tastaturprüfung](belege/mobil/tasten-webkit.json) nutzte reale Tastendrücke, darunter Tabulator, Rückwärtsnavigation und Escape. Ein eigener Fokuspunkt am scrollbaren Dialoginhalt behebt den beim Browsercheck gefundenen Fehler.
 - **126 Prüfungen mit axe-core** in 14 Ansichten ergaben im gewählten Regelsatz keine gemeldete Verletzung. Die automatische Prüfung ließ Fragen zu Kontrast und zugänglichen Namen bei Farbverläufen, der Gravur, der Ebenentaste und den Terminalsymbolen offen. Für die fünf Terminalsymbole wurden zusätzlich in neun Profilen Zeichen, Rolle, zugänglicher Name, Zielkennung, Bedienbarkeit und Kontrast geprüft. Die 45 Einzelwerte ergeben 16,90 zu 1 im hellen und 14,64 zu 1 im dunklen Modus. [Helle Darstellung](belege/desktop/bedienung-chrome.json) · [Dunkle Darstellung](belege/schmal/bedienung-webkit.json)
 

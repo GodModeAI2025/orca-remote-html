@@ -6,7 +6,7 @@
     "width": 320,
     "height": 760
   },
-  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
+  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
   "checks": [
     {
       "title": "Bedienfläche vollständig und mindestens 44 Pixel · #qr-camera",
@@ -126,6 +126,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T21:16:50.856Z",
-  "finished": "2026-12-25T21:16:58.023Z"
+  "started": "2026-12-25T22:58:24.853Z",
+  "finished": "2026-12-25T22:58:27.284Z"
 }

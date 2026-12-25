@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
+  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
   "checks": [
     {
       "title": "Alle Tasten sind sofort im Lesemodus sichtbar",
@@ -26,6 +26,14 @@
     },
     {
       "title": "Echtes Browser-Vollbild eingeschaltet",
+      "ok": true
+    },
+    {
+      "title": "Übersicht, Rechner und Werkzeuge lassen die Schließen-Taste des Touch-Browsers frei",
+      "ok": true
+    },
+    {
+      "title": "Die Übersicht bleibt im Vollbild und zeigt den Rechner ohne Umbruch in Einzelbuchstaben",
       "ok": true
     },
     {
@@ -178,6 +186,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T21:16:34.118Z",
-  "finished": "2026-12-25T21:16:43.108Z"
+  "started": "2026-12-25T22:58:14.952Z",
+  "finished": "2026-12-25T22:58:21.087Z"
 }

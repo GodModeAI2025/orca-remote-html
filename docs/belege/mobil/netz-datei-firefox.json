@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
+  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
   "checks": [
     {
       "title": "Echte WebSocket-Verbindung über lokale Teststrecke",
@@ -178,6 +178,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T21:24:41.376Z",
-  "finished": "2026-12-25T21:25:31.919Z"
+  "started": "2026-12-25T23:04:07.093Z",
+  "finished": "2026-12-25T23:04:41.065Z"
 }

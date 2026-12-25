@@ -97,7 +97,7 @@ for (const [i, r] of summary.reports.entries()) {
   if (r.suite === 'layout') {
     assert.deepEqual(d.problems, [])
     const measurements = d.checks.filter((c) => Number.isSafeInteger(c.controls))
-    assert.equal(measurements.length, 200)
+    assert.equal(measurements.length, 202)
     assert.equal(
       measurements.reduce((n, c) => n + c.controls, 0),
       d.controls

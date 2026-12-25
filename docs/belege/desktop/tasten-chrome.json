@@ -6,7 +6,7 @@
     "width": 1376,
     "height": 896
   },
-  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
+  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
   "checks": [
     {
       "title": "Tastaturfokus sichtbar · main [data-do=pair]",
@@ -234,7 +234,7 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T21:14:12.934Z",
+  "started": "2026-12-25T22:55:58.208Z",
   "hops": 75,
-  "finished": "2026-12-25T21:14:18.770Z"
+  "finished": "2026-12-25T22:56:04.543Z"
 }

@@ -1285,6 +1285,20 @@
   min-width: 44px;
   min-height: 44px;
 }
+/* Safari on iPhone and iPad draws its own exit button over the top left corner. */
+@media (any-pointer: coarse) {
+  :fullscreen #app:has(.desk.focus) #bar {
+    padding-left: calc(92px + var(--safeL));
+  }
+  :fullscreen #rail {
+    padding-top: calc(64px + var(--safeT));
+  }
+  @media (max-width: 860px) {
+    :fullscreen #bar {
+      padding-left: calc(92px + var(--safeL));
+    }
+  }
+}
 #main.deck:has(.desk.focus) {
   container: panel / size;
   padding: 0;
@@ -1309,6 +1323,14 @@
   align-items: center;
   padding: clamp(6px, 1.4cqmin, 18px) max(var(--safeR), 1.85cqmin) max(5px, var(--safeB))
     max(var(--safeL), 1.85cqmin);
+}
+@media (min-width: 568px) and (max-height: 320px) {
+  #app:has(.desk.focus) #bar .icon {
+    height: 44px;
+  }
+  #main.deck .focus .keyboard {
+    min-height: calc(180px + var(--safeB));
+  }
 }
 #main.deck .focus .keyboard .hardware {
   grid-area: field;
@@ -1536,7 +1558,7 @@
   }
 }
 @container panel (max-width: 520px) {
-  .focus .pad-line [data-do='pad-help'] {
+  :root:not(:fullscreen) .focus .pad-line [data-do='pad-help'] {
     display: none;
   }
   .focus .selected-chat {
@@ -1548,25 +1570,27 @@
   }
 }
 @media (max-width: 520px) {
-  #app:has(.desk.focus) #bar .pad-guide {
+  :root:not(:fullscreen) #app:has(.desk.focus) #bar .pad-guide {
     display: flex;
   }
-  #app:has(.desk.focus) #bar .mode-btn .glyph {
+  :is(:fullscreen, #app:has(.desk.focus)) #bar .mode-btn .glyph {
     display: block;
   }
-  #app:has(.desk.focus) #network-status {
+  :is(:fullscreen, #app:has(.desk.focus)) #network-status {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  #app:has(.desk.focus) #bar .switch {
+  :is(:fullscreen, #app:has(.desk.focus)) #bar .switch {
     padding: 0 2px;
     gap: 4px;
   }
-  #app:has(.desk.focus) #bar .mode-btn span {
+  :fullscreen #bar .github,
+  :is(:fullscreen, #app:has(.desk.focus)) #bar .mode-btn span {
     display: none;
   }
-  #app:has(.desk.focus) #bar .mode-btn {
+  :is(:fullscreen, #app:has(.desk.focus)) #bar .mode-btn {
+    min-width: 44px;
     padding: 0;
     justify-content: center;
   }

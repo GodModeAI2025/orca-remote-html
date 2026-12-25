@@ -40,7 +40,7 @@
       900
     ]
   ],
-  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
+  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
   "checks": [
     {
       "title": "Start · 320 × 640 · Schrift 100 %",
@@ -339,6 +339,16 @@
     },
     {
       "title": "Tasten · 430 × 932 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 568 × 240 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 568 × 240 · Schrift 135 %",
       "ok": true,
       "controls": 24
     },
@@ -1056,8 +1066,8 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T21:14:34.530Z",
+  "started": "2026-12-25T22:56:19.970Z",
   "problems": [],
-  "controls": 4266,
-  "finished": "2026-12-25T21:14:42.560Z"
+  "controls": 4314,
+  "finished": "2026-12-25T22:56:28.231Z"
 }

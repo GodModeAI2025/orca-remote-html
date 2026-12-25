@@ -77,6 +77,34 @@ try {
       await eventually(() => page.evaluate(() => !!document.fullscreenElement), 2400),
       'Echtes Browser-Vollbild eingeschaltet'
     )
+    check(
+      await page.evaluate(() => {
+        const area = innerWidth > 600 ? 59 : 0
+        document.documentElement.style.setProperty('--safeL', area + 'px')
+        const nav = document.querySelector('#bar .pad-nav button').getBoundingClientRect()
+        const host = document.querySelector('#bar .switch').getBoundingClientRect()
+        const tools = document.querySelector('#bar .tools').getBoundingClientRect()
+        const corner = matchMedia('(any-pointer: coarse)').matches
+        document.documentElement.style.removeProperty('--safeL')
+        return (
+          nav.left >= area + (corner ? 88 : 0) &&
+          nav.right <= host.left &&
+          host.width >= 44 &&
+          host.right <= tools.left &&
+          tools.right <= innerWidth
+        )
+      }),
+      'Übersicht, Rechner und Werkzeuge lassen die Schließen-Taste des Touch-Browsers frei'
+    )
+    await view('overview')
+    check(
+      await page.evaluate(() => {
+        const host = document.querySelector('#bar .switch').getBoundingClientRect()
+        return !!document.fullscreenElement && host.width >= 44 && host.height <= 64
+      }),
+      'Die Übersicht bleibt im Vollbild und zeigt den Rechner ohne Umbruch in Einzelbuchstaben'
+    )
+    await view('deck')
     await click('fullscreen')
     check(
       await eventually(() => page.evaluate(() => !document.fullscreenElement), 2400),

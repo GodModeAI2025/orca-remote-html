@@ -6,7 +6,7 @@
     "width": 1376,
     "height": 896
   },
-  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
+  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
   "checks": [
     {
       "title": "Zwei getrennte tsnet-Knoten mit lokalem Test-Control und eigenem DERP",
@@ -74,19 +74,19 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T21:14:45.255Z",
+  "started": "2026-12-25T22:56:09.599Z",
   "transport": {
     "applicationReceived": 109123,
     "applicationSent": 20459,
-    "clientReceived": 125548,
-    "clientSent": 35924,
+    "clientReceived": 125148,
+    "clientSent": 35300,
     "connections": 3,
-    "hostReceived": 34724,
-    "hostSent": 126948,
+    "hostReceived": 34148,
+    "hostSent": 126516,
     "separateNodes": true,
     "testRelay": true,
     "unexpected": 0,
     "version": "1.102.2"
   },
-  "finished": "2026-12-25T21:14:50.860Z"
+  "finished": "2026-12-25T22:56:15.800Z"
 }

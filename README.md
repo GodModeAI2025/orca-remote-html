@@ -21,7 +21,7 @@ Nach dem Verbinden nutzt die Tastatur den sichtbaren Bildschirm. Auf einem schma
 | Mikrofon | Deutsch lokal diktieren oder tippen. Vor dem Senden den Text prüfen. |
 | Befehlstasten | Vorlagen, einmalige Freigabe, Ablehnung, neuer Chat und Stopp. Über die Schieberegler kannst du diese fünf Tasten neu belegen. |
 
-[Tasten und Chat im selben Fenster](docs/bilder/tasten-chat.png) · [Handy](docs/bilder/handy.png) · [Übersicht](docs/bilder/uebersicht.png) · [Bedienung](docs/ANLEITUNG.md#das-tastenfeld) · [Entwurf und Grenzen](docs/ARCHITEKTUR.md) · [Projektauftrag](PROMPT.md)
+[Tasten und Chat im selben Fenster](docs/bilder/tasten-chat.png) · [Handy](docs/bilder/handy.png) · [Querformat](docs/bilder/querformat.png) · [Tablet](docs/bilder/tablet.png) · [Übersicht](docs/bilder/uebersicht.png) · [Bedienung](docs/ANLEITUNG.md#das-tastenfeld) · [Entwurf und Grenzen](docs/ARCHITEKTUR.md) · [Projektauftrag](PROMPT.md)
 
 ## In drei Schritten verbinden
 

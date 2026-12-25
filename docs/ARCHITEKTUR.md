@@ -14,6 +14,14 @@ Die Demo arbeitet mit [Beispielen im Arbeitsspeicher](../src/demo.js). Geräteda
 4. [chats.js](../src/chats.js) führt für Tastatur und normalen Chat dieselbe Aktion aus. Vor einem Auftrag über das Tastenfeld werden die Zuordnung und der vom Server gemeldete Sitzungsstand erneut geprüft. Bei Entscheidungen muss weiterhin dieselbe Rückfrage mit derselben Revision offen sein. Stopp gilt nur für den vorher gezeigten laufenden Auftrag. Bei unklarer Zustellung erfolgt keine automatische Wiederholung.
 5. Die Modellwahl hängt von den [Antworten des Servers](https://github.com/stablyai/orca/tree/v1.4.322/src/main/runtime/rpc/methods/structured-sessions/catalog) ab. `agentSession.options` liefert die für den Chat bekannten Werte. Bei Bedarf fragt die Seite auf Wunsch über `agentSession.modelCatalog` den Anbieter ab. Fehlt eine eindeutige Liste für das Modell, dient das Rad zum Chatwechsel. Eine Wahl wird vor Versand noch einmal geprüft. Der Rechner kann die Stufe auf weitere Nachrichten anwenden.
 
+## Vollbild auf Touchgeräten
+
+Die Seite nutzt `100dvh` für die verfügbare Höhe. Das Raster reagiert auf die Größe des Tastenfelds. Bei mindestens 568 Pixeln Breite und höchstens 320 Pixeln Höhe darf die Tastatur mit zwei Reihen flacher werden. Die Schaltflächen bleiben mindestens 44 Pixel hoch. In noch kleineren Fenstern hat die Bedienbarkeit Vorrang und Scrollen bleibt möglich.
+
+Im Vollbild liegt die Schließen-Taste von Safari über der Seite. Das Dokument kann ihre Position weder auslesen noch mit `elementFromPoint` prüfen. [pad.css](../src/pad.css) lässt auf Touchgeräten am Anfang der Kopfzeile 92 CSS-Pixel zusätzlich zum sicheren linken Rand frei. Im Querformat verschiebt die Displayaussparung auch die Taste des Browsers. Bei sichtbarer Seitenleiste bleibt der Platz darüber frei. Auf schmalen Geräten wechselt die Hilfe im Vollbild in die Zeile unter den Tasten.
+
+[deck.mjs](../tests/deck.mjs) prüft den Platz für die Navigation mit einem seitlichen Rand von 59 Pixeln und den Wechsel in die Übersicht. Zum Abgleich mit dem Browser dient ein Fingertipp im Simulator. Die Abstände gelten für die gemessene Standardposition der Browsersteuerung.
+
 ## Sprach- und Kameradaten
 
 Der QR-Scanner wertet Kamerabilder im Browser aus. [dictate.js](../src/dictate.js) prüft die Unterstützung für [lokale Spracheingabe](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/processLocally) und das deutsche Sprachpaket. Ein Download braucht einen eigenen Klick. Fehlt die lokale Verarbeitung, wird kein Erkenner gestartet. Das Diktat endet beim Schließen, beim Wechsel in den Hintergrund oder nach einer Minute. Das Ergebnis lässt sich korrigieren. Erst **Senden** übergibt den Entwurf an Orca. Ein vom Betriebssystem bereitgestelltes Tastaturdiktat liegt außerhalb dieser Steuerung.
