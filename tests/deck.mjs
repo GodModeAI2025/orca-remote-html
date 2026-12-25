@@ -60,6 +60,16 @@ try {
     'Alle Tasten sind sofort im Lesemodus sichtbar'
   )
   check((await loc('.slot[aria-pressed=true]').count()) === 1, 'Genau eine Taste aktiv')
+  check(
+    await loc('.key-grid button').evaluateAll((keys) =>
+      keys.every(
+        (key) =>
+          getComputedStyle(key).touchAction ===
+          (key.matches('.encoder,.stick') ? 'none' : 'manipulation')
+      )
+    ),
+    'Schneller zweiter Tipp öffnet den Chat ohne Doppeltipp-Zoom, Rad und Joystick bleiben ziehbar'
+  )
   await checkText('.selected-chat', 'Vorschau prüfen', 'Erste offene Frage automatisch ausgewählt')
   if (await loc('.pad-expand').isVisible()) {
     await click('fullscreen')

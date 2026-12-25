@@ -7,6 +7,7 @@ Mit einem Blick möchte ich sehen, welcher Chat arbeitet, eine Eingabe braucht o
 ## Erkenntnisse aus der Umsetzung
 
 - Nutze für das Tastenfeld die tatsächlich sichtbare Fläche nach Browserleisten und sicheren Rändern. Ein starres Quadrat verschenkt im Querformat Platz. Die Tasten sind in zwei bis fünf Reihen angeordnet. Rad und Joystick bleiben dabei rund.
+- Prüfe zwei schnelle Fingertipps auf dieselbe Chattaste in Safari. Kontrolliere den sichtbaren Maßstab und den Weg zurück. Der Doppeltipp soll den Chat öffnen, der Zwei-Finger-Zoom bleibt möglich.
 - Halte die Belegung auch dann stabil, wenn sich die Reihenfolge der Chats ändert. Eine Taste gehört zur Sitzung auf einem bestimmten Rechner. Ein Titel kann zweimal vorkommen.
 - Warte beim Wechsel auf den neuen Verlauf. Bei unklarer Zuordnung darf keine Eingabe an einen anderen Chat gehen. Prüfe vor dem Senden den aktuellen Stand. Freigabe und Stopp brauchen eine eigene Bestätigung.
 - Zeige nur vom Host gemeldete Denkstufen an. In einem frischen Testprofil kam die Modellliste erst nach Anforderung. Die Bestätigung einer Nachricht traf vor der gespeicherten Denkstufe ein. Lies den wirksamen Wert erneut.

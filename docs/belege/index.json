@@ -1,9 +1,9 @@
 {
-  "sha256": "81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398",
+  "sha256": "810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06",
   "live": true,
   "pass": true,
   "total": 57,
-  "checks": 2903,
+  "checks": 2909,
   "failed": [],
   "reports": [
     {
@@ -67,7 +67,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-chrome.json",
-      "checks": 41
+      "checks": 42
     },
     {
       "number": 8,
@@ -76,7 +76,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-chrome.json",
-      "checks": 41
+      "checks": 42
     },
     {
       "number": 9,
@@ -166,7 +166,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-webkit.json",
-      "checks": 41
+      "checks": 42
     },
     {
       "number": 19,
@@ -175,7 +175,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-webkit.json",
-      "checks": 41
+      "checks": 42
     },
     {
       "number": 20,
@@ -265,7 +265,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-firefox.json",
-      "checks": 41
+      "checks": 42
     },
     {
       "number": 30,
@@ -274,7 +274,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-firefox.json",
-      "checks": 41
+      "checks": 42
     },
     {
       "number": 31,

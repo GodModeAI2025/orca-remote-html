@@ -1,8 +1,8 @@
-# Prüfbericht für Orca Remote HTML 1.2.0
+# Prüfbericht für Orca Remote HTML 1.2.1
 
 **25. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
 
-Die geprüfte HTML-Datei hat 887.844 Bytes. Ihr SHA-256-Wert lautet `81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
+Die geprüfte HTML-Datei hat 887.870 Bytes. Ihr SHA-256-Wert lautet `810461846577cdf5713e6e391541454c689c2745b0b7a04e44238ccfc626bf06`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
 
 Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, gespeicherte Dateien zurücklesen und die Ausgabe einer echten Test-Shell empfangen. Zwei getrennte Testprofile ließen sich parallel verbinden. Nach einem Verbindungsverlust blieb die Steuerung gesperrt. Die Prüfung umfasst drei lokale Browser-Engines und ein eigenes Testnetz auf einem Rechner.
 
@@ -11,7 +11,7 @@ Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, 
 | Teil | Läufe | Bestandene Einzelprüfungen |
 | --- | ---: | ---: |
 | [Offline-Bedienung](../tests/browser.mjs) einschließlich der Demo | 9 | 612 |
-| [Tastenfeld, Belegung und Diktat](../tests/deck.mjs) | 6 | 246 |
+| [Tastenfeld, Belegung und Diktat](../tests/deck.mjs) | 6 | 252 |
 | [Seitenbreiten und Trefferflächen](../tests/layout.mjs) | 3 | 609 |
 | [Tastatur und Fokusrückkehr](../tests/keyboard.mjs) | 6 | 336 |
 | [Speicher, Rücksetzung und Leerlauf](../tests/state.mjs) | 3 | 51 |
@@ -22,7 +22,7 @@ Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, 
 | [Agentensitzung mit lokalem Testanbieter](../tests/chat.mjs) | 3 | 141 |
 | [Neustarts des Browsers und des Servers](../tests/restart.mjs) | 3 | 60 |
 | [Zwei Server, zweiter Tab, Ausfälle und echte Downloads](../tests/network.mjs) | 6 | 252 |
-| **Browser gesamt** | **57** | **2.903** |
+| **Browser gesamt** | **57** | **2.909** |
 | Zusätzliches Tailscale-Testnetz | 3 | 48 |
 | [Zusätzliche Terminalprüfung](../tests/pty.mjs) | 3 | 81 |
 | [Kontrast und Beschriftung der Tasten](../tests/contrast.mjs) | 3 | 48 |
@@ -37,6 +37,10 @@ Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0 auf
 Die Demo startet im bildschirmfüllenden Modus. Die Prüfung umfasst Chatwahl, Rückfrage, Ebenenwechsel, Belegung, Textvorlagen, Drehrad, Vollbild und die Rückkehr aus dem Chat. Am isolierten Orca-Server wurde die Denkstufe des aktiven Chats mit dem lokalen Testanbieter abgeglichen. Der Anbieter erhielt die gewählte Stufe und den bestätigten Auftrag genau einmal. Eine Trennung sperrte die Bedienung und entfernte die Belegung.
 
 Safari im iPhone-16-Simulator mit iOS 27.2 zeigte alle 15 Bedienelemente gleichzeitig. Die sichtbare Fläche maß 393 × 695 CSS-Pixel. Weder horizontal noch vertikal war Scrollen nötig. Simulierte Fingertipps wechselten zu A2, öffneten und schlossen den Chat, wechselten auf Ebene B und öffneten die Belegung von B1.
+
+Beim schnellen zweiten Tipp auf A2 vergrößerte Safari die ursprüngliche Seite viermal um rund 24 Prozent. Dadurch geriet die Zurück-Taste teilweise aus dem Bild. Die korrigierte Fläche nimmt kurze Tippfolgen mit `touch-action: manipulation` an. Bei fünf Wiederholungen blieb der Maßstab bei 100 Prozent und die Rückkehr zum Tastenfeld gelang. Das Vergrößern mit zwei Fingern bleibt im Browser erlaubt.
+
+In einer separaten Prüfung koppelte ein temporäres Browserprofil die Versionen 1.1.0 und 1.2.0 jeweils mit einer eigenen Teststation. Nach Austausch der HTML-Datei am selben Pfad und Browserneustart öffnete sich die neue Fassung ohne Verbindung. Der gespeicherte Rechner ließ sich mit dem alten Schlüssel erneut im Lesemodus verbinden. Alle sechs Umstiege in Chrome, WebKit und Firefox bestanden die je 20 Prüfungen des Neustarttests.
 
 ![Tasten auf dem iPhone im Simulator](bilder/handy.png)
 
