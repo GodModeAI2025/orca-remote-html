@@ -25,7 +25,7 @@ const tests = await build({
     resolveDir: root,
     contents:
       "import './src/config.js'\n" +
-      ['support', 'catalog', 'pairing', 'remote', 'file-policy', 'task-policy', 'messages']
+      ['support', 'catalog', 'pairing', 'remote', 'file-policy', 'task-policy', 'messages', 'tasten']
         .map((m) => "export * from './src/" + m + ".js'")
         .join('\n')
   }
@@ -495,4 +495,80 @@ test('Lesemodus deckt alle schreibenden Oberflächenfunktionen ab', async () => 
     await assert.rejects(p.send(name, {}), codeError('locked'))
     await assert.rejects(p.read(name, {}), ui.Notice)
   }
+})
+
+test('Tasten bleiben bei ihrer Sitzung, auch bei gleicher Überschrift, neuer Reihenfolge oder doppelter ID', () => {
+  const rows = Array.from({ length: 20 }, (_, i) => ({
+    id: 'r' + i,
+    session: 's' + i,
+    title: 'Projekt',
+    worktreeId: 'p1',
+    kind: 'chat',
+    state: i === 19 ? 'blocked' : 'working'
+  }))
+  const pad = ui.makeDeck([{ ...rows[4], ambiguous: true }, ...rows])
+  assert.equal(pad.slots.length, 18)
+  assert.equal(pad.slots[0], ui.binding(rows[19]))
+  assert.equal(pad.slots[0], ui.binding({ ...rows[19], title: 'Jetzt anders' }))
+  assert.notEqual(pad.slots[0], ui.binding({ ...rows[19], session: 'anders' }))
+  assert.notEqual(pad.slots[0], ui.binding({ ...rows[19], worktreeId: 'p2' }))
+  ui.assign(pad, 17, ui.binding(rows[19]))
+  assert.equal(ui.code(17), 'C6')
+  assert.equal(pad.slots[0], ui.binding(rows[16]))
+  assert.equal(pad.slots[17], ui.binding(rows[19]))
+  ui.assign(pad, 17, null)
+  assert.equal(pad.slots[17], null)
+  assert.throws(() => ui.assign(pad, -1, null), ui.Notice)
+  const session = { orcaSessionId: 'one', kind: 'terminal' }
+  assert.equal(ui.readAgents({ agents: [session, session] }).length, 0)
+  assert.equal(ui.readAgents([session]).length, 1)
+  assert.throws(() => ui.readAgents({}), ui.Notice)
+})
+test('Das Rad sendet nur ausdrücklich gewählte und noch verfügbare Modelloptionen', () => {
+  const row = { id: 'host-model', efforts: [{ value: 'low' }, { value: 'high' }], defaultEffort: 'low' }
+  const current = { model: row.id }
+  const listing = { models: [row], current }
+  const menu = ui.levels(listing),
+    choice = { ...current, effort: 'high' }
+  assert.equal(menu.value, 'low')
+  assert.deepEqual(ui.sendLevel(menu, null), {})
+  assert.deepEqual(ui.sendLevel(menu, choice), { options: choice })
+  for (const changed of [
+    { modelsKnown: false },
+    { current: { model: 'other' } },
+    { current: { ...current, fallbackModel: 'other' } },
+    { models: [row, row] },
+    ...[
+      { effortsKnown: false },
+      { runningOnly: true },
+      { efforts: [] },
+      { efforts: [{ value: 'x\n' }] },
+      { efforts: [{ value: 'low' }, { value: 'low' }] }
+    ].map((extra) => ({ models: [{ ...row, ...extra }] }))
+  ]) {
+    const m = ui.levels({ ...listing, ...changed })
+    assert.equal(m, null)
+    assert.throws(() => ui.sendLevel(m, choice), ui.Notice)
+  }
+  assert.throws(() => ui.sendLevel({ ...menu, model: 'other' }, choice), ui.Notice)
+  assert.throws(() => ui.sendLevel({ ...menu, choices: ['low'] }, choice), ui.Notice)
+})
+test('Makros bleiben Text und akzeptieren keine Zugangsdaten oder mehrfach belegten Befehle', () => {
+  const values = {}
+  ui.defaults.forEach((v, i) => (values['key' + i] = v))
+  ui.presets.forEach(([n, t], i) => {
+    values['name' + i] = n
+    values['text' + i] = t
+  })
+  assert.deepEqual(ui.settings(values), { keys: ui.defaults, texts: ui.presets })
+  for (const changed of [
+    { key0: '__proto__' },
+    { key0: 'stop' },
+    { name2: ' ' },
+    { name1: 'a'.repeat(19) },
+    { text1: ' ' },
+    { text1: 'orca://pair?code=test' },
+    { text2: '🌱'.repeat(1500) }
+  ])
+    assert.throws(() => ui.settings({ ...values, ...changed }), ui.Notice)
 })

@@ -1,12 +1,12 @@
 {
   "name": "chat",
   "engine": "firefox",
-  "version": "162.0.1",
+  "version": "162.0",
   "viewport": {
     "width": 390,
     "height": 844
   },
-  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
+  "sha256": "81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398",
   "checks": [
     {
       "title": "Keine Bearbeitung ohne Bestätigung",
@@ -101,6 +101,94 @@
       "ok": true
     },
     {
+      "title": "Sitzung auf der ersten Chattaste",
+      "ok": true
+    },
+    {
+      "title": "Ohne Anbieter-Liste wechselt das Drehrad den Chat",
+      "ok": true
+    },
+    {
+      "title": "Gemeldete Stufen des Testmodells",
+      "ok": true
+    },
+    {
+      "title": "Nächste Nachricht mit ausgewählter Stufe",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf TESTFREIGABE3",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · TESTFREIGABE3",
+      "ok": true
+    },
+    {
+      "title": "Stufe hoch erreicht den lokalen Anbieter",
+      "ok": true
+    },
+    {
+      "title": "Auswahl nach Annahme zurückgesetzt",
+      "ok": true
+    },
+    {
+      "title": "Wirksame Denkstufe neu vom Host gelesen",
+      "ok": true
+    },
+    {
+      "title": "Befehl vor Freigabe über die Taste lesbar",
+      "ok": true
+    },
+    {
+      "title": "Tastendruck und Abbruch senden keine Freigabe",
+      "ok": true
+    },
+    {
+      "title": "Ablehnen per Befehlstaste",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf TESTFREIGABE4",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · TESTFREIGABE4",
+      "ok": true
+    },
+    {
+      "title": "Einmal erlauben per Befehlstaste",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf TESTSTOPP2",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · TESTSTOPP2",
+      "ok": true
+    },
+    {
+      "title": "Stopp-Taste wartet auf Bestätigung",
+      "ok": true
+    },
+    {
+      "title": "Stopp-Taste unterbricht genau den laufenden Auftrag",
+      "ok": true
+    },
+    {
+      "title": "Antwort auf Auf dem Tastenfeld fortsetzen",
+      "ok": true
+    },
+    {
+      "title": "Genau einmal erhalten · Auf dem Tastenfeld fortsetzen",
+      "ok": true
+    },
+    {
+      "title": "Host hält die Denkstufe für den Chat fest",
+      "ok": true
+    },
+    {
       "title": "Keine unerwarteten Konsolenfehler",
       "ok": true
     },
@@ -110,6 +198,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T13:38:56.592Z",
-  "finished": "2026-12-21T13:39:36.867Z"
+  "started": "2026-12-25T21:04:25.964Z",
+  "finished": "2026-12-25T21:05:27.109Z"
 }

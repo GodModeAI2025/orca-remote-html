@@ -235,6 +235,8 @@ try {
     'Neuer Tab kennt nur das gemerkte Gerät'
   )
   await other.click('choose', other.main)
+  await other.visible('main.deck .keyboard', 22000)
+  await other.view('overview')
   await other.visible('main.overview .summary', 22000)
   check(!(await other.unlocked()), 'Eigenständiger Lesemodus im zweiten Tab')
   await other.loc('#bar [data-do=system-info]').click()

@@ -1,0 +1,1145 @@
+{
+  "name": "kontrast",
+  "engine": "webkit",
+  "version": "27.2",
+  "viewport": {
+    "width": 1376,
+    "height": 896
+  },
+  "sha256": "81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398",
+  "checks": [
+    {
+      "title": "Name der Ebenentaste und 25 Beschriftungen · 320 · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Kontrast der Tastenbeschriftung · 320 · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Name der Ebenentaste und 25 Beschriftungen · 320 · Tasten und Chat",
+      "ok": true
+    },
+    {
+      "title": "Kontrast der Tastenbeschriftung · 320 · Tasten und Chat",
+      "ok": true
+    },
+    {
+      "title": "Name der Ebenentaste und 25 Beschriftungen · 390 · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Kontrast der Tastenbeschriftung · 390 · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Name der Ebenentaste und 25 Beschriftungen · 390 · Tasten und Chat",
+      "ok": true
+    },
+    {
+      "title": "Kontrast der Tastenbeschriftung · 390 · Tasten und Chat",
+      "ok": true
+    },
+    {
+      "title": "Name der Ebenentaste und 25 Beschriftungen · 844 · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Kontrast der Tastenbeschriftung · 844 · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Name der Ebenentaste und 25 Beschriftungen · 844 · Tasten und Chat",
+      "ok": true
+    },
+    {
+      "title": "Kontrast der Tastenbeschriftung · 844 · Tasten und Chat",
+      "ok": true
+    },
+    {
+      "title": "Name der Ebenentaste und 25 Beschriftungen · 1376 · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Kontrast der Tastenbeschriftung · 1376 · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Name der Ebenentaste und 25 Beschriftungen · 1376 · Tasten und Chat",
+      "ok": true
+    },
+    {
+      "title": "Kontrast der Tastenbeschriftung · 1376 · Tasten und Chat",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-25T20:58:04.274Z",
+  "samples": [
+    {
+      "width": 320,
+      "height": 760,
+      "theme": "dark",
+      "mode": "Tasten",
+      "values": [
+        {
+          "text": "A1",
+          "pixels": 58,
+          "ratio": 11.97
+        },
+        {
+          "text": "?",
+          "pixels": 44,
+          "ratio": 15.18
+        },
+        {
+          "text": "Vorschau prüfen",
+          "pixels": 484,
+          "ratio": 11.31
+        },
+        {
+          "text": "A2",
+          "pixels": 62,
+          "ratio": 11.88
+        },
+        {
+          "text": "?",
+          "pixels": 45,
+          "ratio": 15.65
+        },
+        {
+          "text": "Farben der Legende",
+          "pixels": 582,
+          "ratio": 10.89
+        },
+        {
+          "text": "A3",
+          "pixels": 61,
+          "ratio": 12.48
+        },
+        {
+          "text": "✓",
+          "pixels": 46,
+          "ratio": 15.9
+        },
+        {
+          "text": "Sortierung der Bilder",
+          "pixels": 661,
+          "ratio": 11.49
+        },
+        {
+          "text": "A4",
+          "pixels": 59,
+          "ratio": 10.58
+        },
+        {
+          "text": "•••",
+          "pixels": 25,
+          "ratio": 14.4
+        },
+        {
+          "text": "Wetterkarte",
+          "pixels": 372,
+          "ratio": 8.38
+        },
+        {
+          "text": "A5",
+          "pixels": 66,
+          "ratio": 14.27
+        },
+        {
+          "text": "–",
+          "pixels": 28,
+          "ratio": 17.89
+        },
+        {
+          "text": "Texte kürzen",
+          "pixels": 373,
+          "ratio": 12.32
+        },
+        {
+          "text": "A6",
+          "pixels": 64,
+          "ratio": 9.59
+        },
+        {
+          "text": "!",
+          "pixels": 32,
+          "ratio": 13.54
+        },
+        {
+          "text": "Bildexport",
+          "pixels": 353,
+          "ratio": 8.12
+        },
+        {
+          "text": "Vorlagen",
+          "pixels": 284,
+          "ratio": 12.78
+        },
+        {
+          "text": "Erlauben",
+          "pixels": 296,
+          "ratio": 12.78
+        },
+        {
+          "text": "Ablehnen",
+          "pixels": 303,
+          "ratio": 12.78
+        },
+        {
+          "text": "Neuer Chat",
+          "pixels": 350,
+          "ratio": 12.78
+        },
+        {
+          "text": "A",
+          "pixels": 67,
+          "ratio": 15.06
+        },
+        {
+          "text": "Diktat",
+          "pixels": 207,
+          "ratio": 12.77
+        },
+        {
+          "text": "Stopp",
+          "pixels": 212,
+          "ratio": 12.81
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 760,
+      "theme": "dark",
+      "mode": "Tasten und Chat",
+      "values": [
+        {
+          "text": "A1",
+          "pixels": 38,
+          "ratio": 11.5
+        },
+        {
+          "text": "?",
+          "pixels": 22,
+          "ratio": 15.18
+        },
+        {
+          "text": "Vorschau prüfen",
+          "pixels": 139,
+          "ratio": 9.46
+        },
+        {
+          "text": "A2",
+          "pixels": 41,
+          "ratio": 11.5
+        },
+        {
+          "text": "?",
+          "pixels": 23,
+          "ratio": 16.01
+        },
+        {
+          "text": "Farben der Legende",
+          "pixels": 145,
+          "ratio": 9.46
+        },
+        {
+          "text": "A3",
+          "pixels": 42,
+          "ratio": 12.03
+        },
+        {
+          "text": "✓",
+          "pixels": 24,
+          "ratio": 15.13
+        },
+        {
+          "text": "Sortierung der Bilder",
+          "pixels": 142,
+          "ratio": 10.12
+        },
+        {
+          "text": "A4",
+          "pixels": 40,
+          "ratio": 9.77
+        },
+        {
+          "text": "•••",
+          "pixels": 16,
+          "ratio": 13.08
+        },
+        {
+          "text": "Wetterkarte",
+          "pixels": 145,
+          "ratio": 7.52
+        },
+        {
+          "text": "A5",
+          "pixels": 42,
+          "ratio": 14.15
+        },
+        {
+          "text": "–",
+          "pixels": 12,
+          "ratio": 18.19
+        },
+        {
+          "text": "Texte kürzen",
+          "pixels": 130,
+          "ratio": 12.34
+        },
+        {
+          "text": "A6",
+          "pixels": 45,
+          "ratio": 8.75
+        },
+        {
+          "text": "!",
+          "pixels": 14,
+          "ratio": 14.02
+        },
+        {
+          "text": "Bildexport",
+          "pixels": 171,
+          "ratio": 6.65
+        },
+        {
+          "text": "Vorlagen",
+          "pixels": 162,
+          "ratio": 12.78
+        },
+        {
+          "text": "Erlauben",
+          "pixels": 168,
+          "ratio": 12.8
+        },
+        {
+          "text": "Ablehnen",
+          "pixels": 172,
+          "ratio": 12.78
+        },
+        {
+          "text": "Neuer Chat",
+          "pixels": 193,
+          "ratio": 12.67
+        },
+        {
+          "text": "A",
+          "pixels": 26,
+          "ratio": 14.87
+        },
+        {
+          "text": "Diktat",
+          "pixels": 111,
+          "ratio": 12.78
+        },
+        {
+          "text": "Stopp",
+          "pixels": 116,
+          "ratio": 12.84
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mode": "Tasten",
+      "values": [
+        {
+          "text": "A1",
+          "pixels": 74,
+          "ratio": 11.87
+        },
+        {
+          "text": "?",
+          "pixels": 62,
+          "ratio": 15.18
+        },
+        {
+          "text": "Vorschau prüfen",
+          "pixels": 692,
+          "ratio": 11.31
+        },
+        {
+          "text": "A2",
+          "pixels": 87,
+          "ratio": 11.87
+        },
+        {
+          "text": "?",
+          "pixels": 61,
+          "ratio": 15.64
+        },
+        {
+          "text": "Farben der Legende",
+          "pixels": 812,
+          "ratio": 10.89
+        },
+        {
+          "text": "A3",
+          "pixels": 89,
+          "ratio": 12.4
+        },
+        {
+          "text": "✓",
+          "pixels": 66,
+          "ratio": 15.87
+        },
+        {
+          "text": "Sortierung der Bilder",
+          "pixels": 876,
+          "ratio": 11.55
+        },
+        {
+          "text": "A4",
+          "pixels": 83,
+          "ratio": 10.39
+        },
+        {
+          "text": "•••",
+          "pixels": 33,
+          "ratio": 14.4
+        },
+        {
+          "text": "Wetterkarte",
+          "pixels": 516,
+          "ratio": 8.72
+        },
+        {
+          "text": "A5",
+          "pixels": 95,
+          "ratio": 14.27
+        },
+        {
+          "text": "–",
+          "pixels": 42,
+          "ratio": 17.89
+        },
+        {
+          "text": "Texte kürzen",
+          "pixels": 527,
+          "ratio": 13.28
+        },
+        {
+          "text": "A6",
+          "pixels": 87,
+          "ratio": 9.39
+        },
+        {
+          "text": "!",
+          "pixels": 47,
+          "ratio": 13.55
+        },
+        {
+          "text": "Bildexport",
+          "pixels": 468,
+          "ratio": 8.17
+        },
+        {
+          "text": "Vorlagen",
+          "pixels": 435,
+          "ratio": 12.78
+        },
+        {
+          "text": "Erlauben",
+          "pixels": 437,
+          "ratio": 12.78
+        },
+        {
+          "text": "Ablehnen",
+          "pixels": 472,
+          "ratio": 12.78
+        },
+        {
+          "text": "Neuer Chat",
+          "pixels": 522,
+          "ratio": 12.81
+        },
+        {
+          "text": "A",
+          "pixels": 98,
+          "ratio": 14.87
+        },
+        {
+          "text": "Diktat",
+          "pixels": 304,
+          "ratio": 12.78
+        },
+        {
+          "text": "Stopp",
+          "pixels": 312,
+          "ratio": 12.81
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mode": "Tasten und Chat",
+      "values": [
+        {
+          "text": "A1",
+          "pixels": 39,
+          "ratio": 11.6
+        },
+        {
+          "text": "?",
+          "pixels": 22,
+          "ratio": 15.18
+        },
+        {
+          "text": "Vorschau prüfen",
+          "pixels": 185,
+          "ratio": 8.61
+        },
+        {
+          "text": "A2",
+          "pixels": 44,
+          "ratio": 11.6
+        },
+        {
+          "text": "?",
+          "pixels": 23,
+          "ratio": 16.13
+        },
+        {
+          "text": "Farben der Legende",
+          "pixels": 177,
+          "ratio": 8.61
+        },
+        {
+          "text": "A3",
+          "pixels": 43,
+          "ratio": 12.18
+        },
+        {
+          "text": "✓",
+          "pixels": 25,
+          "ratio": 15.65
+        },
+        {
+          "text": "Sortierung der Bilder",
+          "pixels": 189,
+          "ratio": 9.09
+        },
+        {
+          "text": "A4",
+          "pixels": 41,
+          "ratio": 9.97
+        },
+        {
+          "text": "•••",
+          "pixels": 18,
+          "ratio": 14.68
+        },
+        {
+          "text": "Wetterkarte",
+          "pixels": 193,
+          "ratio": 6.94
+        },
+        {
+          "text": "A5",
+          "pixels": 45,
+          "ratio": 14.15
+        },
+        {
+          "text": "–",
+          "pixels": 12,
+          "ratio": 18.16
+        },
+        {
+          "text": "Texte kürzen",
+          "pixels": 173,
+          "ratio": 11.04
+        },
+        {
+          "text": "A6",
+          "pixels": 45,
+          "ratio": 9.01
+        },
+        {
+          "text": "!",
+          "pixels": 19,
+          "ratio": 14.12
+        },
+        {
+          "text": "Bildexport",
+          "pixels": 218,
+          "ratio": 7.24
+        },
+        {
+          "text": "Vorlagen",
+          "pixels": 160,
+          "ratio": 12.9
+        },
+        {
+          "text": "Erlauben",
+          "pixels": 166,
+          "ratio": 12.92
+        },
+        {
+          "text": "Ablehnen",
+          "pixels": 169,
+          "ratio": 12.9
+        },
+        {
+          "text": "Neuer Chat",
+          "pixels": 190,
+          "ratio": 12.83
+        },
+        {
+          "text": "A",
+          "pixels": 37,
+          "ratio": 15.02
+        },
+        {
+          "text": "Diktat",
+          "pixels": 111,
+          "ratio": 12.77
+        },
+        {
+          "text": "Stopp",
+          "pixels": 121,
+          "ratio": 12.81
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "mode": "Tasten",
+      "values": [
+        {
+          "text": "A1",
+          "pixels": 65,
+          "ratio": 11.87
+        },
+        {
+          "text": "?",
+          "pixels": 53,
+          "ratio": 15.18
+        },
+        {
+          "text": "Vorschau prüfen",
+          "pixels": 390,
+          "ratio": 9.46
+        },
+        {
+          "text": "A2",
+          "pixels": 72,
+          "ratio": 11.87
+        },
+        {
+          "text": "?",
+          "pixels": 55,
+          "ratio": 15.77
+        },
+        {
+          "text": "Farben der Legende",
+          "pixels": 410,
+          "ratio": 9.46
+        },
+        {
+          "text": "A3",
+          "pixels": 74,
+          "ratio": 12.44
+        },
+        {
+          "text": "✓",
+          "pixels": 55,
+          "ratio": 15.98
+        },
+        {
+          "text": "Sortierung der Bilder",
+          "pixels": 388,
+          "ratio": 10.19
+        },
+        {
+          "text": "A4",
+          "pixels": 67,
+          "ratio": 10.39
+        },
+        {
+          "text": "•••",
+          "pixels": 36,
+          "ratio": 14.67
+        },
+        {
+          "text": "Wetterkarte",
+          "pixels": 509,
+          "ratio": 7.67
+        },
+        {
+          "text": "A5",
+          "pixels": 76,
+          "ratio": 14.25
+        },
+        {
+          "text": "–",
+          "pixels": 30,
+          "ratio": 18.05
+        },
+        {
+          "text": "Texte kürzen",
+          "pixels": 378,
+          "ratio": 12.32
+        },
+        {
+          "text": "A6",
+          "pixels": 71,
+          "ratio": 9.4
+        },
+        {
+          "text": "!",
+          "pixels": 37,
+          "ratio": 13.74
+        },
+        {
+          "text": "Bildexport",
+          "pixels": 447,
+          "ratio": 7.79
+        },
+        {
+          "text": "Vorlagen",
+          "pixels": 351,
+          "ratio": 12.78
+        },
+        {
+          "text": "Erlauben",
+          "pixels": 369,
+          "ratio": 12.82
+        },
+        {
+          "text": "Ablehnen",
+          "pixels": 393,
+          "ratio": 12.78
+        },
+        {
+          "text": "Neuer Chat",
+          "pixels": 431,
+          "ratio": 12.81
+        },
+        {
+          "text": "A",
+          "pixels": 86,
+          "ratio": 15.02
+        },
+        {
+          "text": "Diktat",
+          "pixels": 439,
+          "ratio": 12.69
+        },
+        {
+          "text": "Stopp",
+          "pixels": 249,
+          "ratio": 12.81
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "mode": "Tasten und Chat",
+      "values": [
+        {
+          "text": "A1",
+          "pixels": 38,
+          "ratio": 11.58
+        },
+        {
+          "text": "?",
+          "pixels": 22,
+          "ratio": 15.18
+        },
+        {
+          "text": "Vorschau prüfen",
+          "pixels": 139,
+          "ratio": 9.46
+        },
+        {
+          "text": "A2",
+          "pixels": 41,
+          "ratio": 11.58
+        },
+        {
+          "text": "?",
+          "pixels": 22,
+          "ratio": 15.72
+        },
+        {
+          "text": "Farben der Legende",
+          "pixels": 146,
+          "ratio": 9.46
+        },
+        {
+          "text": "A3",
+          "pixels": 42,
+          "ratio": 12.03
+        },
+        {
+          "text": "✓",
+          "pixels": 27,
+          "ratio": 14.99
+        },
+        {
+          "text": "Sortierung der Bilder",
+          "pixels": 139,
+          "ratio": 10.09
+        },
+        {
+          "text": "A4",
+          "pixels": 40,
+          "ratio": 9.84
+        },
+        {
+          "text": "•••",
+          "pixels": 14,
+          "ratio": 13.08
+        },
+        {
+          "text": "Wetterkarte",
+          "pixels": 145,
+          "ratio": 7.52
+        },
+        {
+          "text": "A5",
+          "pixels": 42,
+          "ratio": 14.15
+        },
+        {
+          "text": "–",
+          "pixels": 14,
+          "ratio": 17.73
+        },
+        {
+          "text": "Texte kürzen",
+          "pixels": 129,
+          "ratio": 12.34
+        },
+        {
+          "text": "A6",
+          "pixels": 45,
+          "ratio": 8.75
+        },
+        {
+          "text": "!",
+          "pixels": 14,
+          "ratio": 14.12
+        },
+        {
+          "text": "Bildexport",
+          "pixels": 169,
+          "ratio": 6.65
+        },
+        {
+          "text": "Vorlagen",
+          "pixels": 166,
+          "ratio": 12.77
+        },
+        {
+          "text": "Erlauben",
+          "pixels": 162,
+          "ratio": 12.78
+        },
+        {
+          "text": "Ablehnen",
+          "pixels": 171,
+          "ratio": 12.78
+        },
+        {
+          "text": "Neuer Chat",
+          "pixels": 193,
+          "ratio": 12.67
+        },
+        {
+          "text": "A",
+          "pixels": 25,
+          "ratio": 15.06
+        },
+        {
+          "text": "Diktat",
+          "pixels": 117,
+          "ratio": 12.78
+        },
+        {
+          "text": "Stopp",
+          "pixels": 112,
+          "ratio": 12.9
+        }
+      ]
+    },
+    {
+      "width": 1376,
+      "height": 896,
+      "theme": "light",
+      "mode": "Tasten",
+      "values": [
+        {
+          "text": "A1",
+          "pixels": 193,
+          "ratio": 11.87
+        },
+        {
+          "text": "?",
+          "pixels": 197,
+          "ratio": 15.18
+        },
+        {
+          "text": "Vorschau prüfen",
+          "pixels": 1397,
+          "ratio": 10.48
+        },
+        {
+          "text": "A2",
+          "pixels": 209,
+          "ratio": 11.87
+        },
+        {
+          "text": "?",
+          "pixels": 197,
+          "ratio": 15.52
+        },
+        {
+          "text": "Farben der Legende",
+          "pixels": 1678,
+          "ratio": 11.56
+        },
+        {
+          "text": "A3",
+          "pixels": 217,
+          "ratio": 12.44
+        },
+        {
+          "text": "✓",
+          "pixels": 214,
+          "ratio": 15.73
+        },
+        {
+          "text": "Sortierung der Bilder",
+          "pixels": 1844,
+          "ratio": 11.36
+        },
+        {
+          "text": "A4",
+          "pixels": 207,
+          "ratio": 10.39
+        },
+        {
+          "text": "•••",
+          "pixels": 98,
+          "ratio": 14.37
+        },
+        {
+          "text": "Wetterkarte",
+          "pixels": 1080,
+          "ratio": 9.37
+        },
+        {
+          "text": "A5",
+          "pixels": 224,
+          "ratio": 14.25
+        },
+        {
+          "text": "–",
+          "pixels": 95,
+          "ratio": 17.89
+        },
+        {
+          "text": "Texte kürzen",
+          "pixels": 1070,
+          "ratio": 14.27
+        },
+        {
+          "text": "A6",
+          "pixels": 209,
+          "ratio": 9.4
+        },
+        {
+          "text": "!",
+          "pixels": 128,
+          "ratio": 13.36
+        },
+        {
+          "text": "Bildexport",
+          "pixels": 975,
+          "ratio": 8.93
+        },
+        {
+          "text": "Vorlagen",
+          "pixels": 755,
+          "ratio": 12.81
+        },
+        {
+          "text": "Erlauben",
+          "pixels": 777,
+          "ratio": 12.89
+        },
+        {
+          "text": "Ablehnen",
+          "pixels": 813,
+          "ratio": 12.81
+        },
+        {
+          "text": "Neuer Chat",
+          "pixels": 912,
+          "ratio": 12.83
+        },
+        {
+          "text": "A",
+          "pixels": 303,
+          "ratio": 15.02
+        },
+        {
+          "text": "Diktat",
+          "pixels": 552,
+          "ratio": 12.67
+        },
+        {
+          "text": "Stopp",
+          "pixels": 561,
+          "ratio": 12.83
+        }
+      ]
+    },
+    {
+      "width": 1376,
+      "height": 896,
+      "theme": "light",
+      "mode": "Tasten und Chat",
+      "values": [
+        {
+          "text": "A1",
+          "pixels": 50,
+          "ratio": 11.77
+        },
+        {
+          "text": "?",
+          "pixels": 31,
+          "ratio": 15.18
+        },
+        {
+          "text": "Vorschau prüfen",
+          "pixels": 287,
+          "ratio": 8.49
+        },
+        {
+          "text": "A2",
+          "pixels": 56,
+          "ratio": 11.77
+        },
+        {
+          "text": "?",
+          "pixels": 31,
+          "ratio": 16.03
+        },
+        {
+          "text": "Farben der Legende",
+          "pixels": 284,
+          "ratio": 8.49
+        },
+        {
+          "text": "A3",
+          "pixels": 56,
+          "ratio": 12.31
+        },
+        {
+          "text": "✓",
+          "pixels": 32,
+          "ratio": 16.25
+        },
+        {
+          "text": "Sortierung der Bilder",
+          "pixels": 303,
+          "ratio": 9.07
+        },
+        {
+          "text": "A4",
+          "pixels": 52,
+          "ratio": 10.17
+        },
+        {
+          "text": "•••",
+          "pixels": 25,
+          "ratio": 14.92
+        },
+        {
+          "text": "Wetterkarte",
+          "pixels": 321,
+          "ratio": 8.54
+        },
+        {
+          "text": "A5",
+          "pixels": 60,
+          "ratio": 14.16
+        },
+        {
+          "text": "–",
+          "pixels": 14,
+          "ratio": 18.19
+        },
+        {
+          "text": "Texte kürzen",
+          "pixels": 328,
+          "ratio": 12.38
+        },
+        {
+          "text": "A6",
+          "pixels": 55,
+          "ratio": 9.14
+        },
+        {
+          "text": "!",
+          "pixels": 25,
+          "ratio": 14.21
+        },
+        {
+          "text": "Bildexport",
+          "pixels": 273,
+          "ratio": 8.17
+        },
+        {
+          "text": "Vorlagen",
+          "pixels": 242,
+          "ratio": 12.9
+        },
+        {
+          "text": "Erlauben",
+          "pixels": 254,
+          "ratio": 12.9
+        },
+        {
+          "text": "Ablehnen",
+          "pixels": 271,
+          "ratio": 12.81
+        },
+        {
+          "text": "Neuer Chat",
+          "pixels": 291,
+          "ratio": 12.81
+        },
+        {
+          "text": "A",
+          "pixels": 63,
+          "ratio": 15.02
+        },
+        {
+          "text": "Diktat",
+          "pixels": 181,
+          "ratio": 12.78
+        },
+        {
+          "text": "Stopp",
+          "pixels": 170,
+          "ratio": 12.9
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-25T20:58:08.360Z"
+}

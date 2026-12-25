@@ -44,7 +44,7 @@ function start(id, content, frame) {
   notify('item/started', { turnId: id, item })
   notify('item/completed', { turnId: id, item })
   const text = content.map((v) => (v.type === 'text' ? v.text : '')).join('\n')
-  record({ input: text })
+  record({ input: text, model: frame.model, effort: frame.effort })
   say('Lokale Antwort Nummer ' + n)
   if (text.includes('TESTFREIGABE')) {
     write({
@@ -108,9 +108,15 @@ const handle = ({ method, id, params = {}, result }) => {
       answer({})
       return finish('interrupted')
     case 'account/read':
-      return answer({ account: null, requiresOpenaiAuth: false })
+      return answer({ account: { type: 'apiKey' }, requiresOpenaiAuth: false })
     case 'config/read':
-      return answer({ config: {} })
+      return answer({
+        config: {
+          model: 'sample-local',
+          model_reasoning_effort: 'medium',
+          model_catalog_json: 'local-fixture.json'
+        }
+      })
     case 'model/list':
       return answer({
         data: [
@@ -118,7 +124,11 @@ const handle = ({ method, id, params = {}, result }) => {
             model: 'sample-local',
             displayName: 'Lokales Testmodell',
             isDefault: true,
-            supportedReasoningEfforts: []
+            defaultReasoningEffort: 'medium',
+            supportedReasoningEfforts: ['low', 'medium', 'high'].map((reasoningEffort) => ({
+              reasoningEffort,
+              description: reasoningEffort
+            }))
           }
         ],
         nextCursor: null

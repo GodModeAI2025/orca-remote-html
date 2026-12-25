@@ -39,6 +39,7 @@ const names = {
   qr: 'qr',
   'qr-live': 'qr-live',
   keyboard: 'tasten',
+  deck: 'tastenfeld',
   state: 'speicher'
 }
 const add = (suite, engine, profile, width = 1376, height = 896, dark = false, local = false) => {
@@ -62,6 +63,8 @@ for (const engine of engines) {
   add('state', engine, 'schmal', 320, 760)
   add('keyboard', engine, 'desktop')
   add('keyboard', engine, 'mobil', 390, 844)
+  add('deck', engine, 'desktop')
+  add('deck', engine, 'mobil', 390, 844)
   add('layout', engine, 'breiten')
   add('qr', engine, 'desktop')
   add('qr', engine, 'schmal', 320, 760, true)

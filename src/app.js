@@ -78,7 +78,7 @@ const add = (peer) => {
     attempt: 0,
     stamp: null,
     lastRefresh: 0,
-    lastRoute: { view: 'overview' },
+    lastRoute: { view: 'deck' },
     cachedEpoch: 0
   }
   peer.onPing = () => {
@@ -103,7 +103,8 @@ function clearModel(m, hard = true) {
   if (hard) {
     m.drafts.clear()
     m.filters = {}
-    m.lastRoute = { view: 'overview' }
+    m.lastRoute = { view: 'deck' }
+    m.deck = null
   }
 }
 function cleanup() {
@@ -263,10 +264,10 @@ function peerRows() {
 }
 function nav(wide) {
   return tabs
-    .map(
-      ([name, t, icon]) =>
-        `<button data-do="view" data-key="${name}" type="button" ${currentTab(route) === name ? 'aria-current="page"' : ''}>${ic(icon, wide ? 19 : 22)}<span>${e(!wide && name === 'overview' ? 'Start' : !wide && name === 'terms' ? 'Terminal' : t)}</span></button>`
-    )
+    .map(([name, t, icon]) => {
+      const title = wide ? t : { overview: 'Start', terms: 'Terminal' }[name] || t
+      return `<button data-do="view" data-key="${name}" aria-label="${e(title)}" type="button" ${currentTab(route) === name ? 'aria-current="page"' : ''}>${ic(icon, wide ? 19 : 22)}<span>${e(title)}</span></button>`
+    })
     .join('')
 }
 function bars() {
@@ -277,6 +278,7 @@ function bars() {
   const all = peerList()
   document.title = p ? p.record.name + ' · Orca Remote' : 'Orca Remote'
   $('#app').classList.toggle('has-device', !!p)
+  $('#app').classList.toggle('opening', !all.length)
   $('#app').classList.toggle('has-tabs', ready)
   $('#app').classList.toggle('custom', !!p && !p.locked)
   $('#add').hidden = !all.length
@@ -304,7 +306,21 @@ function bars() {
       ib('system-info', 'Rechner verwalten', 'Ellipsis', p.id) +
       (p.phase !== 'idle' ? ib('disconnect', 'Trennen', 'Power', p.id, '', 'wide danger') : '')
     : ib('diagnostics', 'Browser prüfen', 'Activity') + ib('help', 'Verbindungshilfe', 'CircleHelp')
-  patch(bar, deviceSwitcher + `<div class="tools">${controls}${githubLink()}</div>`)
+  const padNav = ready
+    ? `<nav class="pad-nav" aria-label="Orca">${ib('view', 'Zur Übersicht', 'LayoutDashboard', 'overview')}</nav>`
+    : ''
+  const screen =
+    ready && document.fullscreenEnabled
+      ? document.fullscreenElement
+        ? ib('fullscreen', 'Vollbild beenden', 'Minimize2')
+        : ib('fullscreen', 'Vollbild', 'Maximize2', undefined, '', 'pad-expand')
+      : ''
+  patch(
+    bar,
+    padNav +
+      deviceSwitcher +
+      `<div class="tools">${controls}${ready ? ib('pad-help', 'Bedienung', 'Keyboard', undefined, '', 'pad-guide') : ''}${screen}${githubLink()}</div>`
+  )
   const header = $('#notice')
   const message = startupWarning
     ? '<div class="repair">' +
@@ -525,7 +541,7 @@ async function newPeer(scan = false) {
   const old = current()
   if (old) markLocked(old.peer)
   selected = p.id
-  route = { view: 'overview' }
+  route = { view: 'deck' }
   try {
     await p.connect(choice)
   } catch (err) {
@@ -762,6 +778,14 @@ const actions = {
   forget: (id) => disconnect(models.get(id), { remove: true }),
   replace: (id) => disconnect(models.get(id), { remove: true, again: true }),
   'disconnect-all': disconnectAll,
+  fullscreen: async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await document.documentElement.requestFullscreen()
+    } catch {
+      toast('Vollbild ist in diesem Browserfenster nicht verfügbar.')
+    }
+  },
   toggle: () => {
     const p = current()?.peer
     if (p?.ready) {
@@ -772,6 +796,7 @@ const actions = {
     }
   },
   view: (key) => {
+    if (key === 'deck' && current()?.deck) current().deck.split = false
     if (current()?.peer?.ready && tabs.some((x) => x[0] === key)) return navigate({ view: key }, true)
   },
   'refresh-peer': async (id) => {
@@ -820,6 +845,7 @@ window.addEventListener('storage', (event) => {
   else bars()
 })
 window.addEventListener('pagehide', leaveAll)
+document.addEventListener('fullscreenchange', bars)
 document.addEventListener('visibilitychange', () => {
   if (handleIdle()) return
   if (document.hidden) return

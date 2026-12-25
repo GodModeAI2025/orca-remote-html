@@ -69,7 +69,12 @@ const script = framework.outputFiles[0].text
     (_, c) => '"\\x' + c.charCodeAt(0).toString(16).padStart(2, '0') + '"'
   )
 if (/<\/script/i.test(script)) throw Error('Unerwartetes Skriptende')
-const cssText = (await load(lib + '@xterm/xterm/css/xterm.css')) + '\n' + (await load('src/style.css'))
+const cssText =
+  (await load(lib + '@xterm/xterm/css/xterm.css')) +
+  '\n' +
+  (await load('src/style.css')) +
+  '\n' +
+  (await load('src/pad.css'))
 const style = (
   await transform(cssText, {
     loader: 'css',

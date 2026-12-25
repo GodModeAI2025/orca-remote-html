@@ -20,6 +20,7 @@ const matrix = {
   browser: { desktop: 'bedienung', schmal: 'bedienung', mobil: 'bedienung' },
   state: { schmal: 'speicher' },
   keyboard: { desktop: 'tasten', mobil: 'tasten' },
+  deck: { desktop: 'tastenfeld', mobil: 'tastenfeld' },
   layout: { breiten: 'layout' },
   qr: { desktop: 'qr', schmal: 'qr' },
   'qr-live': { mobil: 'qr-live' },
@@ -38,7 +39,17 @@ for (const engine of engines)
 assert.equal(summary.total, expected.size)
 assert.equal(summary.reports.length, expected.size)
 const versions = new Map()
-const total = { browser: 0, testnetz: 0, terminal: 0, axe: 0, symbols: 0, geometry: 0, buttons: 0 }
+const total = {
+  browser: 0,
+  testnetz: 0,
+  terminal: 0,
+  axe: 0,
+  symbols: 0,
+  geometry: 0,
+  buttons: 0,
+  contrast: 0,
+  buttonLabels: 0
+}
 const read = async (file, engine) => {
   const d = await json(file)
   assert.equal(d.sha256, sha256, file)
@@ -62,12 +73,16 @@ for (const [i, r] of summary.reports.entries()) {
   assert.equal(r.checks, d.checks.length)
   total.browser += r.checks
   if (r.suite === 'browser') {
-    assert.equal(new Set(d.accessibility.map((a) => a.name)).size, 12)
+    assert.equal(new Set(d.accessibility.map((a) => a.name)).size, 14)
     for (const a of d.accessibility) {
       assert.deepEqual(a.violations, [])
       for (const rule of a.incomplete) {
+        // The decorative engraving is hidden from readers. Labels over gradients
+        // and the level key are also measured separately in tests/contrast.mjs.
         assert.ok(
-          a.name === 'Terminal' && ['color-contrast', 'label-content-name-mismatch'].includes(rule),
+          (a.name === 'Start' && rule === 'color-contrast') ||
+            (['Terminal', 'Tasten', 'Tasten und Chat'].includes(a.name) &&
+              ['color-contrast', 'label-content-name-mismatch'].includes(rule)),
           rule
         )
       }
@@ -82,7 +97,7 @@ for (const [i, r] of summary.reports.entries()) {
   if (r.suite === 'layout') {
     assert.deepEqual(d.problems, [])
     const measurements = d.checks.filter((c) => Number.isSafeInteger(c.controls))
-    assert.equal(measurements.length, 144)
+    assert.equal(measurements.length, 200)
     assert.equal(
       measurements.reduce((n, c) => n + c.controls, 0),
       d.controls
@@ -94,6 +109,14 @@ for (const [i, r] of summary.reports.entries()) {
 assert.equal(expected.size, 0)
 assert.equal(summary.checks, total.browser)
 for (const engine of engines) {
+  const contrast = await read('kontrast/kontrast-' + engine + '.json', engine)
+  assert.equal(contrast.samples.length, 8)
+  for (const sample of contrast.samples) {
+    assert.equal(sample.values.length, 25)
+    assert.ok(sample.values.every((v) => v.ratio >= 4.5 && v.pixels > 0))
+    total.buttonLabels += sample.values.length
+  }
+  total.contrast += contrast.checks.length
   const d = await read('testnetz/testnetz-' + engine + '.json', engine)
   const m = d.transport
   assert.ok(m.separateNodes && m.testRelay && m.connections > 0 && m.unexpected === 0)

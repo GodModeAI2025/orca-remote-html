@@ -4,7 +4,24 @@ Mit einer einzigen HTML-Datei kannst du von einem zweiten Gerät aus auf deine O
 
 **[Orca Remote öffnen](https://godmodeai2025.github.io/orca-remote-html/)** · [HTML-Datei herunterladen](https://github.com/GodModeAI2025/orca-remote-html/releases/latest/download/Orca-Remote.html) · [Einrichtung und Hilfe](docs/ANLEITUNG.md) · [Prüfbericht](docs/PRUEFUNG.md) · [Quellen und Lizenzen](THIRD_PARTY_NOTICES.md)
 
-![Übersicht mit zwei fiktiven Rechnern, Projekten und offenen Fragen](docs/bilder/uebersicht.png)
+![Bildschirmfüllendes Tastenfeld mit sechs fiktiven Chats, Drehrad, Joystick und Diktat](docs/bilder/tasten.png)
+
+**Direkt ausprobieren** – Öffne die Seite und tippe auf das Tastenfeld. Die Demo läuft ohne Kopplung. Tippe auf die gelbe Taste A1 für die offene Frage. Schiebe den Joystick nach rechts, um einen Testauftrag als Entwurf einzufügen.
+
+## Das Tastenfeld passt sich dem Gerät an
+
+Nach dem Verbinden nutzt die Tastatur den sichtbaren Bildschirm. Auf einem schmalen Handy stehen drei Tasten nebeneinander. Drehst du das Gerät, ordnet die Seite alle Bedienelemente neu an. Über die Pfeile oben kannst du auf unterstützten Geräten auch die Browserleisten ausblenden. Das Raster oben links führt zur Übersicht.
+
+| Bedienung | Wirkung |
+| --- | --- |
+| Leuchttaste | Chat wählen. Erneut tippen zeigt seinen Verlauf und seine Rückfragen. |
+| Schwarzer Knopf A, B oder C | Zwischen drei Ebenen mit je sechs Plätzen wechseln. Über das Stecknadelsymbol belegst du die Plätze. |
+| Drehrad | Die Denkstufe des aktiven Modells wählen, wenn Orca sie meldet. Andernfalls wechselt Drehen den Chat. |
+| Joystick | Antippen zeigt die vier Vorlagen. Ziehen fügt den Text als Entwurf ein. |
+| Mikrofon | Deutsch lokal diktieren oder tippen. Vor dem Senden den Text prüfen. |
+| Befehlstasten | Vorlagen, einmalige Freigabe, Ablehnung, neuer Chat und Stopp. Über die Schieberegler kannst du diese fünf Tasten neu belegen. |
+
+[Tasten und Chat im selben Fenster](docs/bilder/tasten-chat.png) · [Handy](docs/bilder/handy.png) · [Übersicht](docs/bilder/uebersicht.png) · [Bedienung](docs/ANLEITUNG.md#das-tastenfeld) · [Entwurf und Grenzen](docs/ARCHITEKTUR.md) · [Projektauftrag](PROMPT.md)
 
 ## In drei Schritten verbinden
 
@@ -41,7 +58,7 @@ Das Zielsystem bestimmt, welche Dienste, Agenten und Rechte zur Verfügung stehe
 
 ## Technische Grundlage
 
-Unabhängiger, deutschsprachiger Client für die mit [Orca v1.4.316](https://github.com/stablyai/orca/tree/v1.4.316) geprüften Schnittstellen. Orca kennzeichnet seine Remote-Server als Beta. Eine abweichende Serverversion kann andere Befehle und Datenformate anbieten.
+Unabhängiger, deutschsprachiger Client. Die eingebundenen Transportmodule stammen aus [Orca v1.4.316](https://github.com/stablyai/orca/tree/v1.4.316). Der Server im Test lief mit [Orca v1.4.322](https://github.com/stablyai/orca/tree/v1.4.322). Abweichende Versionen können andere Befehle und Datenformate anbieten.
 
 Die [unveränderten Quelldateien von Orca](vendor/orca/source.json) enthalten unter anderem die Kopplung und den verschlüsselten Browsertransport. Die eigene Oberfläche samt Bedienlogik liegt in [src](src). [tools/build.mjs](tools/build.mjs) bündelt Skript, CSS, Symbole, Lizenztexte und Anwendung in `index.html`. Die ausgelieferte Datei funktioniert ohne Node.js. Die Demo verwendet ausschließlich fiktive Arbeitsbereiche und führt keine echten Befehle aus.
 

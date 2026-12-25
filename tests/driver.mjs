@@ -129,6 +129,8 @@ export function attach(page, report) {
     await fill('name', name)
     if (remember) await field('save').check()
     await submit()
+    await visible('main.deck .keyboard', 22000)
+    await view('overview')
     await visible('main.overview .summary', 22000)
   }
   const pathTo = async (dir) => {

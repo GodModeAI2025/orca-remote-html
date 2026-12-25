@@ -1,6 +1,6 @@
 {
   "name": "orca-remote-html",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Privater Browserclient für Orca über Tailscale",
   "private": true,
   "license": "UNLICENSED",
@@ -15,7 +15,7 @@
     "browser": "node tests/browser.mjs",
     "qa:offline": "node tests/run.mjs",
     "qa": "node tests/run.mjs --live",
-    "format:check": "prettier --check 'src/*.js' src/style.css 'tools/*.mjs' 'tests/*.mjs'"
+    "format:check": "prettier --check 'src/*.js' 'src/*.css' 'tools/*.mjs' 'tests/*.mjs'"
   },
   "dependencies": {
     "@noble/hashes": "1.8.2",

@@ -116,6 +116,59 @@ try {
   await visible('main.workspace')
   await click('chat', main)
   await checkText('#timeline', 'Lokale Antwort Nummer 6', 'Verlauf nach erneutem Öffnen', 16000)
+  await driver.view('deck')
+  await visible('.seat .slot[aria-pressed=true]:not(.free)', 16000)
+  await click('pad-show')
+  await checkText(
+    '#pad-reader #timeline',
+    'Lokale Antwort Nummer 6',
+    'Sitzung auf der ersten Chattaste',
+    16000
+  )
+  await checkText('#dial-label', 'Chat wechseln', 'Ohne Anbieter-Liste wechselt das Drehrad den Chat')
+  await click('pad-dial')
+  await click('pad-load')
+  await checkText('#dial-label', 'Denkstufe', 'Gemeldete Stufen des Testmodells', 15000)
+  await field('level').selectOption('high')
+  await submit()
+  await checkText('#dial-label', 'Hoch', 'Nächste Nachricht mit ausgewählter Stufe')
+  await ask('TESTFREIGABE3', 7)
+  const changed = (await events()).find((x) => x.input === 'TESTFREIGABE3')
+  check(changed.effort === 'high', 'Stufe hoch erreicht den lokalen Anbieter')
+  await checkText('#dial-label', 'Denkstufe', 'Auswahl nach Annahme zurückgesetzt')
+  await checkText('#dial-label', 'Hoch', 'Wirksame Denkstufe neu vom Host gelesen')
+  await choose('pad-command', 'Erlauben')
+  await checkText('#sheet', 'pwd', 'Befehl vor Freigabe über die Taste lesbar')
+  await cancel()
+  check((await decisions()).length === 3, 'Tastendruck und Abbruch senden keine Freigabe')
+  await choose('pad-command', 'Ablehnen')
+  await submit()
+  check(
+    await eventually(async () => (await decisions())[3]?.decision === 'decline'),
+    'Ablehnen per Befehlstaste'
+  )
+  await ask('TESTFREIGABE4', 8)
+  await choose('pad-command', 'Erlauben')
+  await submit()
+  check(
+    await eventually(async () => (await decisions())[4]?.decision === 'accept'),
+    'Einmal erlauben per Befehlstaste'
+  )
+  await ask('TESTSTOPP2', 9)
+  await choose('pad-command', 'Stopp')
+  await cancel()
+  check((await events()).filter((x) => x.stop).length === 1, 'Stopp-Taste wartet auf Bestätigung')
+  await choose('pad-command', 'Stopp')
+  await submit()
+  check(
+    await eventually(async () => (await events()).filter((x) => x.stop).length === 2),
+    'Stopp-Taste unterbricht genau den laufenden Auftrag'
+  )
+  await ask('Auf dem Tastenfeld fortsetzen', 10)
+  check(
+    (await events()).find((x) => x.input === 'Auf dem Tastenfeld fortsetzen')?.effort === 'high',
+    'Host hält die Denkstufe für den Chat fest'
+  )
   if (issues.length) console.log(issues.slice(0, 2))
   finish()
   console.log('OK', kit, data.checks.length)

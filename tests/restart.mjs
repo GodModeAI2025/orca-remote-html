@@ -58,6 +58,8 @@ try {
     'Keine automatische Verbindung nach Browserneustart'
   )
   await drive.click('choose', drive.main)
+  await drive.visible('main.deck .keyboard', 22000)
+  await drive.view('overview')
   await drive.checkText('.summary', 'Anker', 'Wieder verbunden mit altem Geräteschlüssel', 24000)
   check(!(await drive.unlocked()), 'Steuerung nach Browserneustart gesperrt')
   await drive.loc('#bar [data-do=system-info]').click()

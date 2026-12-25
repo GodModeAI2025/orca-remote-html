@@ -97,6 +97,8 @@ try {
   await cancel()
   await expectFocus('main [data-do=pair]', 'Zurück zur Verbindung nach Escape')
   await reach('main [data-do=demo]', 'Space')
+  await visible('main.deck .keyboard')
+  await reach('nav [data-do=view][data-key=overview]')
   await visible('.summary')
   await reach('#bar [data-do=toggle]')
   await cancel()

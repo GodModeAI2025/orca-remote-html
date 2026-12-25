@@ -1,4 +1,11 @@
 import {
+  Grid2X2,
+  MessageSquarePlus,
+  CircleX,
+  Mic,
+  Zap,
+  ArrowUpRight,
+  Keyboard,
   Plus,
   ScanQrCode,
   QrCode,
@@ -11,6 +18,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  ArrowDown,
   LayoutDashboard,
   Folders,
   MessageCircle,
@@ -69,6 +77,13 @@ import github from '../node_modules/@primer/octicons/build/svg/mark-github-24.sv
 import { e, say, $, $$ } from './support.js'
 
 const icons = {
+  Grid2X2,
+  MessageSquarePlus,
+  CircleX,
+  Mic,
+  Zap,
+  ArrowUpRight,
+  Keyboard,
   Plus,
   ScanQrCode,
   QrCode,
@@ -81,6 +96,7 @@ const icons = {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  ArrowDown,
   LayoutDashboard,
   Folders,
   MessageCircle,

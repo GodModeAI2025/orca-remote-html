@@ -1,4 +1,5 @@
 import { changed, envelope, resultMessage } from './messages.js'
+import { assign, binding } from './tasten.js'
 import {
   e,
   $,
@@ -131,7 +132,18 @@ function requests(list, write) {
       const b = row.body,
         opts = offered(b)
       const controls =
-        opts.map((o, j) => btn('answer', btnText(o), null, 'quiet', i + '-' + j)).join('') +
+        opts
+          .map((o, j) =>
+            btn(
+              'answer',
+              btnText(o),
+              null,
+              'quiet',
+              i + '-' + j,
+              approval(b) ? `data-intent="${e(o.intent)}"` : ''
+            )
+          )
+          .join('') +
         (b.freeTextQuestionId && b.kind === 'question'
           ? btn('answer', 'Eigene Antwort', 'Pencil', 'quiet', i + '-free')
           : '')
@@ -151,13 +163,20 @@ export async function chat(ctx, agent) {
   const terminal = data.terms.find(
     (t) => t.paneKey === agent.paneKey && t.worktreeId === agent.worktreeId
   )
-  const back = route.work ? { view: 'workspace', work: route.work } : { view: 'agents' }
+  const back = route.fromDeck
+    ? { view: 'deck' }
+    : route.work
+      ? { view: 'workspace', work: route.work }
+      : { view: 'agents' }
   const dk = 'chat:' + JSON.stringify([agent.worktreeId, sessionId || id, agent.paneKey])
-  root.innerHTML = `<div class="reader"><header class="subline">${ib('chat-back', 'Zurück', 'ArrowLeft')}<div class="row-content"><strong dir="auto">${e(agentTitle(agent))}</strong><small>${e(agentName(agent.agent))} · ${e(work ? wtName(work) : clean(agent.workspace))}</small></div>
+  root.innerHTML = `<div class="reader"><header class="subline">${ctx.pad ? ib('pad-full', 'Chat öffnen', 'Maximize2') : ib('chat-back', 'Zurück', 'ArrowLeft')}<div class="row-content"><strong dir="auto">${e(agentTitle(agent))}</strong><small>${e(agentName(agent.agent))} · ${e(work ? wtName(work) : clean(agent.workspace))}</small></div>
  <div class="tools">${ib('chat-refresh', 'Verlauf aktualisieren', 'RefreshCw')}${ib('chat-info', 'Sitzungsdetails', 'Info')}</div></header>
  <div id="chat-alert"></div><div id="timeline" class="transcript" tabindex="0" role="region" aria-label="Nachrichten">${busy('Sitzung öffnen …')}</div>
  <div id="requests"></div><div id="compose"></div></div>`
-  on('chat-back', () => go(back))
+  on('chat-back', () => {
+    if (back.view === 'deck' && ctx.model.deck) ctx.model.deck.split = false
+    return go(back)
+  })
   on('chat-info', () =>
     sheet({
       title: 'Sitzungsdetails',
@@ -234,6 +253,7 @@ export async function chat(ctx, agent) {
     }
     active = items.filter(actionable)
     patch(pending, requests(active, writable))
+    ctx.pad?.update(writable, latestTurn(page), active)
   }
   async function refresh(scroll = false, required = false) {
     const ticket = ++revision
@@ -279,7 +299,13 @@ export async function chat(ctx, agent) {
       sendBtn = $('[data-do="chat-send"]', root)
     if (input) input.readOnly = true
     if (sendBtn) sendBtn.disabled = true
+    ctx.pad?.sending(true)
     try {
+      if (ctx.pad) {
+        await ctx.pad.verify()
+        if (method === 'agentSession.send') Object.assign(fields, await ctx.pad.options())
+      }
+      guard()
       const current = await fetchPage()
       guard()
       need(
@@ -292,6 +318,7 @@ export async function chat(ctx, agent) {
       const params = envelope(sessionId, current.page.fence, method, fields, current.page.hostNow)
       const answer = await peer.send(method, params, { timeout: 35000 })
       resultMessage(answer)
+      ctx.pad?.accepted(method)
       if (method === 'agentSession.cancel' && live()) {
         // Stopping the provider can transfer ownership to a new runtime fence. Re-read
         // before enabling the composer. Never submit the next draft with a stale fence.
@@ -311,6 +338,7 @@ export async function chat(ctx, agent) {
       return answer
     } finally {
       writing = false
+      if (live()) ctx.pad?.sending(false)
       if (input) {
         input.readOnly = false
         sendBtn.disabled = !input.value.trim()
@@ -342,6 +370,7 @@ export async function chat(ctx, agent) {
     )
       return
     guard()
+    need(!writing && input.isConnected && text === input.value, changed)
     const result = await send('agentSession.send', fields, snapshot, guard)
     if (drafts.get(dk) === text) drafts.delete(dk)
     if (live()) {
@@ -568,6 +597,21 @@ export async function launch(ctx, w) {
     outcome?.kind === 'structured'
       ? ctx.model.data.agents.find((a) => a.session === outcome.sessionId)
       : findId(ctx.model.data.terms, outcome?.handle)
+  if (
+    next &&
+    next.worktreeId === work.id &&
+    ctx.route.view === 'deck' &&
+    outcome.kind === 'structured' &&
+    !next.ambiguous
+  ) {
+    const pad = ctx.model.deck
+    const free = pad.slots.indexOf(null)
+    if (free < 0) return go({ view: 'chat', key: next.key, fromDeck: true })
+    assign(pad, free, binding(next))
+    pad.selected = free
+    pad.split = true
+    return go({ view: 'deck' })
+  }
   if (next && next.worktreeId === work.id)
     return go({
       view: outcome.kind === 'structured' ? 'chat' : 'terminal',

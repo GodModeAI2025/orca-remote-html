@@ -45,6 +45,19 @@ Der Scan unterstützt direkte Mobile- und Servereinladungen der Version 2. Die B
 
 Wiederhole den Vorgang für jeden weiteren Rechner. Auf schmalen Bildschirmen wechselst du über den Namen oben links, auf großen über die Seitenleiste. Die Übersicht und deine Entwürfe sind dem jeweiligen Rechner zugeordnet. Ein gespeicherter Eintrag startet nach dem Öffnen der Seite erst mit **Verbinden**.
 
+## Das Tastenfeld
+
+Nach der Kopplung öffnet sich die Tastatur im Lesemodus. Der Rechnername oben zeigt das aktuelle Ziel. Der Schalter mit dem Schloss wechselt zwischen Lesen und Steuern. Die Ansicht füllt die verfügbare Fläche von selbst. Auf Geräten mit Vollbildfunktion blendest du über die diagonalen Pfeile auch die Browserleisten aus. Über das Übersichtssymbol links oben gelangst du zu den übrigen Funktionen.
+
+1. **Chat wählen.** Die ersten sechs Plätze heißen A1 bis A6. Offene Rückfragen erscheinen beim ersten Laden vorn. Ein dunkler Rand markiert die Auswahl. Gelb mit Fragezeichen signalisiert Handlungsbedarf, Blau mit Punkten laufende Arbeit, Grün mit Haken den Abschluss und Rot mit Ausrufezeichen einen Fehler. Weiß mit Strich steht für einen bereiten Chat. Oben auf der Taste steht der Platz. Unter der Tastatur steht der ausgewählte Chat.
+2. **Verlauf öffnen.** Tippe die ausgewählte Taste erneut an oder verwende die Chatzeile. Auf einem großen Bildschirm kannst du nun rechts lesen und links steuern. Das Raster am Chat bringt dich zurück zur bildschirmfüllenden Tastatur. Die Tasten 1 bis 6 bedienen bei Fokus im Tastenfeld den jeweiligen Platz. Im Textfeld bleiben die Ziffern Text.
+3. **Plätze zuweisen.** Tippe auf A, B oder C für die nächste Ebene. Tippe auf einen freien Platz oder die Stecknadel, wähle den Platz, suche den Chat und bestätige mit **Belegen**. Ist er bereits zugeordnet, tauschen die beiden Plätze. Eine geschlossene Sitzung bleibt als nicht verfügbar erkennbar. Ein neuer Chat mit demselben Namen übernimmt ihre Taste nicht.
+4. **Drehrad.** Ziehen nach oben oder rechts erhöht die Stufe, links oder unten verringert sie. Du kannst auch scrollen, die Pfeiltasten benutzen oder auf das Rad tippen. Ohne bekannte Stufen wechselst du durch Drehen den Chat. Bei einem unterstützten Agenten kannst du nach Antippen über **Denkstufen abfragen** die Modellliste vom Rechner anfordern. Das kann dessen Anbieter kontaktieren. Eine gewählte Stufe gilt zunächst als vorgemerkt. Erst **Senden** übergibt sie. Orca kann sie für den Chat beibehalten. Die Auswahl **Wie in Orca** überlässt die Stufe dem Server.
+5. **Vorlagen und Diktat.** Tippe den Joystick für die Auswahl an oder ziehe ihn in eine der vier Richtungen. Über die Schieberegler passt du Namen, Texte und Befehlstasten an. Die Mikrofontaste öffnet ein Eingabefeld. Bei verfügbarer lokaler Spracherkennung kannst du zum Sprechen gedrückt halten oder **Starten** und **Beenden** wählen. Ein deutsches Sprachpaket wird bei Bedarf erst auf Wunsch geladen. Die Seite schaltet bei fehlender Unterstützung auf Texteingabe um. Wenn du das Diktat deiner Systemtastatur verwendest, gelten deren Einstellungen. **Einfügen** ergänzt den aktuellen Entwurf. Prüfe ihn vor dem Senden.
+6. **Entscheiden.** Erlauben und Ablehnen öffnen die konkrete Vorschau einer einzelnen Freigabe. Bei mehreren Anfragen oder einer offenen Auswahlfrage entscheide direkt am jeweiligen Eintrag. **Stopp** erfordert eine Bestätigung. Bei unklarer Zustellung kontrolliere zuerst den Stand im Chat.
+
+Die Zuordnungen und Vorlagen gehören zum gewählten Rechner im offenen Tab. Sie werden beim Trennen verworfen. Ein Wechsel zu einem anderen Rechner sperrt die Steuerung erneut. Vermeide Kopplungslinks und Geheimnisse in den Vorlagen.
+
 ## 4. Die erste Aktion ausführen
 
 Öffne zunächst **Projekte** und kontrolliere die angezeigten Arbeitsbereiche. Dort kannst du Dateien und Änderungen lesen. Über **Lesemodus → Steuerung erlauben** bestätigst du das konkrete Ziel. Ein Klick auf eine schreibende Aktion kann die gleiche Rückfrage öffnen. Die Rückkehr in den Lesemodus ist jederzeit über **Steuerung** möglich.
@@ -90,7 +103,7 @@ Bei einem verlorenen Gerät oder versehentlich geteilten Link widerrufe den Zuga
 | Der Browser meldet lokalen Netzwerkzugriff. | Erteile die Freigabe nur der geprüften Seite. Deaktiviere keine Schutzfunktionen. [Hinweise von Chrome](https://developer.chrome.com/blog/local-network-access) |
 | „Gerät merken“ fehlt oder der Schlüssel ist weg. | Prüfe Browserprofil und **Browser prüfen**. Ein privates Fenster, geänderte Dateipfade, Browserbereinigung oder ein anderer Ursprung können eine neue Kopplung erfordern. Widerrufe ungenutzte Zugänge in Orca. |
 | Die Liste ist beschädigt. | Versuche die angebotene Rücksetzung nur, wenn du die lokalen Kopplungen aufgeben und neu anlegen möchtest. Serverrechte bleiben bestehen. |
-| Ein Agent oder eine Aktion fehlt. | Prüfe Version, verfügbare Berechtigungen und die Einrichtung des Anbieters auf dem gewählten Orca-Rechner. Die Zielversion der Prüfung war 1.4.316. |
+| Ein Agent oder eine Aktion fehlt. | Prüfe Version, verfügbare Berechtigungen und die Einrichtung des Anbieters auf dem gewählten Orca-Rechner. Die Zielversion der Prüfung war 1.4.322. |
 
 ## Optional für Betreiber
 

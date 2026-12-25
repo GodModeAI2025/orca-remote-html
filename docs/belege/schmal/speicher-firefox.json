@@ -1,12 +1,12 @@
 {
   "name": "speicher",
   "engine": "firefox",
-  "version": "162.0.1",
+  "version": "162.0",
   "viewport": {
     "width": 320,
     "height": 760
   },
-  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
+  "sha256": "81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398",
   "checks": [
     {
       "title": "Keine Verbindung über ungeprüfte URL-Parameter",
@@ -78,6 +78,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T13:35:18.341Z",
-  "finished": "2026-12-21T13:35:19.976Z"
+  "started": "2026-12-25T21:00:37.534Z",
+  "finished": "2026-12-25T21:00:38.905Z"
 }

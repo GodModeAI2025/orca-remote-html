@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
+  "sha256": "81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398",
   "checks": [
     {
       "title": "Kein Seitenüberlauf · Start",
@@ -54,6 +54,14 @@
     },
     {
       "title": "Zugangsfeld nach Schließen aus dem Dokument entfernt",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · Tasten",
+      "ok": true
+    },
+    {
+      "title": "Kein Seitenüberlauf · TastenChat",
       "ok": true
     },
     {
@@ -274,12 +282,14 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T13:34:22.126Z",
+  "started": "2026-12-25T20:59:40.876Z",
   "accessibility": [
     {
       "name": "Start",
-      "passed": 24,
-      "incomplete": [],
+      "passed": 22,
+      "incomplete": [
+        "color-contrast"
+      ],
       "violations": []
     },
     {
@@ -291,6 +301,21 @@
     {
       "name": "Koppeln",
       "passed": 20,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Tasten",
+      "passed": 21,
+      "incomplete": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ],
+      "violations": []
+    },
+    {
+      "name": "Tasten und Chat",
+      "passed": 25,
       "incomplete": [],
       "violations": []
     },
@@ -320,7 +345,7 @@
     },
     {
       "name": "Chatliste",
-      "passed": 25,
+      "passed": 26,
       "incomplete": [],
       "violations": []
     },
@@ -400,5 +425,5 @@
       "opaque": true
     }
   ],
-  "finished": "2026-12-21T13:34:47.224Z"
+  "finished": "2026-12-25T21:00:03.798Z"
 }

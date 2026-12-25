@@ -1,8 +1,8 @@
-# Prüfbericht für Orca Remote HTML 1.1.0
+# Prüfbericht für Orca Remote HTML 1.2.0
 
-**21. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
+**25. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
 
-Die geprüfte HTML-Datei hat 837.674 Bytes. Ihr SHA-256-Wert lautet `12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
+Die geprüfte HTML-Datei hat 887.844 Bytes. Ihr SHA-256-Wert lautet `81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
 
 Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, gespeicherte Dateien zurücklesen und die Ausgabe einer echten Test-Shell empfangen. Zwei getrennte Testprofile ließen sich parallel verbinden. Nach einem Verbindungsverlust blieb die Steuerung gesperrt. Die Prüfung umfasst drei lokale Browser-Engines und ein eigenes Testnetz auf einem Rechner.
 
@@ -10,25 +10,35 @@ Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, 
 
 | Teil | Läufe | Bestandene Einzelprüfungen |
 | --- | ---: | ---: |
-| [Offline-Bedienung](../tests/browser.mjs) einschließlich der Demo | 9 | 594 |
-| [Seitenbreiten und Trefferflächen](../tests/layout.mjs) | 3 | 441 |
-| [Tastatur und Fokusrückkehr](../tests/keyboard.mjs) | 6 | 330 |
+| [Offline-Bedienung](../tests/browser.mjs) einschließlich der Demo | 9 | 612 |
+| [Tastenfeld, Belegung und Diktat](../tests/deck.mjs) | 6 | 246 |
+| [Seitenbreiten und Trefferflächen](../tests/layout.mjs) | 3 | 609 |
+| [Tastatur und Fokusrückkehr](../tests/keyboard.mjs) | 6 | 336 |
 | [Speicher, Rücksetzung und Leerlauf](../tests/state.mjs) | 3 | 51 |
 | [Kopplung und Ablehnung](../tests/pairing.mjs) | 3 | 66 |
 | [QR-Code, Bild und Kamerazugriff](../tests/qr.mjs) | 6 | 184 |
 | [QR-Kopplung mit isolierter Orca-Laufzeit](../tests/qr-live.mjs) | 3 | 76 |
 | [Server, Arbeitsbereiche, Dateien und Shell](../tests/live.mjs) | 6 | 270 |
-| [Agentensitzung mit lokalem Testanbieter](../tests/chat.mjs) | 3 | 75 |
+| [Agentensitzung mit lokalem Testanbieter](../tests/chat.mjs) | 3 | 141 |
 | [Neustarts des Browsers und des Servers](../tests/restart.mjs) | 3 | 60 |
 | [Zwei Server, zweiter Tab, Ausfälle und echte Downloads](../tests/network.mjs) | 6 | 252 |
-| **Browser gesamt** | **51** | **2.399** |
+| **Browser gesamt** | **57** | **2.903** |
 | Zusätzliches Tailscale-Testnetz | 3 | 48 |
 | [Zusätzliche Terminalprüfung](../tests/pty.mjs) | 3 | 81 |
-| [Verträge und Schutzregeln](../tests/contract.test.mjs) | 1 | 23 |
+| [Kontrast und Beschriftung der Tasten](../tests/contrast.mjs) | 3 | 48 |
+| [Verträge und Schutzregeln](../tests/contract.test.mjs) | 1 | 26 |
 
 Eine Einzelprüfung ist eine im Programm ausgewertete Bedingung. Wiederholungen in verschiedenen Browsern, Größen und Betriebsarten zählen getrennt. Geometrie, Fokuswege, Klicks und inhaltliche Resultate sind unterschiedliche Messungen. Die folgenden Detailwerte sind bereits in den zugehörigen Läufen enthalten.
 
-Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0.1 auf macOS mit Apple Silicon. Die Seiten wurden lokal per Datei, im Test über Loopback-HTTP sowie in Chrome zusätzlich über HTTPS geöffnet. Die Dateien in [desktop](belege/desktop), [mobil](belege/mobil), [schmal](belege/schmal) und [breiten](belege/breiten) enthalten pro Lauf Version, Dateiprüfsumme, Zeitraum, benannte Ergebnisse und Fehlerliste. [tools/evidence.mjs](../tools/evidence.mjs) vergleicht die Zuordnung mit der HTML-Datei.
+Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0 auf macOS mit Apple Silicon. Die Seiten wurden lokal per Datei, im Test über Loopback-HTTP sowie in Chrome zusätzlich über HTTPS geöffnet. Die Dateien in [desktop](belege/desktop), [mobil](belege/mobil), [schmal](belege/schmal) und [breiten](belege/breiten) enthalten pro Lauf Version, Dateiprüfsumme, Zeitraum, benannte Ergebnisse und Fehlerliste. [tools/evidence.mjs](../tools/evidence.mjs) vergleicht die Zuordnung mit der HTML-Datei.
+
+### Tastenfeld auf dem zweiten Gerät
+
+Die Demo startet im bildschirmfüllenden Modus. Die Prüfung umfasst Chatwahl, Rückfrage, Ebenenwechsel, Belegung, Textvorlagen, Drehrad, Vollbild und die Rückkehr aus dem Chat. Am isolierten Orca-Server wurde die Denkstufe des aktiven Chats mit dem lokalen Testanbieter abgeglichen. Der Anbieter erhielt die gewählte Stufe und den bestätigten Auftrag genau einmal. Eine Trennung sperrte die Bedienung und entfernte die Belegung.
+
+Safari im iPhone-16-Simulator mit iOS 27.2 zeigte alle 15 Bedienelemente gleichzeitig. Die sichtbare Fläche maß 393 × 695 CSS-Pixel. Weder horizontal noch vertikal war Scrollen nötig. Simulierte Fingertipps wechselten zu A2, öffneten und schlossen den Chat, wechselten auf Ebene B und öffneten die Belegung von B1.
+
+![Tasten auf dem iPhone im Simulator](bilder/handy.png)
 
 ### QR-Code bis zur Arbeit am Projekt
 
@@ -80,10 +90,12 @@ Die ergänzenden Chrome-Prüfungen mit HTTPS und WSS verwendeten einen lokal abg
 
 ![Rückfrage auf schmalem Bildschirm](bilder/frage.png) ![Terminal mit Sondertasten im dunklen Modus](bilder/terminal.png)
 
-- **432 Layoutzustände** ergeben sich aus acht Ansichten mit neun Fenstergrößen bei 100 und 135 Prozent der Ausgangsschrift in drei Browsern. Der Bereich reicht von 320 bis 1.440 CSS-Pixeln, einschließlich Querformat und der Umschaltgrenze von 860 auf 861 Pixel.
-- **7.524 Geometriemessungen** betreffen sichtbare Schaltflächen, Links, Auswahlbeschriftungen und Klapptexte. Die Prüfung erfasst Überstand, Breite, bei sichtbarer Mitte Überdeckung und bei gemeldetem groben Zeiger die 44-Pixel-Zielflächen außerhalb der verschachtelten Hilfetexte. [Beispiel für WebKit](belege/breiten/layout-webkit.json)
+- **600 Layoutzustände** ergeben sich aus zehn Ansichten bei neun Fenstergrößen und zehn weiteren Größen für das Tastenfeld. Jede Kombination lief in drei Browsern mit 100 und 135 Prozent der Ausgangsschrift. Das Tastenfeld reicht von 320 bis 3.840 CSS-Pixeln Breite. Alle 15 Bedienelemente müssen im sichtbaren Bereich liegen.
+- **12.798 Geometriemessungen** betreffen sichtbare Schaltflächen, Links, Auswahlbeschriftungen und Klapptexte. Die Prüfung erfasst Überstand, Breite, bei sichtbarer Mitte Überdeckung und bei gemeldetem groben Zeiger die 44-Pixel-Zielflächen außerhalb der verschachtelten Hilfetexte. [Beispiel für WebKit](belege/breiten/layout-webkit.json)
 - Die [Tastaturprüfung](belege/mobil/tasten-webkit.json) nutzte reale Tastendrücke, darunter Tabulator, Rückwärtsnavigation und Escape. Ein eigener Fokuspunkt am scrollbaren Dialoginhalt behebt den beim Browsercheck gefundenen Fehler.
-- **108 Prüfungen mit axe-core** in zwölf Ansichten ergaben im gewählten Regelsatz keine gemeldete Verletzung. Bei Pfeilen und Rücktaste im Terminal ließ axe zwei Regeln offen. Für die fünf Symbole wurden zusätzlich in neun Profilen Zeichen, Rolle, zugänglicher Name, Zielkennung, Bedienbarkeit und Kontrast geprüft. Die 45 Einzelwerte ergeben 16,90 zu 1 im hellen und 14,64 zu 1 im dunklen Modus. [Helle Darstellung](belege/desktop/bedienung-chrome.json) · [Dunkle Darstellung](belege/schmal/bedienung-webkit.json)
+- **126 Prüfungen mit axe-core** in 14 Ansichten ergaben im gewählten Regelsatz keine gemeldete Verletzung. Die automatische Prüfung ließ Fragen zu Kontrast und zugänglichen Namen bei Farbverläufen, der Gravur, der Ebenentaste und den Terminalsymbolen offen. Für die fünf Terminalsymbole wurden zusätzlich in neun Profilen Zeichen, Rolle, zugänglicher Name, Zielkennung, Bedienbarkeit und Kontrast geprüft. Die 45 Einzelwerte ergeben 16,90 zu 1 im hellen und 14,64 zu 1 im dunklen Modus. [Helle Darstellung](belege/desktop/bedienung-chrome.json) · [Dunkle Darstellung](belege/schmal/bedienung-webkit.json)
+
+- **600 Kontrastmessungen** über je 25 Beschriftungen in acht Ansichten und drei Browsern. Der [Zusatztest](belege/kontrast) vergleicht die Schriftfarbe mit dem gerenderten Hintergrund unter den Zeichen. Das kleinste Verhältnis betrug 5,53 zu 1. Der zugängliche Name der Ebenentaste enthielt in allen 24 Fällen die sichtbare Bezeichnung.
 
 Die Gestaltung orientiert sich an [Peilin Wus Apple Design Skill](https://github.com/dickwu/apple-design-skill/tree/eb3fb3a0dccdd957c53a48a28c258cd9163d942b) und [Emil Kowalskis Apple Design](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/apple-design). Maßgeblich waren die Hinweise zu Lesbarkeit, Bedienung per Tastatur und Touch, Seitenleisten, Tab-Leisten, Dialogen und zurückhaltendem Materialeinsatz. Die konkrete Umschaltbreite, Farbe und Anordnung sind Projektentscheidungen.
 
@@ -91,8 +103,9 @@ Die Gestaltung orientiert sich an [Peilin Wus Apple Design Skill](https://github
 
 - Kein Login in ein persönliches Tailnet, kein Test über zwei physisch getrennte Geräte, öffentliche Netze oder reale Mobilfunkstrecken. Mobile Fenster und Touch sind simuliert. WebKit im Test ist kein Nachweis für Safari auf einem physischen iPhone.
 - Die QR-Prüfung umfasst direkte Orca-Einladungen. Verbindungen über Orca Relay und Einladungen ohne direkte Zieladresse gehören nicht zum Betriebsmodell dieser Seite.
-- Die Serverprüfungen verwenden Orca 1.4.316 mit temporären Datenverzeichnissen, eigenen Git-Projekten und Test-Shells. Es wurde kein privates Projekt gesteuert. Versionsabweichungen und Berechtigungen können die Funktionsauswahl verändern.
+- Die Serverprüfungen verwenden Orca 1.4.322 mit temporären Datenverzeichnissen, eigenen Git-Projekten und Test-Shells. Es wurde kein privates Projekt gesteuert. Versionsabweichungen und Berechtigungen können die Funktionsauswahl verändern.
 - Für Agentensitzungen lief hinter dem echten Server ein [lokaler Anbieterersatz](../tests/provider-fixture.mjs). Kein externer Modellaufruf. Die Antworten auf Bot-Aufgaben wurden mit Demo und Vertragstests geprüft. Es wurde keine Nachricht an einen echten Bot gesendet.
+- Die lokale Spracherkennung wurde über eine simulierte Browser-Schnittstelle geprüft. Es gab keine Aufnahme mit einem physischen Mikrofon und keinen Test der Erkennungsqualität.
 - Die Entwurfsrettung setzt einen laufenden Tab voraus. Abstürze, Deinstallation oder Verlust eines Geräts können ungesicherte Entwürfe und lokale Kopplungen kosten.
 - Die Prüfungen decken konkrete Bedienwege ab. Sie sind keine vollständige Barrierefreiheitszertifizierung und kein externes Sicherheitsaudit.
 
@@ -116,6 +129,7 @@ Für die Vollprüfung auf einem POSIX-System mit Git, OpenSSL, Chrome und Orca s
 export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 export ORCA_CLI_COMMAND="/Pfad/zur/orca-CLI"
 ORH_SCREENSHOTS=1 ORH_WORKERS=2 npm run qa -- chrome webkit firefox
+for engine in chrome webkit firefox; do ORH_REPORT=artifacts/kontrast node tests/contrast.mjs "$engine"; done
 ORH_REPORT=artifacts/terminal node tests/pty.mjs chrome
 ORH_REPORT=artifacts/terminal WIDTH=390 HEIGHT=844 node tests/pty.mjs webkit
 ORH_REPORT=artifacts/terminal WIDTH=320 HEIGHT=760 node tests/pty.mjs firefox

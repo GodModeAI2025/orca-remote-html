@@ -28,6 +28,8 @@ try {
     )
     await fill('name', label)
     await submit()
+    await visible('main.deck .keyboard', 22000)
+    await d.view('overview')
     await visible('main.overview .summary', 22000)
     // Orca authorizes the new device on one socket and reopens for the actual session.
     report.data.channels[label] = {
@@ -38,7 +40,11 @@ try {
       traffic.length > 0 && traffic.every((h) => h === expected),
       'Genau ein bestätigtes Ziel · ' + label
     )
-    await checkText('main', '1.4.316', 'Status der wirklichen Orca-Laufzeit · ' + label)
+    await checkText(
+      'main',
+      process.env.ORH_VERSION || '1.4.322',
+      'Status der wirklichen Orca-Laufzeit · ' + label
+    )
     check(!(await unlocked()), 'Start im Lesemodus · ' + label)
     check(await noSecret(page, link), 'Einladung nach Verbindung nicht im Webspeicher · ' + label)
     if (label === 'Mobil') {

@@ -54,10 +54,12 @@ import {
 } from './catalog.js'
 import { makeTerminal, terminal } from './terminal.js'
 import { launch, chat } from './chats.js'
+import { deck } from './deck.js'
 import { jobName, showTask } from './tasks.js'
 import { git, directory, fileView } from './files.js'
 
 export const tabs = [
+  ['deck', 'Tasten', 'Grid2X2'],
   ['overview', 'Übersicht', 'LayoutDashboard'],
   ['work', 'Projekte', 'Folders'],
   ['agents', 'Chats', 'MessageCircle'],
@@ -602,6 +604,7 @@ export async function renderView(ctx) {
   on('launch', (key) => launch(ctx, key ? work(key) : null))
   on('new-terminal', (key) => makeTerminal(ctx, key ? work(key) : null))
   if (view === 'overview') return overview(ctx)
+  if (view === 'deck') return deck(ctx)
   if (['work', 'agents', 'terms', 'bots'].includes(view)) return listPage(ctx, view)
   if (view === 'workspace') return workspace(ctx, work(route.work))
   if (view === 'chat') return chat(ctx, entity('agents'))

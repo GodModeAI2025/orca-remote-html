@@ -276,7 +276,6 @@ code.id {
 .searchbar,
 .searchbar label,
 .bar-title,
-.onboard-head,
 .loading,
 .demo-strip,
 .welcome-footer,
@@ -821,29 +820,6 @@ code.id {
 .empty .quiet {
   margin-top: 7px;
 }
-.welcome {
-  margin-block: auto;
-}
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-  padding: clamp(24px, 3.8vw, 60px) clamp(22px, 3.8vw, 60px);
-  padding-right: clamp(20px, 2.4vw, 42px);
-  border: 1px solid var(--divider);
-  box-shadow: var(--shadow);
-  border-radius: 25px;
-  background: var(--surface);
-}
-.hero .copy {
-  position: relative;
-  max-width: 600px;
-}
-.hero .try-demo {
-  margin: 8px 0 -7px -8px;
-  min-height: max(44px, var(--tap));
-}
 .qr-actions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
@@ -917,73 +893,9 @@ code.id {
   margin-bottom: 0;
 }
 @media (max-width: 480px) {
-  .hero .buttons button.large {
-    width: 100%;
-    justify-content: center;
-  }
   .qr-actions {
     gap: 8px;
   }
-}
-.hero .eyebrow {
-  margin-bottom: 16px;
-  color: var(--tint);
-}
-.hero h1 {
-  font-size: clamp(2.4rem, 4.35vw, 4.3rem);
-  letter-spacing: -0.058em;
-  line-height: 1.025;
-  font-weight: 700;
-}
-.hero p {
-  font-size: clamp(1rem, 1.22vw, 1.16rem);
-  max-width: 30em;
-  line-height: 1.52;
-  margin-block: 19px 26px;
-  letter-spacing: -0.012em;
-}
-.topology {
-  width: 100%;
-  height: auto;
-  max-height: 394px;
-}
-.dotted {
-  animation: move-line 14s linear infinite;
-}
-.signal {
-  animation: pulse 3s ease-in-out infinite;
-}
-.caret {
-  animation: blink 2s steps(2) infinite;
-}
-@keyframes move-line {
-  to {
-    stroke-dashoffset: -80;
-  }
-}
-@keyframes blink {
-  50% {
-    opacity: 0.08;
-  }
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.06;
-  }
-}
-.onboarding {
-  margin-top: clamp(24px, 3vw, 50px);
-}
-.onboard-head {
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 18px;
-}
-.onboard-head h2 {
-  font-size: 1.21rem;
-}
-.onboard-head .text {
-  flex-shrink: 0;
 }
 .steps {
   padding: 0;
@@ -2055,17 +1967,6 @@ button.icon[aria-pressed='true'] {
   }
 }
 @media (min-width: 861px) and (max-width: 1190px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.84fr);
-    padding: 32px 26px;
-  }
-  .hero .buttons > .large {
-    font-size: 0.9rem;
-    padding-inline: 12px;
-  }
-  .hero .buttons {
-    gap: 7px;
-  }
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2252,10 +2153,6 @@ button.icon[aria-pressed='true'] {
     gap: 8px;
     margin-block: 15px 20px;
   }
-  .hero {
-    padding: 30px;
-    gap: 10px;
-  }
   .steps {
     gap: 18px;
   }
@@ -2302,33 +2199,6 @@ button.icon[aria-pressed='true'] {
   }
 }
 @media (max-width: 688px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 25px;
-    gap: 12px;
-    border-radius: 20px;
-  }
-  .hero h1 {
-    font-size: clamp(2.4rem, 8vw, 3.8rem);
-  }
-  .hero .eyebrow {
-    margin-bottom: 13px;
-  }
-  .hero p {
-    margin-block: 15px 19px;
-  }
-  .topology {
-    max-width: 290px;
-    max-height: 170px;
-    margin-inline: auto;
-    order: -1;
-  }
-  .onboarding {
-    margin-top: 25px;
-  }
-  .onboard-head h2 {
-    font-size: 1.09rem;
-  }
   .steps {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -2465,13 +2335,6 @@ button.icon[aria-pressed='true'] {
   .negative {
     padding-inline: 12px;
   }
-  .hero .buttons {
-    gap: 9px;
-  }
-  .hero .buttons button {
-    flex: 1 1 12rem;
-    padding: 11px;
-  }
 }
 @media (max-width: 480px) {
   #main.terminal {
@@ -2514,26 +2377,6 @@ button.icon[aria-pressed='true'] {
   .demo-strip .text {
     flex-shrink: 1;
     min-width: 75px;
-  }
-  .hero {
-    padding: 19px;
-    gap: 10px;
-  }
-  .topology {
-    max-height: 147px;
-  }
-  .hero p {
-    font-size: 1rem;
-  }
-  .hero .eyebrow {
-    font-size: 0.72rem;
-  }
-  .onboard-head {
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .onboard-head .text {
-    font-size: 0.88rem;
   }
   .metrics button .line {
     font-size: 0.84rem;
@@ -2640,12 +2483,6 @@ button.icon[aria-pressed='true'] {
   .row .tile {
     display: none;
   }
-  .hero {
-    padding: 16px;
-  }
-  .hero h1 {
-    font-size: 2.07rem;
-  }
   .metrics button .line .glyph {
     display: none;
   }
@@ -2666,13 +2503,6 @@ button.icon[aria-pressed='true'] {
   .compose-controls .tools {
     flex-wrap: wrap;
     flex-shrink: 1;
-  }
-  .onboard-head {
-    flex-wrap: wrap;
-    margin-bottom: 6px;
-  }
-  .onboard-head .text {
-    padding: 0;
   }
 }
 @media (max-height: 539px) {

@@ -75,7 +75,7 @@ try {
   await visible('main .hero')
   check(!(await loc('#notice').innerText()), 'Geräteliste startet wieder ohne Hinweis')
   await click('demo', main)
-  await visible('.summary')
+  await visible('main.deck .keyboard')
   await allow()
   await page.clock.fastForward(14 * 60000)
   await checkText('#soon', 'Sitzung endet', 'Hinweis eine Minute vor Ende')

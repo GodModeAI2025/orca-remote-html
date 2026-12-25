@@ -40,7 +40,7 @@
       900
     ]
   ],
-  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
+  "sha256": "81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398",
   "checks": [
     {
       "title": "Start · 320 × 640 · Schrift 100 %",
@@ -105,32 +105,32 @@
     {
       "title": "Start · 861 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 14
+      "controls": 9
     },
     {
       "title": "Start · 861 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 14
+      "controls": 9
     },
     {
       "title": "Start · 1024 × 768 · Schrift 100 %",
       "ok": true,
-      "controls": 14
+      "controls": 9
     },
     {
       "title": "Start · 1024 × 768 · Schrift 135 %",
       "ok": true,
-      "controls": 14
+      "controls": 9
     },
     {
       "title": "Start · 1440 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 14
+      "controls": 9
     },
     {
       "title": "Start · 1440 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 14
+      "controls": 9
     },
     {
       "title": "Koppeln · 320 × 640 · Schrift 100 %",
@@ -223,184 +223,464 @@
       "controls": 7
     },
     {
+      "title": "Tasten · 320 × 640 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 320 × 640 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 390 × 844 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 390 × 844 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 568 × 320 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 568 × 320 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 768 × 980 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 768 × 980 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 820 × 900 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 820 × 900 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 860 × 850 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 860 × 850 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 861 × 850 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 861 × 850 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1024 × 768 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1024 × 768 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1440 × 900 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1440 × 900 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 320 × 568 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 320 × 568 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 375 × 667 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 375 × 667 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 430 × 932 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 430 × 932 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 844 × 390 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 844 × 390 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 932 × 430 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 932 × 430 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1024 × 1366 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1024 × 1366 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1280 × 720 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1280 × 720 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1920 × 1080 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 1920 × 1080 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 2560 × 1080 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 2560 × 1080 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 3840 × 2160 · Schrift 100 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten · 3840 × 2160 · Schrift 135 %",
+      "ok": true,
+      "controls": 24
+    },
+    {
+      "title": "Tasten und Chat · 320 × 640 · Schrift 100 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 320 × 640 · Schrift 135 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 390 × 844 · Schrift 100 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 390 × 844 · Schrift 135 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 568 × 320 · Schrift 100 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 568 × 320 · Schrift 135 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 768 × 980 · Schrift 100 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 768 × 980 · Schrift 135 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 820 × 900 · Schrift 100 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 820 × 900 · Schrift 135 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 860 × 850 · Schrift 100 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 860 × 850 · Schrift 135 %",
+      "ok": true,
+      "controls": 41
+    },
+    {
+      "title": "Tasten und Chat · 861 × 850 · Schrift 100 %",
+      "ok": true,
+      "controls": 52
+    },
+    {
+      "title": "Tasten und Chat · 861 × 850 · Schrift 135 %",
+      "ok": true,
+      "controls": 52
+    },
+    {
+      "title": "Tasten und Chat · 1024 × 768 · Schrift 100 %",
+      "ok": true,
+      "controls": 52
+    },
+    {
+      "title": "Tasten und Chat · 1024 × 768 · Schrift 135 %",
+      "ok": true,
+      "controls": 52
+    },
+    {
+      "title": "Tasten und Chat · 1440 × 900 · Schrift 100 %",
+      "ok": true,
+      "controls": 52
+    },
+    {
+      "title": "Tasten und Chat · 1440 × 900 · Schrift 135 %",
+      "ok": true,
+      "controls": 52
+    },
+    {
       "title": "Rechner · 320 × 640 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 320 × 640 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 390 × 844 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 390 × 844 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 568 × 320 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 568 × 320 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 768 × 980 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 768 × 980 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 820 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 820 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 860 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 860 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Rechner · 861 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Rechner · 861 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Rechner · 1024 × 768 · Schrift 100 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Rechner · 1024 × 768 · Schrift 135 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Rechner · 1440 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Rechner · 1440 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Projekt · 320 × 640 · Schrift 100 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 320 × 640 · Schrift 135 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 390 × 844 · Schrift 100 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 390 × 844 · Schrift 135 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 568 × 320 · Schrift 100 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 568 × 320 · Schrift 135 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 768 × 980 · Schrift 100 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 768 × 980 · Schrift 135 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 820 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 820 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 860 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 860 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 20
+      "controls": 21
     },
     {
       "title": "Projekt · 861 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 31
+      "controls": 32
     },
     {
       "title": "Projekt · 861 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 31
+      "controls": 32
     },
     {
       "title": "Projekt · 1024 × 768 · Schrift 100 %",
       "ok": true,
-      "controls": 31
+      "controls": 32
     },
     {
       "title": "Projekt · 1024 × 768 · Schrift 135 %",
       "ok": true,
-      "controls": 31
+      "controls": 32
     },
     {
       "title": "Projekt · 1440 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 31
+      "controls": 32
     },
     {
       "title": "Projekt · 1440 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 31
+      "controls": 32
     },
     {
       "title": "Agent · 320 × 640 · Schrift 100 %",
@@ -495,182 +775,182 @@
     {
       "title": "Chat · 320 × 640 · Schrift 100 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 320 × 640 · Schrift 135 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 390 × 844 · Schrift 100 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 390 × 844 · Schrift 135 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 568 × 320 · Schrift 100 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 568 × 320 · Schrift 135 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 768 × 980 · Schrift 100 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 768 × 980 · Schrift 135 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 820 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 820 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 860 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 860 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 17
+      "controls": 18
     },
     {
       "title": "Chat · 861 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 28
+      "controls": 29
     },
     {
       "title": "Chat · 861 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 28
+      "controls": 29
     },
     {
       "title": "Chat · 1024 × 768 · Schrift 100 %",
       "ok": true,
-      "controls": 28
+      "controls": 29
     },
     {
       "title": "Chat · 1024 × 768 · Schrift 135 %",
       "ok": true,
-      "controls": 28
+      "controls": 29
     },
     {
       "title": "Chat · 1440 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 28
+      "controls": 29
     },
     {
       "title": "Chat · 1440 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 28
+      "controls": 29
     },
     {
       "title": "Konsole · 320 × 640 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 320 × 640 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 390 × 844 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 390 × 844 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 568 × 320 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 568 × 320 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 768 × 980 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 768 × 980 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 820 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 820 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 860 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 860 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 27
+      "controls": 28
     },
     {
       "title": "Konsole · 861 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Konsole · 861 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Konsole · 1024 × 768 · Schrift 100 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Konsole · 1024 × 768 · Schrift 135 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Konsole · 1440 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Konsole · 1440 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 38
+      "controls": 39
     },
     {
       "title": "Wechsel · 320 × 640 · Schrift 100 %",
@@ -776,8 +1056,8 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T13:33:46.732Z",
+  "started": "2026-12-25T20:59:08.918Z",
   "problems": [],
-  "controls": 2508,
-  "finished": "2026-12-21T13:33:52.726Z"
+  "controls": 4266,
+  "finished": "2026-12-25T20:59:16.935Z"
 }

@@ -67,6 +67,8 @@ export class Demo {
       platform: alt ? 'linux' : 'darwin',
       headless: alt,
       features: new Set([
+        'agent-session.send-options.v1',
+        'agent-session.switch-provider.v2',
         'agent-session.queued-messages.v2',
         'bots.item-comment-question-id.v1',
         'bots.item-comment-request-id.v1'
@@ -173,6 +175,19 @@ export class Demo {
         .items.push(message('assistant', 'Die neuesten Aufnahmen stehen jetzt oben.'))
       agent.lastAssistantMessage = 'Die neuesten Aufnahmen stehen jetzt oben.'
       agent.updatedAt = ago(52)
+      for (const [title, state, reply] of [
+        ['Wetterkarte', 'working', 'Ich vergleiche die neuen Messpunkte mit der Karte.'],
+        ['Texte kürzen', 'idle', 'Der Entwurf ist bereit.'],
+        ['Bildexport', 'error', 'Im Beispiel fehlt die Grafik. Der Export wurde angehalten.']
+      ]) {
+        const demo = this.newAgent(last, title, title, 'codex')
+        demo.updatedAt = ago(70 + this.data.agents.length)
+        demo.state = state
+        demo.lastAssistantMessage = reply
+        const items = this.data.sessions.get(demo.session).items
+        items.push(message('assistant', reply))
+        if (state === 'working') items.push({ body: { kind: 'turn', state: 'running', turnId: uid() } })
+      }
     }
   }
   get id() {
@@ -387,6 +402,17 @@ export class Demo {
         }
         case 'agent.list':
           return { agents: d.agents }
+        case 'agentSession.options':
+          return {
+            current: { model: 'demo', effort: s?.effort || 'medium' },
+            models: [
+              {
+                id: 'demo',
+                label: 'Beispielmodell',
+                efforts: ['low', 'medium', 'high', 'xhigh'].map((value) => ({ value }))
+              }
+            ]
+          }
         case 'agentSession.history':
           return { ok: true, page: s }
         case 'files.readDir': {
@@ -493,11 +519,13 @@ export class Demo {
           }
         }
         case 'agentSession.send':
+          if (p.options?.effort) s.effort = p.options.effort
           s.items.push(
             message('user', p.body.blocks[0].text),
             message(
               'assistant',
-              'Nachricht in der lokalen Demo angekommen. Kein Gerät und kein KI-Dienst wurden kontaktiert.'
+              'Nachricht in der lokalen Demo angekommen. Kein Gerät und kein KI-Dienst wurden kontaktiert.' +
+                (p.options?.effort ? ' Gewählte Stufe · ' + p.options.effort : '')
             )
           )
           a.lastAssistantMessage = s.items.at(-1).body.blocks[0].text

@@ -1,3 +1,4 @@
+import { keypad, legend } from './pad.js'
 import { e, $, need } from './support.js'
 import { QRSession, qrControls, cameraAvailable } from './qr.js'
 import { ic, tag, btn, sheet, tick, input, hint, outside, repo } from './ui.js'
@@ -16,60 +17,6 @@ import {
 
 const guide = 'https://orca.dev/docs/remote-servers'
 const originHelp = 'https://tailscale.com/kb/1081/magicdns'
-const topology = `<svg class="topology" viewBox="0 0 400 296" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="glass" x2=".95" y2="1"><stop stop-color="#213959"/><stop offset="1" stop-color="#0e1a34"/></linearGradient>
- <linearGradient id="case" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ecf6ff"/><stop offset=".62" stop-color="#9eb4d3"/><stop offset="1" stop-color="#6886ae"/></linearGradient>
- <linearGradient id="metal" x1=".2" x2=".3" y1="0" y2="1"><stop stop-color="#cedff3"/><stop offset="1" stop-color="#9aacc9"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#4992ff" stop-opacity=".19"/><stop offset="1" stop-color="#4f85ff" stop-opacity="0"/></radialGradient>
- <pattern id="dot-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.2" fill="#809fcc" fill-opacity=".4"/></pattern>
-</defs>
-<ellipse cx="198" cy="145" rx="200" ry="151" fill="url(#glow)"/>
-<rect width="380" height="260" x="10" y="12" rx="90" fill="url(#dot-grid)"/>
-<g transform="translate(68 37)">
- <path d="M37 185V152H227V112M97 184V108M214 179H180V155" stroke="#4f8cf5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7" class="dotted"/>
- <circle cx="97" cy="152" r="11" fill="#4a8eff" opacity=".22" class="signal"/>
- <circle cx="97" cy="152" r="5" fill="#2c6de3" stroke="#e8f4ff" stroke-width="2"/>
- <g transform="translate(23 4)">
-  <ellipse cx="80" cy="121" rx="45" ry="5" fill="#152744" fill-opacity=".12"/>
-  <path d="M70 91h20l5 23 14 3v3H51v-3l14-3z" fill="url(#metal)"/>
-  <rect x="-1" y="-1" width="162" height="102" rx="10" fill="url(#case)" stroke="#6684a9" stroke-width=".7"/>
-  <rect width="160" height="96" rx="9" fill="#102343"/>
-  <rect x="4" y="4" width="152" height="88" rx="6" fill="url(#glass)"/>
-  <rect x="13" y="13" width="134" height="70" rx="5" fill="#0c1932"/>
-  <path d="M13 18a5 5 0 0 1 5-5h124a5 5 0 0 1 5 5v8H13z" fill="#2e4262"/>
-  <circle cx="21" cy="19.5" r="2" fill="#f79593"/><circle cx="28" cy="19.5" r="2" fill="#ffe397"/><circle cx="35" cy="19.5" r="2" fill="#69e1bd"/>
-  <g stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-   <path d="m25 37 5 4-5 4" stroke="#69e6cb"/><path d="M38 41H78M39 59H97" stroke="#87c7ff"/><path d="M25 51H104M106 59H128" stroke="#6579b6"/>
-   <path d="m25 68 5 4-5 4" stroke="#69e6cb"/><path class="caret" d="M39 69V75" stroke="#c3e3ff"/>
-  </g>
- </g>
- <g transform="translate(203 60)">
-  <rect x="2" y="2" width="54" height="91" rx="11" fill="url(#case)" stroke="#8ca7c9"/>
-  <rect width="54" height="91" rx="11" fill="#0e1d3a"/>
-  <rect x="3" y="3" width="48" height="85" rx="8" fill="url(#glass)"/>
-  <path d="M23 7h8" stroke="#0a1427" stroke-width="4" stroke-linecap="round"/>
-  <path d="M18 45h18v14H18zm3 0v-5a6 6 0 0 1 12 0v5" stroke="#80e9e2" stroke-width="2.6" stroke-linejoin="round"/>
-  <circle cx="27" cy="52" r="1.9" fill="#80e9e2"/>
-  <path d="M21 84h12" stroke="#829ac8" stroke-width="2.3" stroke-linecap="round"/>
- </g>
- <g transform="translate(-8 178)">
-  <ellipse cx="54" cy="39" rx="56" ry="6" fill="#182640" fill-opacity=".1"/>
-  <rect y="1" width="109" height="39" rx="10" fill="#7390ba"/>
-  <rect width="109" height="37" rx="9" fill="url(#case)"/>
-  <rect x="6" y="7" width="97" height="23" rx="5" fill="#20375a"/>
-  <path stroke="#7696bb" stroke-linecap="round" stroke-width="2.5" d="M16 15h31m-31 6h20"/>
-  <circle cx="92" cy="18.5" r="3" fill="#6aebbb"/>
- </g>
- <g transform="translate(142 174)">
-  <rect x="9" width="116" height="63" rx="7" fill="#132443" stroke="#92afdd" stroke-width="2"/>
-  <rect x="13" y="4" width="108" height="57" rx="4" fill="url(#glass)"/>
-  <path d="M1 63h132q-3 6-10 6H11q-7 0-10-6" fill="url(#case)"/>
-  <path d="M56 63h22" stroke="#7b90b2" stroke-width="3"/>
-  <g fill="#7e9bc6"><circle cx="56" cy="22" r="3.7"/><circle cx="67" cy="22" r="3.7"/><circle cx="78" cy="22" r="3.7"/><circle cx="56" cy="44" r="3.7"/><circle cx="78" cy="44" r="3.7"/></g>
-  <g fill="#b0e1ff"><circle cx="56" cy="33" r="3.7"/><circle cx="67" cy="33" r="3.7"/><circle cx="78" cy="33" r="3.7"/><circle cx="67" cy="44" r="3.7"/></g>
- </g>
-</g></svg>`
 export function instructions() {
   return `<ol class="steps">
  <li><span>1</span><div><h3>Tailscale verbinden</h3><p>Beide Geräte brauchen Zugriff auf dasselbe Tailnet. Lass Orca auf dem Zielrechner geöffnet.</p></div></li>
@@ -79,22 +26,28 @@ export function instructions() {
 }
 export function welcome() {
   return `<div class="welcome">
- <section class="hero">
-  <div class="copy">
-   <div class="eyebrow line">${ic('Network', 17)} Über Tailscale</div>
-   <h1>Deine Rechner.<br>Ein Fenster.</h1>
-   <p>Arbeite mit deinen Orca-Projekten, beantworte Fragen und steuere Terminals direkt im Browser.</p>
-   <div class="buttons">${btn('pair', 'Rechner verbinden', 'Plus', 'primary large')}${btn('scan', 'QR-Code scannen', 'ScanQrCode', 'quiet large')}</div>
-   ${btn('demo', 'Demo ausprobieren', 'CirclePlay', 'text try-demo')}
-  </div>
-  ${topology}
- </section>
- <section class="onboarding">
- <div class="onboard-head"><h2>So verbindest du dein erstes Gerät</h2>${btn('help', 'Anleitung', 'BookOpen', 'text')}</div>
- ${instructions()}
- </section>
- <div class="welcome-footer"><span class="line">${ic('ShieldCheck', 18)} Zugriff erst nach deiner Bestätigung</span>${btn('privacy', 'Datenschutz & Lizenzen', null, 'text')}</div>
- </div>`
+    <section class="hero">
+      <div class="copy">
+       <div class="connection-note"><i></i> Nicht verbunden</div>
+       <h1>Orca Remote</h1>
+       <p>Lege deine Chats auf sechs Tasten. Sieh, wer gerade arbeitet oder auf deine Antwort wartet.</p>
+       <div class="connect-actions">
+          ${btn('pair', 'Rechner verbinden', 'Link2', 'primary large')}
+          ${btn('scan', 'QR-Code scannen', 'ScanQrCode', 'quiet large')}
+       </div>
+       <div class="tail-info">${ic('ShieldCheck', 18)}<span>Beide Geräte brauchen Zugriff auf dein Tailnet. Du startest im Lesemodus.</span></div>
+      </div>
+      <div class="preview">
+       <div class="try-demo">
+        <span class="hardware" aria-hidden="true">${keypad()}</span>
+        <button class="try-link" type="button" data-do="demo">${ic('CirclePlay', 18)}Demo ausprobieren ${ic('ArrowUpRight', 15)}</button>
+       </div>
+       ${legend()}
+      </div>
+    </section>
+    <div class="welcome-footer"><span class="line">${ic('Network', 17)} Tailscale</span>
+     <div class="buttons">${btn('help', 'Verbindungshilfe', 'CircleHelp', 'text')}${btn('privacy', 'Datenschutz & Lizenzen', null, 'text')}</div></div>
+  </div>`
 }
 export function help() {
   return sheet({
@@ -115,7 +68,7 @@ export function help() {
  <details><summary>Wie beende ich den Zugriff?</summary><p>„Trennen“ schließt diese Verbindung. „Vergessen“ löscht die lokale Kopplung. Widerrufe den Gerätezugang zusätzlich auf dem Rechner in Orca unter „Remote Orca Servers“ in der Verwaltung der aktiven Zugänge.</p></details>
  <details><summary>Was lässt sich steuern?</summary>
  <p>Nach dem Verbinden kannst du Projekte, Git-Änderungen, Chats, Bot-Aufgaben und Terminals einsehen. Aktiviere die Steuerung für die aktuelle Verbindung, um Nachrichten zu senden, eine Eingabe zu beantworten, Arbeitsbereiche zu verwalten, Textdateien zu bearbeiten und Terminalbefehle abzusetzen.</p>
- <p>Welche Funktionen zur Verfügung stehen, hängt von der Orca-Version, den installierten Agenten und den Rechten auf dem Rechner ab. Dieser Client ist für Orca 1.4.316 ausgelegt. Er überträgt keinen kompletten Desktop.</p></details>
+ <p>Welche Funktionen zur Verfügung stehen, hängt von der Orca-Version, den installierten Agenten und den Rechten auf dem Rechner ab. Der Browsertransport stammt aus Orca 1.4.316. Er überträgt keinen kompletten Desktop.</p></details>
  <div class="buttons">${outside(guide, 'Orca-Anleitung')}${outside(originHelp, 'MagicDNS')}</div>`
   })
 }
@@ -125,6 +78,7 @@ export function privacy() {
     body: `
  <p>Orca Remote ist ein unabhängiger Client. Diese HTML-Datei lädt weder Bibliotheken noch Schriften nach. Sie sendet keine Nutzungsstatistiken. Externe Links öffnen sich erst auf Wunsch.</p>
  <h3>QR-Code</h3><p>Die Kamera startet erst auf Wunsch und ohne Ton. Die App wertet Bilder im Browser aus und beendet den Zugriff nach einem Treffer, beim Schließen, beim Wechsel in den Hintergrund oder nach 90 Sekunden. Sie speichert weder Kamerabilder noch QR-Codes. Lösche eigene Screenshots und Zwischenablagen nach Gebrauch.</p>
+ <h3>Tasten und Diktat</h3><p>Belegung, Vorlagen und Entwürfe bleiben im offenen Tab beim gewählten Rechner. Für Diktat nutzt die Seite nur die lokale Spracherkennung des Browsers mit installiertem deutschem Sprachpaket. Erst „Senden“ übergibt den bearbeiteten Text an Orca. Beim Diktat der Systemtastatur gelten die Einstellungen deines Geräts.</p>
  <h3>Zugriff</h3><p>Beim Verbinden stellt der Browser eine direkte WebSocket-Verbindung zum bestätigten Ziel her. Orcas Client authentifiziert den Server mit dem im Link enthaltenen öffentlichen Schlüssel. Prüfe die Herkunft des Links. Die Adresse allein beweist keine Mitgliedschaft im Tailnet.</p>
  <p>Der Serverzugang kann weitreichende Rechte einschließlich Shell-Zugriff erteilen. Der Lesemodus verhindert Fehleingaben in dieser Oberfläche. Berechtigungen kontrollierst du auf dem Zielrechner und im Tailnet.</p>
  <h3>Lokale Daten</h3><p>Im Sitzungsmodus bleibt die Kopplung nur im Arbeitsspeicher. Auf GitHub Pages sowie bei Mobile-Codes gilt die Kopplung nur für die Sitzung. „Gerät merken“ speichert bei einem Serverlink in der lokalen Datei oder auf einem eigenen Ursprung Name, Adresse, öffentlichen Schlüssel, Zuordnungsdaten und einen nicht exportierbaren privaten Geräteschlüssel im Browser. Orca kann sich die bereits verwendete Protokollversion für einen öffentlichen Schlüssel merken. Nutze das nur mit einem eigenen, vertrauenswürdigen Profil.</p>

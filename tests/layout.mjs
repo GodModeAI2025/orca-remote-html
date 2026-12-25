@@ -28,8 +28,21 @@ const { main, click, visible, choose, view, submit, fill, cancel, allow, issues,
 data.viewport = widths
 data.problems = []
 let buttons = 0
+const padWidths = [
+  ...widths,
+  [320, 568],
+  [375, 667],
+  [430, 932],
+  [844, 390],
+  [932, 430],
+  [1024, 1366],
+  [1280, 720],
+  [1920, 1080],
+  [2560, 1080],
+  [3840, 2160]
+]
 async function audit(view) {
-  for (const [w, h] of widths) {
+  for (const [w, h] of view === 'Tasten' ? padWidths : widths) {
     await page.setViewportSize({ width: w, height: h })
     for (const zoom of [100, 135]) {
       const { count, problems } = await page.evaluate(async (zoom) => {
@@ -44,6 +57,23 @@ async function audit(view) {
         const problems = []
         const dialog = document.querySelector('#dialog')
         const root = dialog.open ? dialog : document.querySelector('#app')
+        if (root.querySelector('.desk.focus')) {
+          const pad = root.querySelector('.focus .hardware').getBoundingClientRect()
+          const main = root.querySelector('main')
+          const controls = [...main.querySelectorAll('.key-grid button')].filter(visible)
+          if (
+            main.scrollHeight > main.clientHeight + 1 ||
+            controls.length !== 15 ||
+            pad.width < innerWidth * 0.9 ||
+            pad.height < innerHeight - 172
+          )
+            problems.push(['Tastenfeld', 'Füllt das Fenster nicht', pad.width, pad.height])
+          for (const button of controls) {
+            const r = button.getBoundingClientRect()
+            if (r.top < 0 || r.bottom > innerHeight)
+              problems.push([button.dataset.do, 'Außerhalb des Bildschirms'])
+          }
+        }
         for (const n of [
           document.documentElement,
           root,
@@ -83,7 +113,8 @@ async function audit(view) {
               if (getComputedStyle(p).overflowY !== 'visible' && (y < box.top || y > box.bottom))
                 visible = false
             }
-            const top = document.elementFromPoint(x, y)
+            // Probe one whole CSS pixel. A fractional pixel can also intersect the adjacent nav.
+            const top = document.elementFromPoint(Math.floor(x), Math.floor(y))
             if (visible && !n.disabled && !n.contains(top))
               problems.push([
                 tag,
@@ -124,6 +155,12 @@ try {
   await audit('Koppeln')
   await cancel()
   await click('demo', main)
+  await visible('main.deck .desk.focus')
+  await audit('Tasten')
+  await click('pad-show')
+  await visible('main.deck #requests button')
+  await audit('Tasten und Chat')
+  await view('overview')
   await visible('.summary')
   await audit('Rechner')
   await choose('workspace', 'Gezeiten')

@@ -1,0 +1,179 @@
+{
+  "name": "tastenfeld",
+  "engine": "chrome",
+  "version": "159.0.8154.113",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sha256": "81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398",
+  "checks": [
+    {
+      "title": "Alle Tasten sind sofort im Lesemodus sichtbar",
+      "ok": true
+    },
+    {
+      "title": "Genau eine Taste aktiv",
+      "ok": true
+    },
+    {
+      "title": "Erste offene Frage automatisch ausgewählt",
+      "ok": true
+    },
+    {
+      "title": "Echtes Browser-Vollbild eingeschaltet",
+      "ok": true
+    },
+    {
+      "title": "Vollbild verlassen",
+      "ok": true
+    },
+    {
+      "title": "Finger wählt A5",
+      "ok": true
+    },
+    {
+      "title": "Tastatur wählt A1",
+      "ok": true
+    },
+    {
+      "title": "Vorlagen öffnen",
+      "ok": true
+    },
+    {
+      "title": "Joystick rechts fügt im Lesemodus nur einen Entwurf ein",
+      "ok": true
+    },
+    {
+      "title": "Ziffer im Eingabefeld wechselt den Chat nicht",
+      "ok": true
+    },
+    {
+      "title": "Kein fremder Entwurf im Nachbarchat",
+      "ok": true
+    },
+    {
+      "title": "Befehlstaste prüft Schreibrecht",
+      "ok": true
+    },
+    {
+      "title": "Schreibrecht verworfen",
+      "ok": true
+    },
+    {
+      "title": "Freigabe öffnet erst die konkrete Entscheidung",
+      "ok": true
+    },
+    {
+      "title": "Ablehnen benötigt ebenfalls Bestätigung",
+      "ok": true
+    },
+    {
+      "title": "Erledigte Rückfrage aktualisiert das Licht",
+      "ok": true
+    },
+    {
+      "title": "Eigener Entwurf nach Rückkehr erhalten",
+      "ok": true
+    },
+    {
+      "title": "Drehrad per Ziehen eine Stufe weiter",
+      "ok": true
+    },
+    {
+      "title": "Drehrad per Tastatur zurück",
+      "ok": true
+    },
+    {
+      "title": "Explizit gesendet mit der gewählten Stufe",
+      "ok": true
+    },
+    {
+      "title": "Nach Bestätigung ist der Entwurf leer",
+      "ok": true
+    },
+    {
+      "title": "Manuelle Wahl nach dem Senden aufgehoben",
+      "ok": true
+    },
+    {
+      "title": "Ebene B",
+      "ok": true
+    },
+    {
+      "title": "Sitzung gezielt auf B3 gelegt",
+      "ok": true
+    },
+    {
+      "title": "Ebene C",
+      "ok": true
+    },
+    {
+      "title": "A4 ist nach dem Verschieben frei",
+      "ok": true
+    },
+    {
+      "title": "Stopp erst nach zweiter Bestätigung",
+      "ok": true
+    },
+    {
+      "title": "Doppelte Tastenbelegung abgewiesen",
+      "ok": true
+    },
+    {
+      "title": "Frei zugewiesener Befehl",
+      "ok": true
+    },
+    {
+      "title": "Eigene Vorlage bleibt Text",
+      "ok": true
+    },
+    {
+      "title": "Standard wiederhergestellt",
+      "ok": true
+    },
+    {
+      "title": "Kein automatischer Wechsel zu Online-Sprache",
+      "ok": true
+    },
+    {
+      "title": "Texteingabe als Ersatz für Diktat",
+      "ok": true
+    },
+    {
+      "title": "Kein ungefragter Sprachdownload",
+      "ok": true
+    },
+    {
+      "title": "Synthetisches lokales Diktat mit Halten und Loslassen",
+      "ok": true
+    },
+    {
+      "title": "Geprüftes Diktat nur im Entwurf",
+      "ok": true
+    },
+    {
+      "title": "Diktat beim Abbruch freigegeben, kein Online-Erkenner",
+      "ok": true
+    },
+    {
+      "title": "Belegung und Schreibfreigabe nach Rechnerwechsel getrennt",
+      "ok": true
+    },
+    {
+      "title": "Kein Netzverkehr in der Tasten-Demo",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-25T20:59:06.604Z",
+  "finished": "2026-12-25T20:59:12.723Z"
+}

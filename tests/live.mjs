@@ -42,7 +42,11 @@ try {
   host = await station()
   await page.goto(url)
   await pair(host.link)
-  await checkText('main', '1.4.316', 'Gekoppelter Orca-Server meldet 1.4.316')
+  await checkText(
+    'main',
+    process.env.ORH_VERSION || '1.4.322',
+    'Gekoppelter Orca-Server meldet ' + (process.env.ORH_VERSION || '1.4.322')
+  )
   check(!(await unlocked()), 'Steuerung standardmäßig gesperrt')
   const credentials = await page.evaluate(async () => {
     const keys = Object.keys(localStorage),
@@ -204,6 +208,8 @@ try {
     'Nach Neustart kein automatischer Verbindungsaufbau'
   )
   await click('choose', main)
+  await visible('main.deck .keyboard', 22000)
+  await view('overview')
   await checkText('main', 'Fjord', 'Neuverbindung mit gespeichertem Schlüssel', 22000)
   check(!(await unlocked()), 'Gemerktes Gerät startet im Lesemodus')
   await allow()
@@ -212,6 +218,8 @@ try {
   await submit()
   await visible('main .device-card')
   await click('choose', main)
+  await visible('main.deck .keyboard', 22000)
+  await view('overview')
   await checkText('main', 'Fjord', 'Explizites Trennen und Wiederverbinden', 22000)
   await loc('#bar [data-do=system-info]').click()
   await click('forget', dlg)

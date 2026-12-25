@@ -39,6 +39,8 @@ const reads = new Set([
   'files.readDir',
   'files.read',
   'agentSession.currentRequests',
+  'agentSession.options',
+  'agentSession.modelCatalog',
   'agentSession.history',
   'session.tabs.list',
   'session.tabs.listAll'

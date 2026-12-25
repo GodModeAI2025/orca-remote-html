@@ -1,12 +1,12 @@
 {
   "name": "einladung",
   "engine": "firefox",
-  "version": "162.0.1",
+  "version": "162.0",
   "viewport": {
     "width": 390,
     "height": 844
   },
-  "sha256": "12f4ada7a505f0c1517fbec95541d1503e66636694a94ad38c76eeb60b41a511",
+  "sha256": "81e2841fa582c7bcc31aee0fe61ce711a9f01c78246b2602501f16328a600398",
   "checks": [
     {
       "title": "Zugangslink beim Einfügen verdeckt",
@@ -94,6 +94,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-21T13:38:16.259Z",
-  "finished": "2026-12-21T13:38:30.208Z"
+  "started": "2026-12-25T21:03:36.505Z",
+  "finished": "2026-12-25T21:03:48.364Z"
 }
