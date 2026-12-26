@@ -1,7 +1,7 @@
 import { $, $$, e, need, say } from './support.js'
 import { btn, ib, ic, sheet, input, opt, download } from './ui.js'
 import { keypad, spring } from './pad.js'
-import { commands, code, bank } from './tasten.js'
+import { commands, code, bank, releasePoint } from './tasten.js'
 import {
   adjust,
   buttons,
@@ -116,7 +116,7 @@ export async function arrange(ctx, pad, entries) {
   const byId = (id) => $('[data-piece="' + id + '"]', grid)
   const label = (id) =>
     slots.includes(id)
-      ? code(bank(pad.selected) * 6 + Number(id[1])) + ' · Chat'
+      ? code((pad.group ?? bank(pad.selected)) * 6 + Number(id[1])) + ' · Chat'
       : { mic: 'Diktat', bank: 'Ebene', stick: 'Joystick', dial: 'Drehrad' }[id] ||
         commands[draft.keys[Number(id[1])]][0]
   function remember() {
@@ -202,7 +202,7 @@ export async function arrange(ctx, pad, entries) {
       const resize = !!ev.target.closest('.size-grip')
       showSelection(el.dataset.piece)
       ;(el.matches('button') ? el : $('button', el)).focus({ preventScroll: true })
-      drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, resize, key: selected }
+      drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, resize, key: selected, last: ev }
       grid.setPointerCapture(ev.pointerId)
     }
     function preview(ev) {
@@ -221,10 +221,14 @@ export async function arrange(ctx, pad, entries) {
       feedback(next)
     }
     grid.onpointermove = (ev) => {
-      if (drag?.id === ev.pointerId) preview(ev)
+      if (drag?.id === ev.pointerId) {
+        drag.last = ev
+        preview(ev)
+      }
     }
     grid.onpointerup = (ev) => {
       if (drag?.id !== ev.pointerId) return
+      ev = releasePoint(ev, drag.last)
       preview(ev)
       if (drag.changed) {
         const { left, top, width, height } = grid.getBoundingClientRect()

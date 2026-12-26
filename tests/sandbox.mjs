@@ -12,6 +12,19 @@ export async function loopbackPort() {
   await new Promise((resolve) => listener.close(resolve))
   return port
 }
+export function expectedVersion(host) {
+  const version =
+    process.env.ORH_VERSION ||
+    execFileSync(process.env.ORCA_CLI_COMMAND, ['--version'], {
+      cwd: host.dir,
+      env: host.env,
+      timeout: 10000,
+      encoding: 'utf8'
+    }).trim()
+  if (!/^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version))
+    throw Error('Set ORH_VERSION to the Orca release under test.')
+  return version
+}
 export const safeError = (err) =>
   String(err?.message || err || '')
     .replace(/(?:orca|http|https|ws|wss):\/\/\S+|eyJ\S+|\b[A-Za-z0-9+/_=-]{25,}/gi, '[privat]')

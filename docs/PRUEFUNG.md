@@ -1,18 +1,20 @@
-# Prüfbericht für Orca Remote HTML 1.3.0
+# Prüfbericht für Orca Remote HTML 1.4.0
 
 **26. Dezember 2026** · [Einrichtung](ANLEITUNG.md) · [Prüfläufe und Einzelbelege](belege/index.json) · [Projekt](../README.md)
 
-Die geprüfte HTML-Datei hat 923.958 Bytes. Ihr SHA-256-Wert lautet `71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
+Die geprüfte HTML-Datei hat 934.025 Bytes. Ihr SHA-256-Wert lautet `fcc6f36912e23726790e1b0a996e0119361ce01ef45670aa24f9f102732932f0`. Dieselbe Datei heißt im Projekt `index.html` und im Download `Orca-Remote.html`.
 
-Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, gespeicherte Dateien zurücklesen und die Ausgabe einer echten Test-Shell empfangen. Zwei getrennte Testprofile ließen sich parallel verbinden. Nach einem Verbindungsverlust blieb die Steuerung gesperrt. Die Prüfung umfasst drei lokale Browser-Engines und ein eigenes Testnetz auf einem Rechner.
+**Die Leuchttasten holten den gewählten Chat auf dem Mac nach vorn.** Safari im iPhone- und im iPad-Simulator blieb auf der Tastatur. Alle 15 Bedienelemente behielten ihre Position. Empfänger war die laufende Orca-Desktop-App 1.4.323. An persönliche Chats ging kein Auftrag.
+
+Die Tabelle zählt **3.640 bestandene Prüfungen**. Die zusätzlichen Safari-Durchläufe, der Umstieg von der Vorversion, der Layoutaustausch und die 912 weiteren Darstellungsfälle stehen separat. Ein Test auf physischen Geräten steht aus.
 
 ## Prüfstand und Zählweise
 
 | Teil | Läufe | Bestandene Einzelprüfungen |
 | --- | ---: | ---: |
 | [Offline-Bedienung](../tests/browser.mjs) einschließlich der Demo | 9 | 612 |
-| [Tastenfeld, Belegung und Diktat](../tests/deck.mjs) | 6 | 342 |
-| [Layouts, Tastenkappen und Sicherungen](../tests/arrange.mjs) | 6 | 288 |
+| [Tastenfeld, Belegung und Diktat](../tests/deck.mjs) | 6 | 426 |
+| [Layouts, Tastenkappen und Sicherungen](../tests/arrange.mjs) | 6 | 294 |
 | [Seitenbreiten und Trefferflächen](../tests/layout.mjs) | 3 | 615 |
 | [Tastatur und Fokusrückkehr](../tests/keyboard.mjs) | 6 | 336 |
 | [Speicher, Rücksetzung und Leerlauf](../tests/state.mjs) | 3 | 51 |
@@ -20,32 +22,54 @@ Der Browser konnte Projekte auf einem eigens gestarteten Orca-Server einbinden, 
 | [QR-Code, Bild und Kamerazugriff](../tests/qr.mjs) | 6 | 184 |
 | [QR-Kopplung mit isolierter Orca-Laufzeit](../tests/qr-live.mjs) | 3 | 76 |
 | [Server, Arbeitsbereiche, Dateien und Shell](../tests/live.mjs) | 6 | 270 |
-| [Agentensitzung mit lokalem Testanbieter](../tests/chat.mjs) | 3 | 147 |
+| [Agentensitzung mit lokalem Testanbieter](../tests/chat.mjs) | 3 | 183 |
 | [Neustarts des Browsers und des Servers](../tests/restart.mjs) | 3 | 63 |
 | [Zwei Server, zweiter Tab, Ausfälle und echte Downloads](../tests/network.mjs) | 6 | 252 |
-| **Browser gesamt** | **63** | **3.302** |
+| **Browser gesamt** | **63** | **3.428** |
 | Zusätzliches Tailscale-Testnetz | 3 | 48 |
 | [Zusätzliche Terminalprüfung](../tests/pty.mjs) | 3 | 81 |
 | [Kontrast und Beschriftung der Tasten](../tests/contrast.mjs) | 3 | 48 |
-| [Verträge und Schutzregeln](../tests/contract.test.mjs) | 1 | 31 |
+| [Verträge und Schutzregeln](../tests/contract.test.mjs) | 1 | 35 |
 
 Eine Einzelprüfung ist eine im Programm ausgewertete Bedingung. Wiederholungen in verschiedenen Browsern, Größen und Betriebsarten zählen getrennt. Geometrie, Fokuswege, Klicks und inhaltliche Resultate sind unterschiedliche Messungen. Die folgenden Detailwerte sind bereits in den zugehörigen Läufen enthalten.
 
 Geprüft mit Chrome 159.0.8154.113, Playwright-WebKit 27.2 und Firefox 162.0 auf macOS mit Apple Silicon. Die Seiten wurden lokal per Datei, im Test über Loopback-HTTP sowie in Chrome zusätzlich über HTTPS geöffnet. Die Dateien in [desktop](belege/desktop), [mobil](belege/mobil), [schmal](belege/schmal) und [breiten](belege/breiten) enthalten pro Lauf Version, Dateiprüfsumme, Zeitraum, benannte Ergebnisse und Fehlerliste. [tools/evidence.mjs](../tools/evidence.mjs) vergleicht die Zuordnung mit der HTML-Datei.
 
-### Tastenfeld auf dem zweiten Gerät
+### Von Safari zur laufenden Desktop-App
 
-Die Demo startet im bildschirmfüllenden Modus. Die Prüfung umfasst Chatwahl, Rückfrage, Ebenenwechsel, Belegung, Textvorlagen, Drehrad, Vollbild und die Rückkehr aus dem Chat. Am isolierten Orca-Server wurde die Denkstufe des aktiven Chats mit dem lokalen Testanbieter abgeglichen. Der Anbieter erhielt die gewählte Stufe und den bestätigten Auftrag genau einmal. Eine Trennung sperrte die Bedienung und entfernte die Chatzuordnungen. Gespeicherte Layouts blieben erhalten.
+Safari lief auf einem simulierten iPhone 16 mit iOS 27.2 und einem simulierten iPad Air 13 mit M3 und iPadOS 27.2. Die Browser luden die geprüfte HTML-Datei über einen nur lokal erreichbaren Webserver. Für das iPhone wurde vorübergehend eine direkte Serverkopplung eingerichtet, für das iPad eine Mobile-Kopplung. Der Test setzte den Einladungslink in das Formular ein. Beide Sitzungen begannen im Lesemodus. Die Testkopplungen wurden einzeln widerrufen, bestehende Kopplungen blieben erhalten.
+
+1. Bei 1.3.0 öffnete ein erneuter Druck auf die gewählte Leuchttaste reproduzierbar den Verlauf auf dem Bediengerät. Eine alleinige Tabwahl über die Orca-Schnittstelle konnte außerdem Erfolg melden, während der Mac noch den bisherigen Arbeitsbereich zeigte.
+2. Mit 1.4.0 wählte die Remote nach dem Entsperren zuerst den Git-Arbeitsbereich und dann den Tab am Host. Die Prüfung verglich die aktive Registerkarte über die Bedienungshilfen des Macs mit dem Ziel. Ein abgeschlossener Chat aus einem anderen Projekt kam nach vorn. Über die Remote ging es zum ursprünglichen Tab zurück.
+3. Ein weiterer Druck auf dieselbe Taste ließ den Mac im richtigen Chat. Bei allen drei Tippvorgängen pro Gerät blieben die 15 Tasten an denselben Stellen, die Vergrößerung bei 100 Prozent und der lokale Verlauf geschlossen. Der Chatname unter dem Tastenfeld öffnet ihn auf Wunsch.
+4. Eine Gegenprobe auf dem iPad betraf einen reinen Ordner. Orca bestätigte die Tabwahl, der Mac blieb im bisherigen Arbeitsbereich. In diesem Fall zeigt die Remote einen Hinweis zum Öffnen des Ordners am Rechner.
+
+### Hoch- und Querformat in Safari
+
+Xcode drehte beide Simulatoren in der Demo nach links, nach rechts und zurück. In allen 52 erfassten Zuständen waren die 15 Tasten vollständig sichtbar und an der Mitte erreichbar. Ein offener Entwurf blieb auch während der Drehung erhalten. Bei unveränderter Fenstergröße verschob sich beim Einblenden der Entwurfszeile keine Taste.
+
+| Simulator | Hochformat | Querformat | Kürzeste Tastenkante hoch / quer |
+| --- | ---: | ---: | ---: |
+| iPhone 16 | 393 × 695 | 852 × 329 | 100,6 / 83,6 |
+| iPad Air 13″ M3 | 1024 × 1280 | 1366 × 938 | 201,8 / 192,8 |
+
+Die Maße sind CSS-Pixel. Auf dem iPhone kürzt die kompakte Ansicht lange Titel, die Platznummer bleibt sichtbar. Beim direkten Wechsel von links nach rechts meldete Safari auf dem iPad zunächst weiter die vorige Richtung. Aus dem Hochformat bestätigte auch Safari die rechte Seite. Das Bedienverhalten blieb gleich.
+
+### Bedienung ohne Auftrag an persönliche Chats
+
+Ein getrennt gestarteter Orca-Server mit einem lokalen Testanbieter erfasste den tatsächlichen Empfang. Safari löste auf jedem Simulator 32 Tippvorgänge über den WebDriver aus. Der neue Chat erhielt vor dem ausdrücklichen Senden keinen Auftrag. Danach kam die Vorlage dort genau einmal an. Drücken des Rads wechselte zum vorherigen Chat zurück. Drehen setzte die Denkstufe auf „Hoch“, ohne Text zu senden. Die nächste Nachricht erreichte den Anbieter mit dieser Stufe. Die Prüfung brach eine Entscheidung ab, lehnte sie anschließend einmal ab und stoppte genau einen bestätigten Vorgang.
+
+Der [Tastenfeldtest](belege/mobil/tastenfeld-webkit.json) prüft zusätzlich die unabhängige Wahl von Ebene und Empfänger, das Diktat im Entwurf und die Sperre während der Aufnahme. Das [Protokoll des Chatablaufs](belege/mobil/chat-webkit.json) dokumentiert die Zielprüfung und die Zustellung. Nach einer Trennung waren die Steuerung gesperrt und die Chatzuordnungen entfernt. Gespeicherte Layouts blieben erhalten.
 
 ### Eigene Layouts und Bewegung
 
 Die [Layouts am Desktop](belege/desktop/layouts-chrome.json) und [auf dem Handy](belege/mobil/layouts-webkit.json) wurden mit zwei Tabs, normalem und blockiertem Speicher getestet. Geprüft wurden freies Verschieben, Platztausch, Größenänderung am Griff und per Tastatur, beide Ausrichtungen, Rückgängig, Überlappungen, Wechselkappen, mehrere Namen, Löschen, Dateiübernahme und ein gleichzeitiger Speicherversuch im zweiten Tab. Der Editor hatte keine Fernbefehle. Die Datei enthielt weder Chatkennungen noch private Vorlagentexte oder Verbindungsdaten.
 
-Der [Bewegungstest](belege/mobil/tastenfeld-firefox.json) prüft die tatsächliche Position der gedrückten Kappe, den Winkel während der Drehung, die Neigung und Rückkehr des Joysticks, einen Kontaktabbruch ohne Stufenwechsel und das Einrasten bei reduzierter Bewegung. Beim Ändern des Layouts ging zunächst eine vorgemerkte Denkstufe verloren. Der Test sendet jetzt erst nach der Layoutänderung. Der [lokale Testanbieter](belege/mobil/chat-webkit.json) erhielt genau einen Auftrag mit der ausgewählten Stufe. Die Prüfung umfasst auch den [vollständigen Neustart mit gespeichertem Layout](belege/desktop/neustart-chrome.json).
+Der [Bewegungstest](belege/mobil/tastenfeld-firefox.json) prüft die tatsächliche Position der gedrückten Kappe, den Winkel während der Drehung, die Neigung und Rückkehr des Joysticks, einen Kontaktabbruch ohne Stufenwechsel und das Einrasten bei reduzierter Bewegung. Auf beiden Safari-Simulatoren lieferten schnelle Doppeltipps, alle vier Joystickrichtungen, beide Drehrichtungen und der Platztausch das erwartete Ergebnis. Meldete Safari beim Loslassen (0, 0), verwendete die App die letzte Position derselben Berührung.
 
-Zusätzlich zur Tabelle liefen lokale Gegenproben mit getrennten Browserprofilen. Eine in Chrome exportierte JSON-Datei ließ sich in WebKit und Firefox als Vorschau öffnen und inhaltsgleich speichern. Die angepasste Taste wechselte nach dem Neuladen in beiden Ausrichtungen zum nächsten Chat. Beim Umstieg von der bisherigen HTML-Datei 1.2.2 auf 1.3.0 am selben Pfad konnten alle drei Browser eine gespeicherte Teststation mit ihrem bisherigen Schlüssel im Lesemodus wieder öffnen.
+Eine in Chrome exportierte JSON-Datei ließ sich in WebKit und Firefox als Vorschau öffnen und inhaltsgleich speichern. Die angepasste Taste wechselte nach dem Neuladen in beiden Ausrichtungen zum nächsten Chat. Beim Umstieg von 1.3.0 auf 1.4.0 am selben Pfad behielten alle drei Browser das benannte Layout samt Taste und Kappe. Die gespeicherte Teststation war nach dem Neustart mit dem bisherigen Schlüssel im Lesemodus erreichbar. Ein offener Entwurf blieb nur im alten Tab. [Neustarttest der aktuellen Fassung](belege/desktop/neustart-chrome.json)
 
-Safari im Simulator mit iOS 27.2 auf dem iPhone 16 behielt zwei vertauschte Chattasten, eine verkleinerte Taste und das Sternsymbol über einen Neustart. Nach dem Wechsel zur eisblauen Kappe blieb das Drehrad auf „Hoch“. Im iPad-Pro-13-Simulator mit iPadOS 27.2 blieben das verkleinerte Rad rechts, der Joystick links und die mintfarbene Kappe nach einem Neustart von Safari erhalten. Im Vollbild war der Editor neben der Schließen-Taste des Browsers erreichbar. Die Drehungen des Geräts in dieser Fassung wurden über wechselnde Browserfenster geprüft. Die [frühere Prüfung von 1.2.2](https://github.com/GodModeAI2025/orca-remote-html/blob/3867c1ec5d94040bc956b7eac85f9b1f4967378d/docs/PRUEFUNG.md) beschreibt zusätzlich die beiden Querformate in den Apple-Simulatoren und die damaligen Korrekturen am Doppeltipp.
+Weitere 912 Darstellungsfälle erfassten acht Zustände in 19 Fenstergrößen bei 100 und 135 Prozent Schriftgröße in drei Browsern. Unter 18.090 gemessenen Bedienelementen gab es keine gemeldeten Größen-, Überdeckungs- oder Beschriftungsprobleme.
 
 ![Kappen und Auswahl im Editor](bilder/layout.png)
 
@@ -53,7 +77,7 @@ Ein zusätzliches Fenster von 568 × 240 Pixeln deckt eine flache Ansicht mit si
 
 [Hochformat auf dem iPhone](bilder/handy.png) · [Vollbild auf dem iPad](bilder/tablet.png)
 
-![Tastenfeld im simulierten Querformat unter WebKit](bilder/querformat.png)
+![Safari im iPhone-Simulator mit einer Joystick-Vorlage als Entwurf unter den Tasten](bilder/querformat.png)
 
 ### QR-Code bis zur Arbeit am Projekt
 
@@ -118,7 +142,7 @@ Die Gestaltung orientiert sich an [Peilin Wus Apple Design Skill](https://github
 
 - Kein Login in ein persönliches Tailnet, kein Test über zwei physisch getrennte Geräte, öffentliche Netze oder reale Mobilfunkstrecken. Mobile Fenster und Touch sind simuliert. WebKit im Test ist kein Nachweis für Safari auf einem physischen iPhone.
 - Die QR-Prüfung umfasst direkte Orca-Einladungen. Verbindungen über Orca Relay und Einladungen ohne direkte Zieladresse gehören nicht zum Betriebsmodell dieser Seite.
-- Die Serverprüfungen verwenden Orca 1.4.322 mit temporären Datenverzeichnissen, eigenen Git-Projekten und Test-Shells. Es wurde kein privates Projekt gesteuert. Versionsabweichungen und Berechtigungen können die Funktionsauswahl verändern.
+- Am laufenden Mac wurden vorhandene Tabs ausgewählt und der ursprüngliche Tab wiederhergestellt. Schreibzugriffe, Shell-Befehle, neue Chats, Änderungen der Denkstufe und Freigaben liefen ausschließlich in temporären Testprofilen. Der Kopplungstest vergleicht die angezeigte Serverversion mit der Version der verwendeten Orca-CLI. Versionsabweichungen und Berechtigungen können die Funktionsauswahl ändern.
 - Für Agentensitzungen lief hinter dem echten Server ein [lokaler Anbieterersatz](../tests/provider-fixture.mjs). Kein externer Modellaufruf. Die Antworten auf Bot-Aufgaben wurden mit Demo und Vertragstests geprüft. Es wurde keine Nachricht an einen echten Bot gesendet.
 - Die lokale Spracherkennung wurde über eine simulierte Browser-Schnittstelle geprüft. Es gab keine Aufnahme mit einem physischen Mikrofon und keinen Test der Erkennungsqualität.
 - Die Entwurfsrettung setzt einen laufenden Tab voraus. Abstürze, Deinstallation oder Verlust eines Geräts können ungesicherte Entwürfe und lokale Kopplungen kosten.

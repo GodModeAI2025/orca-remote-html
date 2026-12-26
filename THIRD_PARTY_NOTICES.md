@@ -1,6 +1,6 @@
 # Quellen und Lizenzen
 
-Orca Remote HTML 1.3.0 ist ein eigenständiges Projekt. Die Rechte der ursprünglichen Urheber bleiben bei ihnen. Die beiden Designreferenzen dienen als Gestaltungsleitfaden. Die nachfolgenden Hinweise und Lizenztexte sind auch in der HTML-Datei enthalten.
+Orca Remote HTML 1.4.0 ist ein eigenständiges Projekt. Die Rechte der ursprünglichen Urheber bleiben bei ihnen. Die beiden Designreferenzen dienen als Gestaltungsleitfaden. Die nachfolgenden Hinweise und Lizenztexte sind auch in der HTML-Datei enthalten.
 
 ## [Orca v1.4.316](https://github.com/stablyai/orca/tree/2c4d6387ff75d332e5c5189f6b1e575cd877dfef) · MIT
 

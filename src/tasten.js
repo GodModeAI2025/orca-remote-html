@@ -1,5 +1,6 @@
+import { chatPaneKey } from '../vendor/orca/src/shared/agent-session/view/chat-pane-address.ts'
 import { arr, clean, hasSecrets, need, safeId, unwrap } from './support.js'
-import { label, normalize, verifyText } from './catalog.js'
+import { label, newLaunchId, normalize, selectWorkspace, verifyText } from './catalog.js'
 
 export const presets = [
   ['Stand', 'Fasse den aktuellen Stand zusammen. Was ist geprüft und was steht noch aus?'],
@@ -14,6 +15,9 @@ export const presets = [
   ]
 ]
 export const direction = ['oben', 'rechts', 'unten', 'links']
+// Safari can report (0, 0) when a touch ends. Keep the last measured point.
+export const releasePoint = (event, last) =>
+  event.pointerType === 'touch' && event.clientX === 0 && event.clientY === 0 ? last : event
 // From the hub, keep the one-handed swipe. On the rim, follow the arc across ±180°.
 export function dialMotion(x, y, radius) {
   const distance = Math.hypot(x, y)
@@ -41,7 +45,7 @@ export const commands = {
   reject: ['Ablehnen', 'CircleX'],
   start: ['Neuer Chat', 'MessageSquarePlus'],
   stop: ['Stopp', 'Square'],
-  full: ['Chat öffnen', 'Maximize2'],
+  full: ['In Orca zeigen', 'Monitor'],
   assign: ['Belegen', 'Pin'],
   write: ['Schreiben', 'Pencil'],
   next: ['Weiter', 'ArrowRight'],
@@ -120,6 +124,149 @@ export function readAgents(result) {
   )
   return normalize({ agents: unwrap(result, 'agents') }).agents.filter(assignable)
 }
+const sameChat = (tab, a) =>
+  tab?.type === 'agent-session' &&
+  safeId(a.session) &&
+  tab.sessionId === a.session &&
+  tab.agent === a.agent
+// A chat launched without a prompt only appears in agent.list after its first message.
+export async function currentAgents(peer, previous) {
+  const raw = await peer.read('agent.list', {})
+  const rows = readAgents(raw)
+  const empty = previous.filter(
+    (a) =>
+      a.newTab &&
+      !unwrap(raw, 'agents').some(
+        (x) => x?.paneKey === a.paneKey || x?.orcaSessionId === a.orcaSessionId
+      )
+  )
+  if (empty.length) {
+    const frames = unwrap(await peer.read('session.tabs.listAll', {}), 'snapshots')
+    for (const a of empty) {
+      const matches = frames
+        .filter((f) => f?.worktree === a.worktreeId)
+        .flatMap((f) => arr(f.tabs))
+        .filter((t) => sameChat(t, a))
+      if (matches.length === 1 && safeId(matches[0].id)) rows.push(a)
+    }
+  }
+  return rows
+}
+export async function verifyAgent(peer, agent) {
+  const rows = await currentAgents(peer, [agent])
+  const current = rows.find((a) => binding(a) === binding(agent))
+  need(
+    current && current.agent === agent.agent,
+    'Die Sitzung hat sich geändert. Aktualisiere das Tastenfeld.'
+  )
+  return rows
+}
+export async function emptyChat(peer, agent, guard) {
+  const before = await verifyAgent(peer, agent)
+  guard()
+  const result = await peer.send(
+    'agent.launch',
+    {
+      agent: agent.agent,
+      operationId: newLaunchId(),
+      target: { kind: 'existing', worktree: selectWorkspace({ id: agent.worktreeId }) },
+      surface: 'chat',
+      presentation: 'background'
+    },
+    { timeout: 60000 }
+  )
+  guard()
+  const message = 'Prüfe den neuen Chat in Orca, bevor du erneut startest.'
+  const session = result?.outcome?.sessionId
+  need(
+    result?.outcome?.kind === 'structured' &&
+      safeId(session) &&
+      result.worktreeId === agent.worktreeId &&
+      !result.warning &&
+      !before.some((a) => a.session === session),
+    message
+  )
+  const [next] = readAgents([
+    {
+      kind: 'chat',
+      agent: agent.agent,
+      worktreeId: agent.worktreeId,
+      workspace: agent.workspace,
+      title: 'Neuer Chat',
+      paneKey: chatPaneKey(session),
+      orcaSessionId: session,
+      newTab: true
+    }
+  ])
+  return next
+}
+
+// Orca gives each client its own tab selection. Only an explicit host target moves the desktop.
+export async function focusAgent(peer, agent, guard) {
+  const worktree = selectWorkspace({ id: agent.worktreeId })
+  const [frame, terminal] = await Promise.all([
+    peer.read('session.tabs.list', { worktree }),
+    agent.kind === 'terminal'
+      ? peer.read('terminal.list', { worktree, includePreview: false, requireFreshPtyLiveness: true })
+      : null,
+    verifyAgent(peer, agent)
+  ])
+  guard()
+  const missing = 'Dieser Tab ist nicht mehr eindeutig verfügbar. Prüfe die Belegung in Orca.'
+  const terms = unwrap(terminal, 'terminals').filter(
+    (t) => t?.worktreeId === agent.worktreeId && safeId(agent.paneKey) && t.paneKey === agent.paneKey
+  )
+  const matches = (t) =>
+    agent.kind === 'chat'
+      ? sameChat(t, agent)
+      : agent.kind === 'terminal' &&
+        t?.type === 'terminal' &&
+        terms.length === 1 &&
+        safeId(t.ptyId) &&
+        safeId(t.incarnationId) &&
+        safeId(t.leafId) &&
+        t.ptyId === terms[0].ptyId &&
+        t.incarnationId === terms[0].incarnationId &&
+        t.leafId === terms[0].leafId
+  const tabs = arr(frame?.tabs).filter(matches)
+  const tab = tabs[0]
+  need(
+    frame?.worktree === agent.worktreeId &&
+      tabs.length === 1 &&
+      safeId(tab.id) &&
+      frame.tabs.filter((t) => t?.id === tab.id).length === 1,
+    missing
+  )
+  const folder = agent.worktreeId.startsWith('folder:')
+  if (!peer.status?.headless && !folder) {
+    const workspace = await peer.send('worktree.activate', { worktree, navigation: 'host' })
+    guard()
+    need(
+      workspace?.activated &&
+        workspace.worktreeId === agent.worktreeId &&
+        workspace.hostWindow === 'requested',
+      'Orca hat die Anzeige des Arbeitsbereichs am Rechner nicht bestätigt.'
+    )
+  }
+  const reply = await peer.send('session.tabs.activate', {
+    worktree,
+    tabId: tab.id,
+    ...(tab.type === 'terminal' ? { leafId: tab.leafId } : {}),
+    navigation: 'host',
+    intent: 'user'
+  })
+  guard()
+  const confirmed = arr(reply?.tabs).filter((t) => t?.id === tab.id)
+  need(
+    reply?.worktree === agent.worktreeId &&
+      reply.activeTabId === tab.id &&
+      confirmed.length === 1 &&
+      matches(confirmed[0]),
+    'Orca hat die Tabwahl nicht eindeutig bestätigt. Prüfe den Rechner.'
+  )
+  if (peer.status?.headless) return 'Ziel gewählt · Server ohne Fenster'
+  if (folder) return 'Ordnerchat gewählt · Ordner am Rechner öffnen'
+}
 export function levels(options) {
   const model = options?.current?.model
   if (
@@ -154,11 +301,12 @@ export const effortLabel = (v) =>
   ]).get(v) ||
   v ||
   'Standard'
-export function sendLevel(menu, choice) {
-  if (!choice) return {}
+export function verifyLevel(menu, choice) {
   need(
-    menu && menu.model === choice.model && menu.choices.includes(choice.effort),
+    menu &&
+      menu.model === choice.model &&
+      menu.value === choice.previous &&
+      menu.choices.includes(choice.effort),
     'Das Modell oder die verfügbaren Stufen haben sich geändert. Prüfe das Drehrad erneut.'
   )
-  return { options: { model: menu.model, effort: choice.effort } }
 }

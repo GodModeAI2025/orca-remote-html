@@ -126,18 +126,29 @@ try {
     16000
   )
   await checkText('#dial-label', 'Chat wechseln', 'Ohne Anbieter-Liste wechselt das Drehrad den Chat')
-  await click('pad-dial')
+  await loc('#dial-label').click()
   await click('pad-load')
   await checkText('#dial-label', 'Denkstufe', 'Gemeldete Stufen des Testmodells', 15000)
   await field('level').selectOption('high')
   await submit()
-  await checkText('#dial-label', 'Hoch', 'Nächste Nachricht mit ausgewählter Stufe')
+  await checkText('#dial-label', 'Hoch', 'Orca meldet die Denkstufe vor einer weiteren Nachricht zurück')
+  await click('pad-fold')
+  await loc('.encoder').press('ArrowDown')
+  await checkText('#dial-label', 'Mittel', 'Drehen setzt die Stufe direkt in Orca')
+  check(
+    (await loc('.desk.focus').isVisible()) && !(await driver.dlg.isVisible()),
+    'Drehen behält das Tastenfeld'
+  )
+  await loc('.encoder').press('ArrowUp')
+  await checkText('#dial-label', 'Hoch', 'Das Rad stellt die Stufe wieder her')
+  check((await events()).filter((x) => x.input).length === 6, 'Drehen schickt keine Nachricht')
+  await click('pad-show')
   await click('pad-layout')
   await click('save-layout')
   await fill('layoutName', 'Studio')
   await click('apply-panel')
   await driver.dlg.waitFor({ state: 'hidden' })
-  await checkText('#dial-label', 'Hoch', 'Vorgemerkte Stufe bleibt beim Layoutwechsel am selben Chat')
+  await checkText('#dial-label', 'Hoch', 'Bestätigte Stufe bleibt beim Layoutwechsel am selben Chat')
   check(
     !/high|effort|TESTFREIGABE/.test(
       await page.evaluate(() => localStorage.getItem('orcaRemote.layouts.1'))
@@ -147,7 +158,7 @@ try {
   await ask('TESTFREIGABE3', 7)
   const changed = (await events()).find((x) => x.input === 'TESTFREIGABE3')
   check(changed.effort === 'high', 'Stufe hoch erreicht den lokalen Anbieter')
-  await checkText('#dial-label', 'Denkstufe', 'Auswahl nach Annahme zurückgesetzt')
+  await checkText('#dial-label', 'Denkstufe', 'Wirksame Stufe bleibt sichtbar')
   await checkText('#dial-label', 'Hoch', 'Wirksame Denkstufe neu vom Host gelesen')
   await choose('pad-command', 'Erlauben')
   await checkText('#sheet', 'pwd', 'Befehl vor Freigabe über die Taste lesbar')
@@ -180,6 +191,46 @@ try {
   check(
     (await events()).find((x) => x.input === 'Auf dem Tastenfeld fortsetzen')?.effort === 'high',
     'Host hält die Denkstufe für den Chat fest'
+  )
+  await click('pad-fold')
+  await choose('pad-command', 'Neuer Chat')
+  await checkText('.selected-chat', 'A2', 'Neuer Chat auf der nächsten freien Taste', 16000)
+  await visible('.stick:enabled')
+  check(
+    (await loc('.desk.focus').isVisible()) &&
+      !(await driver.dlg.isVisible()) &&
+      (await events()).filter((x) => x.input).length === 10,
+    'Neuer Chat ohne Auftrag und ohne Ansichtswechsel'
+  )
+  await loc('.stick').press('ArrowRight')
+  await visible('#pad-strip #chat-input')
+  const prompt = await loc('#chat-input').inputValue()
+  check(
+    prompt.includes('lokalen Tests') && (await events()).filter((x) => x.input).length === 10,
+    'Vorlage wartet auf bewusste Übergabe'
+  )
+  await click('chat-send')
+  check(
+    await eventually(async () => (await events()).filter((x) => x.input === prompt).length === 1),
+    'Vorlage genau einmal im neuen Chat empfangen'
+  )
+  await loc('#pad-strip').waitFor({ state: 'hidden' })
+  await loc('#seat-0 button').click()
+  await checkText('.selected-chat', 'A1', 'Ursprünglicher Chat über Taste wieder aktiv', 16000)
+  await loc('#host-result').filter({ hasText: 'A1' }).waitFor({ state: 'attached' })
+  await loc('#host-result').evaluate((n) => (n.textContent = ''))
+  await loc('#seat-0 button').click()
+  check(
+    (await eventually(() => loc('#host-result').evaluate((n) => n.textContent.startsWith('A1')))) &&
+      (await loc('.desk.focus').isVisible()) &&
+      !(await loc('#timeline').isVisible()),
+    'Erneutes Antippen bleibt auf den Tasten'
+  )
+  await click('pad-show')
+  await checkText('#timeline', 'Lokale Antwort Nummer 10', 'Alter Verlauf unverändert')
+  check(
+    !(await loc('#timeline').textContent()).includes(prompt),
+    'Nachricht ging ausschließlich an den neuen Chat'
   )
   if (issues.length) console.log(issues.slice(0, 2))
   finish()

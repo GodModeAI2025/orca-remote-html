@@ -1,5 +1,4 @@
 import { changed, envelope, resultMessage } from './messages.js'
-import { assign, binding } from './tasten.js'
 import {
   e,
   $,
@@ -212,13 +211,13 @@ export async function chat(ctx, agent) {
       return
     }
     box.innerHTML = `<div class="composer"><textarea id="chat-input" placeholder="Nachricht an ${e(agentName(agent.agent))} …" rows="2" autocomplete="off" spellcheck="true" maxlength="60000" aria-label="Nachricht"></textarea><div class="compose-controls"><small>${e(peer.record.name)} · ${e(agentTitle(agent))}</small><div class="tools"><span id="stop-turn"></span>${btn('chat-send', 'Senden', 'ArrowUp', 'primary', undefined, 'disabled')}</div></div></div>`
-    const input = $('#chat-input', root),
+    const input = $('#chat-input', box),
       send = $('[data-do="chat-send"]', box)
     input.value = str(drafts.get(dk))
     const changed = () => {
       if (input.value) drafts.set(dk, input.value, 'Chat · ' + agentTitle(agent))
       else drafts.delete(dk)
-      send.disabled = writing || !input.value.trim()
+      send.disabled = writing || input.readOnly || !input.value.trim()
     }
     input.addEventListener('input', changed)
     changed()
@@ -293,18 +292,16 @@ export async function chat(ctx, agent) {
   }
   async function send(method, fields, snapshot, guard, validate = () => true) {
     need(!writing, 'Eine Eingabe wird noch bestätigt.')
+    need(!$('#chat-input', box)?.readOnly, 'Beende das Diktat und prüfe deinen Entwurf.')
     writing = true
     ++revision
-    const input = $('#chat-input', root),
-      sendBtn = $('[data-do="chat-send"]', root)
+    const input = $('#chat-input', box),
+      sendBtn = $('[data-do="chat-send"]', box)
     if (input) input.readOnly = true
     if (sendBtn) sendBtn.disabled = true
     ctx.pad?.sending(true)
     try {
-      if (ctx.pad) {
-        await ctx.pad.verify()
-        if (method === 'agentSession.send') Object.assign(fields, await ctx.pad.options())
-      }
+      if (ctx.pad) await ctx.pad.verify(method, fields)
       guard()
       const current = await fetchPage()
       guard()
@@ -346,6 +343,11 @@ export async function chat(ctx, agent) {
       if (live()) void refresh(true)
     }
   }
+  if (ctx.pad)
+    ctx.pad.setLevel = (value) => {
+      need(canSend && page, 'Die Denkstufe kann in dieser Sitzung nicht geändert werden.')
+      return send('agentSession.setOption', { key: 'effort', value }, page, ctx.guard())
+    }
   on('chat-send', async () => {
     if (writing || !canSend || !(await ctx.unlock()) || !live()) return
     const guard = ctx.guard(),
@@ -365,7 +367,7 @@ export async function chat(ctx, agent) {
         'Während der Antwort senden?',
         'Der aktive Agent kann dadurch seine laufende Antwort ändern.',
         'Jetzt senden',
-        { intro: peer.record.name }
+        { intro: peer.record.name, command: !!ctx.pad }
       ))
     )
       return
@@ -381,7 +383,7 @@ export async function chat(ctx, agent) {
           ? 'In Warteschlange aufgenommen.'
           : 'Nachricht von Orca angenommen.'
       )
-      input.focus()
+      if (input.getClientRects().length) input.focus()
     }
   })
   on('stop-turn', async (turn) => {
@@ -393,7 +395,7 @@ export async function chat(ctx, agent) {
         'Antwort stoppen?',
         'Der aktuelle Durchlauf wird unterbrochen. Bereits ausgeführte Schritte bleiben bestehen.',
         'Antwort stoppen',
-        { negative: true, intro: peer.record.name + ' · ' + agentTitle(agent) }
+        { negative: true, intro: peer.record.name + ' · ' + agentTitle(agent), command: !!ctx.pad }
       ))
     )
       return
@@ -414,6 +416,7 @@ export async function chat(ctx, agent) {
     const guard = ctx.guard()
     const result = await sheet({
       title: approval(b) ? 'Einmalige Entscheidung' : 'Frage beantworten',
+      command: !!ctx.pad && approval(b),
       intro: peer.record.name + ' · ' + agentTitle(agent),
       body:
         requestBody(b) +
@@ -597,21 +600,6 @@ export async function launch(ctx, w) {
     outcome?.kind === 'structured'
       ? ctx.model.data.agents.find((a) => a.session === outcome.sessionId)
       : findId(ctx.model.data.terms, outcome?.handle)
-  if (
-    next &&
-    next.worktreeId === work.id &&
-    ctx.route.view === 'deck' &&
-    outcome.kind === 'structured' &&
-    !next.ambiguous
-  ) {
-    const pad = ctx.model.deck
-    const free = pad.slots.indexOf(null)
-    if (free < 0) return go({ view: 'chat', key: next.key, fromDeck: true })
-    assign(pad, free, binding(next))
-    pad.selected = free
-    pad.split = true
-    return go({ view: 'deck' })
-  }
   if (next && next.worktreeId === work.id)
     return go({
       view: outcome.kind === 'structured' ? 'chat' : 'terminal',

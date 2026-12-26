@@ -11,11 +11,12 @@ import {
   opt,
   patch,
   hint,
+  toast,
   displayError,
   empty
 } from './ui.js'
 import { agentTitle, agentName, capable } from './catalog.js'
-import { chat, launch } from './chats.js'
+import { chat } from './chats.js'
 import {
   assign,
   assignable,
@@ -23,21 +24,25 @@ import {
   bank,
   code,
   commands,
+  currentAgents,
   defaults,
   dialMotion,
   direction,
   effortLabel,
+  emptyChat,
+  focusAgent,
   levels,
   light,
   makeDeck,
   presets,
-  readAgents,
-  sendLevel,
+  releasePoint,
+  verifyLevel,
   settings,
-  stateName
+  stateName,
+  verifyAgent
 } from './tasten.js'
 import { keypad, keycap, legend, spring } from './pad.js'
-import { dictate } from './dictate.js'
+import { dictate, microphone } from './dictate.js'
 import { arrange, positionKeys, restore } from './arrange.js'
 
 const name = (a) => [agentTitle(a), agentName(a.agent), clean(a.workspace)].filter(Boolean).join(' · ')
@@ -75,7 +80,7 @@ function controls(ctx, stick, knob, insert, turn) {
       const radius = Math.min(width, height) / 2
       const x = ev.clientX,
         y = ev.clientY
-      start = { id: ev.pointerId, x, y, radius }
+      start = { id: ev.pointerId, x, y, radius, last: ev }
       if (!isStick) start.sweep = dialMotion(x - left - width / 2, y - top - height / 2, radius)
       target.setPointerCapture(ev.pointerId)
     })
@@ -97,11 +102,14 @@ function controls(ctx, stick, knob, insert, turn) {
       return Math.abs(x) > Math.abs(y) ? (x > 0 ? 1 : 3) : y > 0 ? 2 : 0
     }
     target.addEventListener('pointermove', (ev) => {
-      if (ev.pointerId === start?.id) move(ev)
+      if (ev.pointerId === start?.id) {
+        start.last = ev
+        move(ev)
+      }
     })
     target.addEventListener('pointerup', (ev) => {
       if (ev.pointerId !== start?.id) return
-      const step = move(ev)
+      const step = move(releasePoint(ev, start.last))
       reset()
       if (dragged && step !== undefined && (isStick || step))
         safely(() => (isStick ? insert(step) : turn(step)))
@@ -156,7 +164,7 @@ function controls(ctx, stick, knob, insert, turn) {
       !/^[1-6]$/.test(ev.key)
     )
       return
-    if (!ev.target.closest('.keyboard')) return
+    if (!ev.target.closest('.keyboard') || ev.target.closest('input, textarea, select')) return
     ev.preventDefault()
     $('#seat-' + (Number(ev.key) - 1) + ' button', ctx.root)?.click()
   }
@@ -212,29 +220,30 @@ export async function deck(ctx) {
   let list = data.hiddenSessions ? [] : data.agents.filter(assignable)
   const entries = () => pad.slots.map((id) => (id ? list.find((x) => binding(x) === id) : null))
   const selected = pad.selected,
-    group = bank(selected),
+    group = pad.group ?? bank(selected),
     agent = entries()[selected],
     id = pad.slots[selected]
-  const available =
-    data.canLaunch && !data.hiddenSessions && data.work.some((w) => !w.isArchived && !w.ambiguous)
   let stale = !!data.errors.agents,
     refreshing = false
-  const start = () => (available ? launch(ctx) : go({ view: 'work' }))
   const editTitle = 'Chat auf Taste legen'
   const first = group * 6
   const labels = pad.texts.map(([n], i) => direction[i] + ' · ' + n).join(' / ')
   root.innerHTML = `<div class="desk${pad.split ? '' : ' focus'}">
     <section class="keyboard" aria-label="Orca-Tasten">
-     <header class="pad-line"><h1>Tasten</h1><button type="button" class="selected-chat" data-do="pad-show"><span>${code(selected)}</span><strong dir="auto">${e(agent ? agentTitle(agent) : 'Chat wählen')}</strong>${ic('MessageCircle', 18)}</button><div class="tools">${ib('pad-help', 'Bedienung', 'Keyboard')}${btn('pad-layout', 'Layout', 'LayoutGrid', 'text', undefined, 'aria-label="Layout bearbeiten" title="Layout bearbeiten · ' + e(pad.layout.name || 'Automatisch') + '"')}${ib('pad-setup', 'Tasten anpassen', 'SlidersHorizontal')}${ib('pad-fold', 'Tasten bildschirmfüllend', 'Grid2X2')}</div></header>
+     <header class="pad-line"><h1>Tasten</h1><button type="button" class="selected-chat" data-do="pad-show" title="Verlauf auf diesem Gerät anzeigen"><span>${code(selected)}</span><strong dir="auto">${e(agent ? agentTitle(agent) : 'Chat wählen')}</strong>${ic('MessageCircle', 18)}</button><div class="tools">${ib('pad-help', 'Bedienung', 'Keyboard')}${btn('pad-layout', 'Layout', 'LayoutGrid', 'text', undefined, 'aria-label="Layout bearbeiten" title="Layout bearbeiten · ' + e(pad.layout.name || 'Automatisch') + '"')}${ib('pad-setup', 'Tasten anpassen', 'SlidersHorizontal')}${ib('pad-fold', 'Tasten bildschirmfüllend', 'Grid2X2')}</div></header>
      <div class="hardware">${keypad(pad, entries())}</div>
+     <span id="host-result" role="status" class="sr-only"></span>
      <div class="dial-line"><button type="button" data-do="pad-dial" id="dial-label"></button>${btn('pad-assign', 'Belegen', 'Pin', 'text', undefined, 'aria-label="Belegen" title="Chat auf Taste legen"')}</div>
+     <div id="pad-strip" hidden>
+      <span class="recipient"><b>${code(selected)}</b><span dir="auto">${e(agent && agentTitle(agent))}</span></span>
+      ${ib('pad-hide', 'Entwurf behalten und ausblenden', 'X')}
+     </div>
      ${legend()}
      <div class="pad-meta"><span id="pad-stamp"></span>${ib('pad-sync', 'Status aktualisieren', 'RefreshCw')}</div>
     </section>
     <section class="monitor" aria-label="Ausgewählter Chat">
      <header class="screen-label">${ib('pad-fold', 'Zurück zum Tastenfeld', 'Grid2X2')}<span id="pad-focus" role="status"></span>${btn('pad-assign', code(selected) + ' ändern', 'Pencil', 'text', selected)}</header>
      <div id="pad-notice" role="status"></div>
-     <div id="pad-option" role="status"></div>
      <div id="pad-reader"></div>
     </section>
   </div>`
@@ -252,16 +261,89 @@ export async function deck(ctx) {
       $('.monitor', root).scrollIntoView({ block: 'nearest' })
     } else {
       root.scrollTop = 0
-      $('#seat-' + (selected % 6) + ' button', root)?.focus({ preventScroll: true })
+      $(group === bank(selected) ? '#seat-' + (selected % 6) + ' button' : '.bank-key', root)?.focus({
+        preventScroll: true
+      })
     }
   }
   on('pad-fold', () => split(false))
   const again = async (i, focus = true) => {
     if (!live() || !Number.isInteger(i) || i < 0 || i >= pad.slots.length) return
     pad.selected = i
+    if (focus || selected !== i) pad.group = bank(i)
     await go({ view: 'deck' })
     if (focus && model.deck === pad && pad.selected === i)
       $('#seat-' + (i % 6) + ' button', root)?.focus({ preventScroll: true })
+  }
+  const desk = $('.desk', root)
+  let switching = false
+  const selectChat = async (i, create = false) => {
+    if (!live() || switching || changing || writing || isSheet()) return
+    const source = entries()[i]
+    const dest = create ? pad.slots.indexOf(null) : i
+    if (create) {
+      need(
+        data.canLaunch &&
+          !data.hiddenSessions &&
+          source?.session &&
+          ['codex', 'claude'].includes(source.agent) &&
+          data.work.some((w) => w.id === source.worktreeId && !w.ambiguous && !w.isArchived),
+        'Wähle zuerst einen Codex- oder Claude-Chat in einem aktiven Projekt.'
+      )
+      need(dest >= 0, 'Alle Tasten sind belegt. Gib unter „Belegen“ zuerst eine Taste frei.')
+    }
+    if (!source)
+      return ctx.done(
+        code(i) +
+          (pad.slots[i] ? ' ist nicht verfügbar.' : ' ist frei.') +
+          ' Mit „Belegen“ ordnest du einen Chat zu.'
+      )
+    if (peer.demo && peer.locked && !create) return i === selected ? undefined : again(i)
+    if (!(await ctx.unlock()) || !live() || switching || changing || writing) return
+    const check = ctx.guard()
+    const focused = desk.contains(document.activeElement) && document.activeElement
+    const guard = () => {
+      check()
+      need(
+        !stale && !isSheet() && pad.slots[i] === binding(source) && (!create || !pad.slots[dest]),
+        'Prüfe die Taste und den aktuellen Verbindungsstand.'
+      )
+    }
+    guard()
+    switching = true
+    busyDial()
+    desk.inert = true
+    desk.setAttribute('aria-busy', 'true')
+    try {
+      const target = create ? await emptyChat(peer, source, guard) : source
+      if (create)
+        need(
+          !pad.slots.includes(binding(target)),
+          'Der gemeldete Chat ist bereits belegt. Prüfe den Start in Orca.'
+        )
+      const notice = await focusAgent(peer, target, guard)
+      guard()
+      if (create) {
+        list.unshift(target)
+        if (data.agents !== list) data.agents.unshift(target)
+        assign(pad, dest, binding(target))
+      }
+      if (dest !== selected || bank(dest) !== group) await again(dest)
+      if (model.deck !== pad || pad.selected !== dest || !peer.ready || peer.locked) return
+      const result = $('#host-result', root)
+      if (!result) return
+      result.textContent =
+        code(dest) + ' · ' + (peer.demo ? 'In der Demo gewählt' : notice || 'Von Orca bestätigt')
+      if (notice && !peer.demo) toast(notice)
+      spring($('.selected-chat', root), { scale: '0.96' })
+    } finally {
+      desk.inert = false
+      desk.removeAttribute('aria-busy')
+      switching = false
+      busyDial()
+      if (live() && focused && document.activeElement === document.body)
+        focused.focus({ preventScroll: true })
+    }
   }
   async function pick(n = selected) {
     const choices = list.slice()
@@ -329,26 +411,15 @@ export async function deck(ctx) {
   }
   on('pad-assign', (k) => pick(k == null ? selected : Number(k)))
   on('pad-show', () => split(true))
-  on('pad-select', async (k) => {
-    const i = Number(k)
-    if (!entries()[i]) {
-      if (!list.length) {
-        if (!available) return go({ view: 'work' })
-        return start()
-      }
-      return pick(i)
-    }
-    if (i === selected) {
-      split(true)
-      return
-    }
-    return again(i)
+  on('pad-select', (k) => selectChat(Number(k)))
+  on('pad-bank', async () => {
+    if (switching || changing || writing) return
+    pad.group = (group + 1) % 3
+    await go({ view: 'deck' })
+    if (model.deck === pad) $('.bank-key', root)?.focus({ preventScroll: true })
   })
-  on('pad-bank', () => again((first + 6) % pad.slots.length))
   const editKeys = async (result, button) => {
     if (!(await result) || !live()) return
-    // Carry a pending effort through this redraw only. Never put it in a saved layout.
-    if (choice) pad.pendingLevel = { id, menu, choice }
     await go({ view: 'deck' })
     if (model.deck === pad && pad.selected === selected)
       $('[data-do="' + button + '"]', root)?.focus({ preventScroll: true })
@@ -359,13 +430,13 @@ export async function deck(ctx) {
     sheet({
       title: 'Dein Tastenfeld',
       intro: peer.record.name,
-      body: `<p>Wähle einen Chat per Taste oder im Tastenfeld mit 1 bis 6. Tippe ein zweites Mal für den Verlauf. Mit dem Raster kehrst du zum großen Tastenfeld zurück. Der schwarze Knopf schaltet die Ebenen A, B und C mit je sechs Plätzen um.</p>
+      body: `<p>Die Chattasten und die Ziffern 1 bis 6 wählen den Tab in Orca am Rechner. Auch beim zweiten Tipp bleibt die Tastatur hier stehen. Nur ein Tipp auf den Chatnamen öffnet den Verlauf auf diesem Gerät. Der schwarze Knopf blättert zwischen A, B und C. Dein Ziel bleibt beim Blättern erhalten.</p>
       ${legend()}<h3>Layout</h3><p>Über „Layout“ verschiebst du die Tasten. Ziehe an der blauen Ecke für die Größe. „Kappe“ ändert das Symbol. Speichere unter einem Namen, um die Anordnung, die Kappen und die fünf Befehle in diesem Browser zu behalten. Über den Namen wechselst du das Layout.</p>
-      <h3>Drehrad</h3><p>Tippen, ziehen, scrollen oder bei Fokus die Pfeiltasten verwenden. Bietet das Modell Denkstufen an, wählst du eine für den Chat. Orca übernimmt sie beim Senden und kann sie beibehalten. Sonst wechselst du durch Drehen den Chat. Bei Bedarf fragst du die Modellliste durch Antippen ab.</p>
-      <h3>Joystick</h3><p>Tippen öffnet alle Vorlagen. Ziehen oder eine Pfeiltaste fügt eine Vorlage als Entwurf ein.</p>
+      <h3>Drehrad</h3><p>Drehen, Scrollen oder die Pfeiltasten ändern die Denkstufe sofort in Orca. Ohne bekannte Stufen wechselst du den Chat. Ein Druck auf das Rad wählt den nächsten Chat. Über die Beschriftung unter dem Rad kannst du die verfügbaren Stufen abfragen.</p>
+      <h3>Joystick und Diktat</h3><p>Ein Tipp blättert durch die Vorlagen, Ziehen wählt eine Richtung. Die Mikrofontaste startet und beendet ein lokales Diktat, wenn dein Browser es unterstützt. Sonst kannst du tippen. × behält den Entwurf beim Ausblenden. Nur „Senden“ übergibt den Text an Orca.</p>
       <ul>${pad.texts.map(([n], i) => `<li>${direction[i]} · ${e(n)}</li>`).join('')}</ul>
       <h3>Befehlstasten</h3><p>${pad.keys.map((k) => e(commands[k][0])).join(' · ')}</p>
-      <p>Erlauben und Ablehnen öffnen die Rückfrage für eine einzelne Freigabe. Für offene Fragen wählst du die Antwort im Chat. Stopp unterbricht einen laufenden Auftrag erst nach Bestätigung.</p>
+      <p>„Neuer Chat“ legt einen leeren Chat mit demselben Agenten im aktuellen Projekt auf die erste freie Taste. Erlauben und Ablehnen zeigen die konkrete Rückfrage. Für offene Fragen wählst du die Antwort im Chat. Stopp unterbricht einen laufenden Auftrag erst nach Bestätigung.</p>
       <p>Über „Belegen“ ordnest du Chats zu. Unter „Tasten anpassen“ änderst du Befehle und Vorlagen für diese Verbindung. Tasten sind an ihre Sitzung gebunden, auch wenn Orca sie umsortiert.</p>`
     })
   )
@@ -400,12 +471,12 @@ export async function deck(ctx) {
           : ''
     )
   async function refresh() {
-    if (refreshing || !live() || isSheet()) return
+    if (refreshing || switching || !live() || isSheet()) return
     refreshing = true
     try {
-      const latest = await peer.read('agent.list', {})
-      if (!live() || isSheet()) return
-      list = data.hiddenSessions ? [] : readAgents(latest)
+      const latest = data.hiddenSessions ? [] : await currentAgents(peer, list)
+      if (!live() || switching || isSheet()) return
+      list = latest
       data.agents = list
       data.stamp = Date.now()
       delete data.errors.agents
@@ -415,7 +486,11 @@ export async function deck(ctx) {
         pad.slots = makeDeck(list).slots
         return again(0, false)
       }
-      if (!!agent !== !!now || (agent && name(agent) !== name(now))) return again(selected, false)
+      if (
+        !!agent !== !!now ||
+        (agent && name(agent) !== name(now) && strip.hidden && !writing && !changing)
+      )
+        return again(selected, false)
     } catch (error) {
       if (!live()) return
       stale = true
@@ -439,20 +514,66 @@ export async function deck(ctx) {
   document.addEventListener('visibilitychange', resume)
   ctx.dispose(() => document.removeEventListener('visibilitychange', resume))
 
-  const field = () => need($('#chat-input', reader), 'Wähle zuerst einen Chat mit Eingabefeld.')
-  function insert(text) {
-    if (!live()) return
+  const strip = $('#pad-strip', root)
+  const field = () => need($('#chat-input', root), 'Wähle zuerst einen Chat mit Eingabefeld.')
+  let lastPreset,
+    baseText = '',
+    directionIndex = -1,
+    mic
+  function releaseMic() {
+    mic?.close()
+    mic = undefined
+  }
+  ctx.dispose(releaseMic)
+  // The keyboard and the optional transcript share one composer and one send path.
+  function showDraft(type = false) {
     const box = field()
-    need(!box.readOnly, 'Die letzte Eingabe wird noch bestätigt.')
-    const next = box.value + (box.value && !box.value.endsWith('\n') ? '\n' : '') + text
+    if (!pad.split && strip.hidden) {
+      strip.insertBefore($('#compose', reader), strip.lastElementChild)
+      strip.hidden = false
+    }
+    if (type) box.focus({ preventScroll: true })
+    if (pad.split) box.scrollIntoView({ block: 'nearest' })
+    return box
+  }
+  function hideDraft() {
+    if (strip.hidden) return
+    releaseMic()
+    $('.reader', reader).append($('#compose', strip))
+    strip.hidden = true
+    lastPreset = undefined
+    stick.focus({ preventScroll: true })
+  }
+  on('pad-hide', hideDraft)
+  strip.onkeydown = (ev) => {
+    if (ev.key === 'Escape') {
+      ev.preventDefault()
+      hideDraft()
+    }
+  }
+  function insert(text, preset = false) {
+    if (!live()) return
+    const box = showDraft()
+    need(!box.readOnly, 'Beende das Diktat oder warte, bis die letzte Eingabe bestätigt ist.')
+    const before = preset && !pad.split && box.value === lastPreset ? baseText : box.value
+    const next = before + (before && !before.endsWith('\n') ? '\n' : '') + text
     need(next.length <= box.maxLength, 'Die Eingabe ist zu lang.')
+    baseText = before
+    lastPreset = preset ? next : undefined
     box.value = next
     box.dispatchEvent(new Event('input', { bubbles: true }))
-    if (!pad.split) split(true)
-    box.focus()
-    box.scrollIntoView({ block: 'nearest' })
+    if (pad.split) box.focus()
+  }
+  function preset(i) {
+    directionIndex = i
+    insert(pad.texts[i][1], true)
+    $('#host-result', root).textContent = code(selected) + ' · Entwurf · ' + pad.texts[i][0]
   }
   const templates = async () => {
+    if (!pad.split) {
+      if (strip.hidden && field().value) return showDraft()
+      return preset((directionIndex + 1) % pad.texts.length)
+    }
     field()
     const res = await sheet({
       title: 'Vorlage einfügen',
@@ -468,19 +589,44 @@ export async function deck(ctx) {
   }
   stick.title = 'Vorlagen · ' + labels
   on('pad-stick', templates)
-  on('pad-mic', () => {
+  on('pad-mic', async (_, button) => {
     field()
-    return dictate(ctx, insert)
+    if (pad.split) return dictate(ctx, insert)
+    if (mic?.listening) return mic.stop()
+    if (writing || changing || switching) return
+    const box = showDraft()
+    releaseMic()
+    const recorder = (mic = microphone(ctx, box, ctx.done, (recording) => {
+      button.classList.toggle('listening', recording)
+      const label = recording ? 'Diktat beenden' : 'Diktat'
+      button.setAttribute('aria-label', label)
+      button.title = label
+      $('.capface span', button).textContent = recording ? 'Beenden' : 'Diktat'
+      box.dispatchEvent(new Event('input', { bubbles: true }))
+    }))
+    const mode = await recorder.check()
+    if (!live() || mic !== recorder || strip.hidden || writing || changing || switching || isSheet())
+      return
+    if (mode === 'ready') return recorder.start()
+    releaseMic()
+    box.focus({ preventScroll: true })
+    ctx.done(
+      mode === 'install'
+        ? 'Sprachpaket fehlt. Über Chatname und Diktat kannst du es laden.'
+        : 'Kein lokales Diktat verfügbar. Tippe hier oder diktiere mit der Systemtastatur.'
+    )
   })
-  let menu,
-    choice = null,
-    running = null
   const canList = agent?.session && capable(peer, 'agent-session.send-options.v1')
-  if (canList && pad.pendingLevel?.id === id) {
-    menu = pad.pendingLevel.menu
-    choice = pad.pendingLevel.choice
+  let menu,
+    running = null,
+    changing = false,
+    writing = false,
+    loading = !!canList
+  const dialLabel = $('#dial-label', root)
+  const busyDial = () => {
+    dial.disabled = dialLabel.disabled = loading || changing || writing || switching
   }
-  delete pad.pendingLevel
+  busyDial()
   const chatKeys = root.querySelectorAll(
     '.key-grid :is([data-do=pad-mic],[data-do=pad-stick],[data-key=actions],[data-key=write],[data-key=allow],[data-key=reject],[data-key=stop])'
   )
@@ -489,20 +635,17 @@ export async function deck(ctx) {
     const rows = entries()
     for (let i = 1; i < rows.length; i++) {
       const n = (selected + i * step + rows.length) % rows.length
-      if (rows[n]) return again(n)
+      if (rows[n]) return selectChat(n)
     }
-    return pick()
+    return agent ? selectChat(selected) : ctx.done('Keine weitere Taste belegt.')
   }
   function displayLevel() {
-    const value = choice?.effort || menu?.value
-    const caption = menu ? (choice ? 'Vorgemerkt' : 'Denkstufe') : 'Drehrad'
-    const text = menu ? effortLabel(value) : 'Chat wechseln'
+    const value = menu?.value
+    const caption = menu ? 'Denkstufe' : 'Drehrad'
+    const text = loading ? 'Lädt …' : menu ? effortLabel(value) : 'Chat wechseln'
     const label = caption + ' · ' + text
     dial.setAttribute('aria-label', label)
     dial.title = label
-    $('#pad-option', root).textContent = choice
-      ? 'Beim Senden übernimmt Orca die Stufe „' + text + '“ für diesen Chat. Sie kann aktiv bleiben.'
-      : ''
     const i = menu ? Math.max(0, menu.choices.indexOf(value)) : selected % 6
     dial.style.setProperty(
       '--angle',
@@ -513,18 +656,50 @@ export async function deck(ctx) {
       `<span>${e(caption)}</span><strong>${e(text)}</strong>${ic('ChevronDown', 14)}`
     )
   }
-  const apply = (value) => {
-    choice = value === '' ? null : { model: menu.model, effort: value }
-    displayLevel()
+  const apply = async (value) => {
+    if (!menu || value === menu.value || dial.disabled) return
+    const before = menu
+    if (!(await ctx.unlock()) || !live() || dial.disabled || menu !== before) return
+    active()
+    const focused = document.activeElement === dial
+    changing = true
+    ++reading
+    busyDial()
+    try {
+      need(panel.setLevel, 'Orca lädt die Sitzung noch.')
+      await panel.setLevel(value)
+      if (!live()) return
+      const current = await loadMenu()
+      if (!live()) return
+      menu = current
+      displayLevel()
+      need(
+        menu?.model === before.model && menu.value === value,
+        'Orca hat die Denkstufe nicht bestätigt. Prüfe den Stand am Rechner.'
+      )
+      $('#host-result', root).textContent = 'Denkstufe · ' + effortLabel(value)
+    } catch (error) {
+      if (live()) void readLevel()
+      throw error
+    } finally {
+      changing = false
+      busyDial()
+      if (live() && focused && document.activeElement === document.body)
+        dial.focus({ preventScroll: true })
+    }
   }
   const turn = (step) => {
     if (!live() || isSheet() || dial.disabled) return
     if (!menu) return next(step)
-    const current = menu.choices.indexOf(choice?.effort || menu.value)
+    const current = menu.choices.indexOf(menu.value)
     const n = Math.max(0, Math.min(menu.choices.length - 1, current + step))
-    apply(menu.choices[n])
+    return apply(menu.choices[n])
   }
-  on('pad-dial', async () => {
+  on('pad-dial', (_, button) => {
+    if (button === dial) return next(1)
+    return configureDial()
+  })
+  async function configureDial() {
     if (!menu && !canList) return next(1)
     if (!menu) {
       const current = entries()
@@ -551,7 +726,7 @@ export async function deck(ctx) {
         }
       })
       if (!answer || !live()) return
-      if (!answer.load) return answer.index === selected ? split(true) : again(answer.index)
+      if (!answer.load) return selectChat(answer.index)
       active()
       const request = { sessionId: agent.session, agent: agent.agent }
       ctx.done('Orca liest die Modellliste …')
@@ -574,23 +749,22 @@ export async function deck(ctx) {
         select(
           'level',
           'Denkstufe für den Chat',
-          opt('', 'Wie in Orca · ' + effortLabel(menu.value), !choice) +
-            menu.choices.map((v) => opt(v, effortLabel(v), choice?.effort === v)).join('')
+          menu.choices.map((v) => opt(v, effortLabel(v), menu.value === v)).join('')
         ) +
         hint(
           'Modell · ' +
             menu.model +
-            '. Beim Senden übernimmt Orca die Stufe und kann sie für den Chat beibehalten. Wechselst du vorher den Chat, verfällt die Auswahl.'
+            '. „Übernehmen“ ändert die Stufe sofort in Orca. Dabei wird keine Nachricht gesendet.'
         ),
       save: 'Übernehmen',
       submit: ({ level }) => {
-        need(!level || saved.choices.includes(level), 'Wähle eine verfügbare Stufe.')
+        need(saved.choices.includes(level), 'Wähle eine verfügbare Stufe.')
         return { level }
       }
     })
-    if (result && live() && saved === menu) apply(result.level)
-  })
-  controls(ctx, stick, dial, (i) => insert(pad.texts[i][1]), turn)
+    if (result && live() && saved === menu) return apply(result.level)
+  }
+  controls(ctx, stick, dial, preset, turn)
   displayLevel()
   const approve = (intent) => {
     const options = Array.from(reader.querySelectorAll('[data-do=answer]')).filter(
@@ -598,7 +772,8 @@ export async function deck(ctx) {
     )
     if (options.length === 1) return options[0].click()
     if ($('#requests .request', reader)) {
-      if (!pad.split) split(true)
+      if (!pad.split)
+        return ctx.done('Wähle die konkrete Antwort in Orca oder öffne den Verlauf über den Chatnamen.')
       $('#requests', reader).scrollIntoView({ block: 'nearest' })
       return ctx.done(
         options.length
@@ -609,18 +784,15 @@ export async function deck(ctx) {
     ctx.done('In diesem Chat steht keine Freigabe aus.')
   }
   on('pad-command', (action) => {
-    if (action === 'start') return start()
+    if (action === 'start') return selectChat(selected, true)
     if (action === 'assign') return pick()
     if (action === 'next') return next(1)
     if (action === 'sync') return refresh()
-    if (action === 'full') return open()
-    if (action === 'write') {
-      split(true)
-      return field().focus()
-    }
+    if (action === 'full') return selectChat(selected)
+    if (action === 'write') return showDraft(true)
     if (action === 'actions') return templates()
     if (action === 'stop') {
-      const stop = $('[data-do=stop-turn]', reader)
+      const stop = $('[data-do=stop-turn]', root)
       if (!running || !stop) return ctx.done('Hier läuft gerade keine Antwort.')
       return stop.click()
     }
@@ -632,13 +804,13 @@ export async function deck(ctx) {
       : id
         ? 'Dieser Chat ist nicht mehr verfügbar. Belege die Taste neu oder wechsle zur Chatliste.'
         : list.length
-          ? 'Weise der Taste einen vorhandenen Chat zu oder starte einen neuen.'
+          ? 'Weise der Taste einen vorhandenen Chat zu oder öffne die Projektliste.'
           : 'Öffne einen Chat in Orca oder wähle hier ein Projekt.'
     reader.innerHTML = empty(
       'MessageCircle',
       id ? 'Chat geschlossen' : 'Taste ' + code(selected) + ' ist frei',
       reason,
-      `<div class="buttons">${list.length ? btn('pad-assign', 'Chat zuweisen', 'Pin', 'primary') : ''}${available ? btn('pad-command', 'Neuer Chat', 'MessageSquarePlus', 'quiet', 'start') : btn('view', 'Projekte', 'Folders', 'quiet', 'work')}${!data.work.length ? btn('link-repo', 'Projekt einbinden', 'Plus', 'quiet') : ''}</div>`
+      `<div class="buttons">${list.length ? btn('pad-assign', 'Chat zuweisen', 'Pin', 'primary') : ''}${btn('view', 'Projekte', 'Folders', 'quiet', 'work')}${!data.work.length ? btn('link-repo', 'Projekt einbinden', 'Plus', 'quiet') : ''}</div>`
     )
     return
   }
@@ -652,13 +824,43 @@ export async function deck(ctx) {
   let reading = 0
   const readLevel = async () => {
     const serial = ++reading
-    const current = await loadMenu().catch(() => null)
-    if (live() && !choice && serial === reading && !isSheet()) {
-      menu = current
+    const current = await loadMenu().catch(() => menu)
+    if (live() && !changing && serial === reading) {
+      if (loading || !isSheet()) menu = current
+      loading = false
+      busyDial()
       displayLevel()
     }
   }
-  if (canList && !choice) void readLevel()
+  if (canList) {
+    void readLevel()
+    ctx.every(12500, () => !isSheet() && !changing && !writing && readLevel())
+  }
+  const panel = {
+    async verify(method, fields) {
+      await verifyAgent(peer, agent)
+      active()
+      if (method === 'agentSession.setOption') {
+        const current = await loadMenu()
+        active()
+        verifyLevel(current, { model: menu.model, effort: fields.value, previous: menu.value })
+      }
+    },
+    update(enabled, turn) {
+      running = turn
+      if (!enabled) hideDraft()
+      for (const b of chatKeys) b.disabled = !enabled
+    },
+    sending(busy) {
+      writing = busy
+      busyDial()
+    },
+    accepted(method) {
+      if (!live()) return
+      if (method === 'agentSession.send') hideDraft()
+      void refresh()
+    }
+  }
   return chat(
     {
       ...ctx,
@@ -671,46 +873,7 @@ export async function deck(ctx) {
           active()
         }
       },
-      pad: {
-        async verify() {
-          const current = readAgents(await peer.read('agent.list', {})).find((a) => binding(a) === id)
-          active()
-          need(
-            current && current.agent === agent.agent,
-            'Die Sitzung hat sich geändert. Aktualisiere das Tastenfeld.'
-          )
-        },
-        update(enabled, turn) {
-          running = turn
-          for (const b of chatKeys) b.disabled = !enabled
-        },
-        sending(busy) {
-          dial.disabled = busy
-          $('#dial-label', root).disabled = busy
-        },
-        async options() {
-          if (!choice) return {}
-          const chosen = choice
-          const current = await loadMenu()
-          active()
-          need(chosen === choice, 'Die Stufe wurde geändert. Prüfe deinen Entwurf.')
-          const fields = sendLevel(current, chosen)
-          if (capable(peer, 'agent-session.switch-provider.v2')) fields.optionsAgent = agent.agent
-          return fields
-        },
-        accepted(method) {
-          if (!live()) return
-          if (method === 'agentSession.send' && choice) {
-            apply('')
-            // Acceptance can precede the host's persisted model options.
-            const timer = setTimeout(() => {
-              if (live()) void readLevel()
-            }, 1100)
-            ctx.dispose(() => clearTimeout(timer))
-          }
-          void refresh()
-        }
-      }
+      pad: panel
     },
     agent
   )

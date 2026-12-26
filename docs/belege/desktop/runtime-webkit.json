@@ -6,10 +6,10 @@
     "width": 1376,
     "height": 896
   },
-  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
+  "sha256": "fcc6f36912e23726790e1b0a996e0119361ce01ef45670aa24f9f102732932f0",
   "checks": [
     {
-      "title": "Gekoppelter Orca-Server meldet 1.4.322",
+      "title": "Gekoppelter Orca-Server meldet 1.4.323",
       "ok": true
     },
     {
@@ -190,6 +190,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-26T08:38:23.181Z",
-  "finished": "2026-12-26T08:38:45.136Z"
+  "started": "2026-12-26T10:06:22.085Z",
+  "finished": "2026-12-26T10:06:45.220Z"
 }

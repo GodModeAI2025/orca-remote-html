@@ -294,7 +294,7 @@ export class Demo {
       sessionId: session,
       fence: 1,
       epoch: uid(),
-      items: [message('user', text)]
+      items: text ? [message('user', text)] : []
     })
     return a
   }
@@ -375,6 +375,18 @@ export class Demo {
         case 'worktree.ps':
         case 'worktree.list':
           return { worktrees: d.work }
+        case 'session.tabs.list':
+          return {
+            worktree: w?.worktreeId,
+            tabs: d.agents
+              .filter((x) => x.worktreeId === w?.worktreeId)
+              .map((x) => ({
+                type: 'agent-session',
+                id: x.session,
+                sessionId: x.session,
+                agent: x.agent
+              }))
+          }
         case 'session.tabs.listAll':
           return { snapshots: [] }
         case 'terminal.list':
@@ -505,7 +517,17 @@ export class Demo {
               outcome: { kind: 'terminal', handle: this.newTerminal(work, 'Beispielagent').handle },
               prompt: { outcome: 'handed-to-terminal' }
             }
-          const agent = this.newAgent(work, clean(p.prompt.text, 40), p.prompt.text, p.agent)
+          const agent = this.newAgent(
+            work,
+            p.prompt ? clean(p.prompt.text, 40) : 'Neuer Chat',
+            p.prompt?.text,
+            p.agent
+          )
+          if (!p.prompt)
+            return {
+              worktreeId: work.worktreeId,
+              outcome: { kind: 'structured', sessionId: agent.session }
+            }
           const page = d.sessions.get(agent.session)
           page.items.push(
             message('assistant', 'Beispielauftrag erhalten. Du kannst diese Demo-Antwort stoppen.'),
@@ -518,6 +540,23 @@ export class Demo {
             prompt: { outcome: 'journaled' }
           }
         }
+        case 'worktree.activate':
+          return { worktreeId: w?.worktreeId, activated: !!w, hostWindow: 'requested' }
+        case 'session.tabs.activate': {
+          const result = await this.read('session.tabs.list', p)
+          need(
+            p.navigation === 'host' && result.tabs.some((tab) => tab.id === p.tabId),
+            'Kein passender Tab in der Demo.'
+          )
+          return { ...result, activeTabId: p.tabId }
+        }
+        case 'agentSession.setOption':
+          need(
+            p.key === 'effort' && ['low', 'medium', 'high', 'xhigh'].includes(p.value),
+            'Unbekannte Denkstufe.'
+          )
+          s.effort = p.value
+          return { ok: true, value: { options: { effort: s.effort } } }
         case 'agentSession.send':
           if (p.options?.effort) s.effort = p.options.effort
           s.items.push(
@@ -525,7 +564,7 @@ export class Demo {
             message(
               'assistant',
               'Nachricht in der lokalen Demo angekommen. Kein Gerät und kein KI-Dienst wurden kontaktiert.' +
-                (p.options?.effort ? ' Gewählte Stufe · ' + p.options.effort : '')
+                (s.effort ? ' Gewählte Stufe · ' + s.effort : '')
             )
           )
           a.lastAssistantMessage = s.items.at(-1).body.blocks[0].text

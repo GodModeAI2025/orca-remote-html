@@ -1,11 +1,136 @@
 import { $, need, hasSecrets, clean } from './support.js'
 import { sheet, area, btn, hint } from './ui.js'
 
-export async function dictate(ctx, insert) {
+const fallback =
+  'Kein lokales Diktat verfügbar. Tippe hier oder nutze das Mikrofon deiner Systemtastatur mit deren Datenschutzeinstellungen.'
+export function microphone(ctx, box, state, highlight) {
   const local = window.SpeechRecognition || window.webkitSpeechRecognition
   const options = { langs: ['de-DE'], processLocally: true }
   let listening,
-    close = () => {}
+    timer,
+    ending,
+    active = true
+  function reset() {
+    clearTimeout(timer)
+    clearTimeout(ending)
+    ending = undefined
+    listening = null
+    box.readOnly = false
+    highlight(false)
+  }
+  function abort() {
+    const previous = listening
+    if (previous) reset()
+    previous?.abort()
+  }
+  function hide() {
+    if (document.hidden && listening) {
+      abort()
+      state('Diktat beendet. Prüfe den bisherigen Text.')
+    }
+  }
+  document.addEventListener('visibilitychange', hide)
+  window.addEventListener('blur', abort)
+  const close = () => {
+    window.removeEventListener('blur', abort)
+    active = false
+    document.removeEventListener('visibilitychange', hide)
+    abort()
+  }
+  async function check() {
+    if (!local || !('processLocally' in local.prototype) || !local.available) return ''
+    try {
+      const mode = await local.available(options)
+      if (!active || !ctx.live()) return ''
+      if (mode === 'available') return 'ready'
+      if (['downloadable', 'downloading'].includes(mode) && local.install) return 'install'
+    } catch {}
+    return ''
+  }
+  function stop() {
+    if (!listening || ending) return
+    state('Text wird übernommen …')
+    try {
+      listening.stop()
+    } catch {
+      abort()
+      state(fallback)
+      return
+    }
+    if (listening)
+      ending = setTimeout(() => {
+        abort()
+        state('Aufnahme beendet. Prüfe den Text.')
+      }, 3500)
+  }
+  function start() {
+    if (listening || !active || document.hidden || box.readOnly || !box.isConnected || !ctx.live())
+      return
+    try {
+      const recognizer = new local()
+      recognizer.processLocally = true
+      if (recognizer.processLocally !== true) return state(fallback)
+      recognizer.lang = 'de-DE'
+      recognizer.interimResults = true
+      recognizer.continuous = true
+      const before = box.value.trimEnd()
+      recognizer.onresult = (event) => {
+        if (recognizer !== listening || !active || !ctx.live()) return
+        const text = Array.from(event.results, (r) => r[0]?.transcript || '')
+          .join(' ')
+          .trim()
+        const next = [before, text].filter(Boolean).join(' ')
+        if (next.length > box.maxLength) {
+          abort()
+          state('Der Text ist zu lang. Prüfe deinen bisherigen Entwurf.')
+          return
+        }
+        box.value = next
+        box.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+      recognizer.onerror = (event) => {
+        if (recognizer !== listening) return
+        reset()
+        state(
+          ['not-allowed', 'audio-capture'].includes(event.error)
+            ? 'Mikrofon nicht verfügbar. Prüfe die Browserfreigabe.'
+            : 'Keine Sprache erkannt. Prüfe das Sprachpaket oder versuche es erneut.'
+        )
+      }
+      recognizer.onend = () => {
+        if (recognizer !== listening) return
+        reset()
+        state(
+          box.value.trim()
+            ? 'Diktat beendet. Prüfe den Text.'
+            : 'Kein Text erkannt. Du kannst es erneut versuchen.'
+        )
+      }
+      listening = recognizer
+      box.readOnly = true
+      highlight(true)
+      state('Mikrofon aktiv · höchstens eine Minute')
+      timer = setTimeout(stop, 60000)
+      recognizer.start()
+    } catch {
+      abort()
+      state(fallback)
+    }
+  }
+  return {
+    check,
+    close,
+    start,
+    stop,
+    get listening() {
+      return !!listening
+    },
+    install: () => local.install(options)
+  }
+}
+
+export async function dictate(ctx, insert) {
+  let mic
   const result = await sheet({
     title: 'Diktat',
     intro: ctx.peer.record.name,
@@ -25,45 +150,18 @@ export async function dictate(ctx, insert) {
         toggle = $('[data-do=switch-mic]', form),
         install = $('[data-do=install-mic]', form)
       const box = form.elements.dictation
-      const fallback =
-        'Kein lokales Diktat verfügbar. Tippe hier oder nutze das Mikrofon deiner Systemtastatur mit deren Datenschutzeinstellungen.'
-      let active = true,
-        timer,
-        ending
       const state = (text) => {
-        if (active) status.textContent = text
+        status.textContent = text
       }
-      function reset() {
-        clearTimeout(timer)
-        clearTimeout(ending)
-        listening = null
-        box.readOnly = false
-        toggle.querySelector('span').textContent = 'Starten'
-        hold.classList.remove('listening')
-      }
-      function abort() {
-        const previous = listening
-        reset()
-        previous?.abort()
-      }
-      function hide() {
-        if (document.hidden && listening) {
-          abort()
-          state('Diktat beendet. Prüfe den bisherigen Text.')
-        }
-      }
-      document.addEventListener('visibilitychange', hide)
-      close = () => {
-        active = false
-        document.removeEventListener('visibilitychange', hide)
-        abort()
-      }
+      mic = microphone(ctx, box, state, (active) => {
+        toggle.querySelector('span').textContent = active ? 'Beenden' : 'Starten'
+        hold.classList.toggle('listening', active)
+      })
+      const { start, stop } = mic
       const check = async () => {
-        if (!local || !('processLocally' in local.prototype) || !local.available) return state(fallback)
-        const mode = await local.available(options).catch(() => '')
-        if (!active) return
-        hold.hidden = toggle.hidden = mode !== 'available'
-        install.hidden = !['downloadable', 'downloading'].includes(mode) || !local.install
+        const mode = await mic.check()
+        hold.hidden = toggle.hidden = mode !== 'ready'
+        install.hidden = mode !== 'install'
         state(
           !hold.hidden
             ? 'Bereit. Halte die Taste gedrückt oder wähle „Starten“.'
@@ -76,74 +174,12 @@ export async function dictate(ctx, insert) {
         install.disabled = true
         state('Der Browser lädt das Sprachpaket …')
         try {
-          if (await local.install(options)) await check()
+          if (await mic.install()) await check()
           else state(fallback)
         } catch {
           state(fallback)
         } finally {
           install.disabled = false
-        }
-      }
-      function stop() {
-        if (!listening || ending) return
-        state('Text wird übernommen …')
-        try {
-          listening.stop()
-        } catch {
-          abort()
-          state(fallback)
-          return
-        }
-        ending = setTimeout(() => {
-          abort()
-          state('Aufnahme beendet. Prüfe den Text.')
-        }, 3500)
-      }
-      function start() {
-        if (listening || !active || document.hidden || hold.hidden || !ctx.live()) return
-        try {
-          const recognizer = new local()
-          recognizer.processLocally = true
-          if (recognizer.processLocally !== true) return state(fallback)
-          recognizer.lang = 'de-DE'
-          recognizer.interimResults = true
-          recognizer.continuous = true
-          const before = box.value.trimEnd()
-          recognizer.onresult = (event) => {
-            if (recognizer !== listening || !active || !ctx.live()) return
-            const text = Array.from(event.results, (r) => r[0]?.transcript || '')
-              .join(' ')
-              .trim()
-            box.value = [before, text].filter(Boolean).join(' ')
-          }
-          recognizer.onerror = (event) => {
-            if (recognizer !== listening) return
-            reset()
-            state(
-              ['not-allowed', 'audio-capture'].includes(event.error)
-                ? 'Mikrofon nicht verfügbar. Prüfe die Browserfreigabe.'
-                : 'Keine Sprache erkannt. Prüfe das Sprachpaket oder versuche es erneut.'
-            )
-          }
-          recognizer.onend = () => {
-            if (recognizer !== listening) return
-            reset()
-            state(
-              box.value.trim()
-                ? 'Diktat beendet. Prüfe den Text.'
-                : 'Kein Text erkannt. Du kannst es erneut versuchen.'
-            )
-          }
-          listening = recognizer
-          box.readOnly = true
-          toggle.querySelector('span').textContent = 'Beenden'
-          hold.classList.add('listening')
-          state('Mikrofon aktiv · höchstens eine Minute')
-          timer = setTimeout(stop, 60000)
-          recognizer.start()
-        } catch {
-          abort()
-          state(fallback)
         }
       }
       hold.onpointerdown = (ev) => {
@@ -165,11 +201,11 @@ export async function dictate(ctx, insert) {
         }
       }
       hold.onblur = stop
-      toggle.onclick = () => (listening ? stop() : start())
+      toggle.onclick = () => (mic.listening ? stop() : start())
       void check().catch(() => state(fallback))
     },
     submit: ({ dictation }) => {
-      need(!listening, 'Beende das Diktat und prüfe den Text.')
+      need(!mic.listening, 'Beende das Diktat und prüfe den Text.')
       need(
         clean(dictation) && dictation.length <= 60000,
         'Gib einen Text mit höchstens 60.000 Zeichen ein.'
@@ -177,6 +213,6 @@ export async function dictate(ctx, insert) {
       need(!hasSecrets(dictation), 'Ein Orca-Zugang gehört nicht in eine Nachricht.')
       return dictation.trim()
     }
-  }).finally(() => close())
+  }).finally(() => mic?.close())
   if (result && ctx.live()) insert(result)
 }

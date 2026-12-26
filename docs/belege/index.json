@@ -1,9 +1,9 @@
 {
-  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
+  "sha256": "fcc6f36912e23726790e1b0a996e0119361ce01ef45670aa24f9f102732932f0",
   "live": true,
   "pass": true,
   "total": 63,
-  "checks": 3302,
+  "checks": 3428,
   "failed": [],
   "reports": [
     {
@@ -67,7 +67,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-chrome.json",
-      "checks": 57
+      "checks": 71
     },
     {
       "number": 8,
@@ -76,7 +76,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-chrome.json",
-      "checks": 57
+      "checks": 71
     },
     {
       "number": 9,
@@ -85,7 +85,7 @@
       "profile": "desktop",
       "suite": "arrange",
       "file": "desktop/layouts-chrome.json",
-      "checks": 48
+      "checks": 49
     },
     {
       "number": 10,
@@ -94,7 +94,7 @@
       "profile": "mobil",
       "suite": "arrange",
       "file": "mobil/layouts-chrome.json",
-      "checks": 48
+      "checks": 49
     },
     {
       "number": 11,
@@ -184,7 +184,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-webkit.json",
-      "checks": 57
+      "checks": 71
     },
     {
       "number": 21,
@@ -193,7 +193,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-webkit.json",
-      "checks": 57
+      "checks": 71
     },
     {
       "number": 22,
@@ -202,7 +202,7 @@
       "profile": "desktop",
       "suite": "arrange",
       "file": "desktop/layouts-webkit.json",
-      "checks": 48
+      "checks": 49
     },
     {
       "number": 23,
@@ -211,7 +211,7 @@
       "profile": "mobil",
       "suite": "arrange",
       "file": "mobil/layouts-webkit.json",
-      "checks": 48
+      "checks": 49
     },
     {
       "number": 24,
@@ -301,7 +301,7 @@
       "profile": "desktop",
       "suite": "deck",
       "file": "desktop/tastenfeld-firefox.json",
-      "checks": 57
+      "checks": 71
     },
     {
       "number": 34,
@@ -310,7 +310,7 @@
       "profile": "mobil",
       "suite": "deck",
       "file": "mobil/tastenfeld-firefox.json",
-      "checks": 57
+      "checks": 71
     },
     {
       "number": 35,
@@ -319,7 +319,7 @@
       "profile": "desktop",
       "suite": "arrange",
       "file": "desktop/layouts-firefox.json",
-      "checks": 48
+      "checks": 49
     },
     {
       "number": 36,
@@ -328,7 +328,7 @@
       "profile": "mobil",
       "suite": "arrange",
       "file": "mobil/layouts-firefox.json",
-      "checks": 48
+      "checks": 49
     },
     {
       "number": 37,
@@ -400,7 +400,7 @@
       "profile": "mobil",
       "suite": "chat",
       "file": "mobil/chat-chrome.json",
-      "checks": 49
+      "checks": 61
     },
     {
       "number": 45,
@@ -454,7 +454,7 @@
       "profile": "mobil",
       "suite": "chat",
       "file": "mobil/chat-webkit.json",
-      "checks": 49
+      "checks": 61
     },
     {
       "number": 51,
@@ -508,7 +508,7 @@
       "profile": "mobil",
       "suite": "chat",
       "file": "mobil/chat-firefox.json",
-      "checks": 49
+      "checks": 61
     },
     {
       "number": 57,

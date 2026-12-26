@@ -3,10 +3,10 @@
   "engine": "firefox",
   "version": "162.0",
   "viewport": {
-    "width": 320,
-    "height": 760
+    "width": 1376,
+    "height": 896
   },
-  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
+  "sha256": "fcc6f36912e23726790e1b0a996e0119361ce01ef45670aa24f9f102732932f0",
   "checks": [
     {
       "title": "Name der Ebenentaste und 25 Beschriftungen · 320 · Tasten",
@@ -74,7 +74,7 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-26T08:35:11.254Z",
+  "started": "2026-12-26T09:58:46.195Z",
   "samples": [
     {
       "width": 320,
@@ -1141,5 +1141,5 @@
       ]
     }
   ],
-  "finished": "2026-12-26T08:35:17.148Z"
+  "finished": "2026-12-26T09:58:50.317Z"
 }

@@ -17,7 +17,7 @@ export const legend = () =>
     .join('')}</div>`
 
 export function keycap(agent, index, active, missing = false, badge) {
-  const title = agent ? agentTitle(agent) : missing ? 'Nicht verfügbar' : 'Belegen'
+  const title = agent ? agentTitle(agent) : missing ? 'Nicht verfügbar' : 'Frei'
   const state = missing ? 'Getrennt' : stateName(agent)
   const led = agent ? light(agent) : 'free'
   return `<button type="button" class="keycap slot ${led}" data-do="pad-select"${key(index)}
@@ -28,7 +28,7 @@ export function keypad(pad, entries = [], editing = false) {
   const demo = !pad,
     caps = pad?.layout?.caps ?? {},
     keys = pad?.keys ?? defaults,
-    group = bank(pad?.selected ?? 0)
+    group = pad?.group ?? bank(pad?.selected ?? 0)
   const preview = ['done', 'waiting', 'working', 'ready', 'working', 'error']
   const button = (action, label, cls, inside, k, part = action.slice(4)) =>
     demo

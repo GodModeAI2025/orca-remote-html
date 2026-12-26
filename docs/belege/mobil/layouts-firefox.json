@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
+  "sha256": "fcc6f36912e23726790e1b0a996e0119361ce01ef45670aa24f9f102732932f0",
   "checks": [
     {
       "title": "Editor · alle 15 Tasten erreichbar []",
@@ -117,6 +117,10 @@
       "ok": true
     },
     {
+      "title": "Ebenenwechsel lässt das Ziel unverändert",
+      "ok": true
+    },
+    {
       "title": "Beide überlappenden Tasten markiert",
       "ok": true
     },
@@ -202,7 +206,7 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-26T08:36:31.673Z",
+  "started": "2026-12-26T10:04:45.831Z",
   "audits": [
     {
       "name": "Layout",
@@ -221,5 +225,5 @@
       "violations": []
     }
   ],
-  "finished": "2026-12-26T08:36:41.661Z"
+  "finished": "2026-12-26T10:04:58.751Z"
 }

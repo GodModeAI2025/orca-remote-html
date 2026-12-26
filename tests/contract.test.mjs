@@ -24,7 +24,7 @@ const tests = await build({
   stdin: {
     resolveDir: root,
     contents:
-      "import './src/config.js'\n" +
+      "import './src/config.js'\nexport { chatPaneKey } from './vendor/orca/src/shared/agent-session/view/chat-pane-address.ts'\n" +
       [
         'support',
         'catalog',
@@ -504,7 +504,10 @@ test('Lesemodus deckt alle schreibenden Oberflächenfunktionen ab', async () => 
     'repo.add',
     'worktree.create',
     'worktree.set',
+    'worktree.activate',
     'agent.launch',
+    'session.tabs.activate',
+    'agentSession.setOption',
     'agentSession.send',
     'agentSession.respondToQuestion',
     'agentSession.respondToApproval',
@@ -521,6 +524,179 @@ test('Lesemodus deckt alle schreibenden Oberflächenfunktionen ab', async () => 
   }
 })
 
+test('Ein fehlender Endpunkt auf Touch behält den letzten gemessenen Punkt', () => {
+  const last = { clientX: 343, clientY: 130 }
+  const end = { pointerType: 'touch', clientX: 0, clientY: 0 }
+  assert.equal(ui.releasePoint(end, last), last)
+  for (const changed of [{ pointerType: 'mouse' }, { clientY: 3 }, { clientX: 1 }]) {
+    const point = { ...end, ...changed }
+    assert.equal(ui.releasePoint(point, last), point)
+  }
+})
+test('Chattaste richtet den Wechsel nur an den Host und wartet auf die richtige Sitzung', async () => {
+  const raw = {
+    kind: 'chat',
+    agent: 'codex',
+    paneKey: ui.chatPaneKey('abc'),
+    orcaSessionId: '123',
+    worktreeId: 'w'
+  }
+  const [agent] = ui.readAgents([raw])
+  const tab = { id: 'tab-2', sessionId: 'abc', type: 'agent-session', agent: 'codex' }
+  const snapshot = { worktree: 'w', tabs: [{ ...tab, id: 'tab-1', sessionId: 'def' }, tab] }
+  const writes = []
+  let latest = raw,
+    frame = snapshot,
+    active = 'tab-2'
+  const peer = {
+    async read(method, params) {
+      if (method === 'agent.list') return [latest]
+      assert.equal(method, 'session.tabs.list')
+      assert.deepEqual(params, { worktree: 'id:w' })
+      return frame
+    },
+    async send(method, params) {
+      writes.push([method, params])
+      if (method === 'worktree.activate')
+        return { worktreeId: 'w', activated: true, hostWindow: 'requested' }
+      return { ...frame, activeTabId: active }
+    }
+  }
+  const tap = (guard = () => {}) => ui.focusAgent(peer, agent, guard)
+  await tap()
+  assert.deepEqual(writes, [
+    ['worktree.activate', { worktree: 'id:w', navigation: 'host' }],
+    ['session.tabs.activate', { worktree: 'id:w', tabId: 'tab-2', navigation: 'host', intent: 'user' }]
+  ])
+  for (const change of [{ worktreeId: 'z' }, { orcaSessionId: 'nachfolger' }, { agent: 'claude' }]) {
+    latest = { ...raw, ...change }
+    await assert.rejects(tap(), ui.Notice)
+  }
+  latest = raw
+  for (const change of [
+    { worktree: 'z' },
+    { tabs: [tab, tab] },
+    { tabs: [] },
+    { tabs: [{ ...tab, agent: 'claude' }] }
+  ]) {
+    frame = { ...snapshot, ...change }
+    await assert.rejects(tap(), ui.Notice)
+  }
+  frame = snapshot
+  await assert.rejects(
+    tap(() => {
+      throw ui.cancelError()
+    }),
+    codeError('cancelled')
+  )
+  assert.equal(writes.length, 2)
+  active = 'tab-1'
+  await assert.rejects(tap(), ui.Notice)
+  assert.equal(writes.length, 4)
+  let step = 0
+  await assert.rejects(
+    tap(() => {
+      if (++step === 2) throw ui.cancelError()
+    }),
+    codeError('cancelled')
+  )
+  assert.equal(writes.length, 5)
+  assert.equal(writes.at(-1)[0], 'worktree.activate')
+  peer.status = { headless: true }
+  active = 'tab-2'
+  await tap()
+  assert.equal(writes.length, 6)
+  assert.equal(writes.at(-1)[0], 'session.tabs.activate')
+})
+test('Terminaltaste folgt nur dem eindeutigen, aktuell bestätigten Terminal', async () => {
+  const raw = {
+    kind: 'terminal',
+    agent: 'claude',
+    paneKey: 'pane',
+    orcaSessionId: 't1',
+    worktreeId: 'folder:p'
+  }
+  const [agent] = ui.readAgents([raw])
+  const target = { type: 'terminal', id: 'tab', ptyId: 'pty', incarnationId: 'inc', leafId: 'leaf' }
+  const term = { ...target, worktreeId: raw.worktreeId, paneKey: raw.paneKey }
+  const frame = { worktree: raw.worktreeId, tabs: [target] }
+  let terms = [term],
+    count = 0
+  const peer = {
+    async read(name, params) {
+      if (name === 'agent.list') return [raw]
+      if (name === 'session.tabs.list') return frame
+      assert.equal(name, 'terminal.list')
+      assert.equal(params.requireFreshPtyLiveness, true)
+      return { terminals: terms }
+    },
+    async send(name, params) {
+      assert.equal(name, 'session.tabs.activate')
+      assert.deepEqual(params, {
+        worktree: 'id:folder:p',
+        tabId: 'tab',
+        leafId: 'leaf',
+        navigation: 'host',
+        intent: 'user'
+      })
+      count++
+      return { ...frame, activeTabId: 'tab' }
+    }
+  }
+  const tap = () => ui.focusAgent(peer, agent, () => {})
+  assert.match(await tap(), /Ordner/)
+  for (const key of ['ptyId', 'incarnationId', 'leafId', 'paneKey', 'worktreeId']) {
+    terms = [{ ...term, [key]: 'anders' }]
+    await assert.rejects(tap(), ui.Notice)
+  }
+  terms = [term, term]
+  await assert.rejects(tap(), ui.Notice)
+  assert.equal(count, 1)
+})
+test('Ein leerer Chat bekommt nur mit bestätigtem Tab ein Ziel und keinen Auftrag', async () => {
+  const raw = {
+    kind: 'chat',
+    agent: 'codex',
+    paneKey: ui.chatPaneKey('old'),
+    orcaSessionId: 'old',
+    worktreeId: 'w'
+  }
+  const [source] = ui.readAgents([raw])
+  const tab = { type: 'agent-session', id: 't2', sessionId: 'new', agent: 'codex' }
+  let tabs = [tab],
+    rows = [raw],
+    id = 'new'
+  const peer = {
+    async read(name) {
+      if (name === 'agent.list') return rows
+      assert.equal(name, 'session.tabs.listAll')
+      return { snapshots: [{ worktree: 'w', tabs }] }
+    },
+    async send(name, p) {
+      assert.equal(name, 'agent.launch')
+      assert.equal('prompt' in p, false)
+      assert.equal(p.agent, 'codex')
+      assert.equal(p.surface, 'chat')
+      assert.deepEqual(p.target, { kind: 'existing', worktree: 'id:w' })
+      return { worktreeId: 'w', outcome: { kind: 'structured', sessionId: id } }
+    }
+  }
+  const create = () => ui.emptyChat(peer, source, () => {})
+  const next = await create()
+  await ui.verifyAgent(peer, next)
+  for (tabs of [[], [tab, tab], [{ ...tab, agent: 'claude' }], [{ ...tab, sessionId: 'old' }]])
+    await assert.rejects(ui.verifyAgent(peer, next), ui.Notice)
+  tabs = [tab]
+  rows = [raw, { ...raw, paneKey: ui.chatPaneKey('new'), orcaSessionId: 'new', title: 'Aktiv' }]
+  const list = await ui.currentAgents(peer, [next])
+  assert.equal(list.length, 2)
+  assert.equal(ui.binding(list[1]), ui.binding(next))
+  assert.equal(list[1].title, 'Aktiv')
+  rows[1].worktreeId = 'x'
+  await assert.rejects(ui.verifyAgent(peer, next), ui.Notice)
+  id = 'old'
+  await assert.rejects(create(), ui.Notice)
+})
 test('Tasten bleiben bei ihrer Sitzung, auch bei gleicher Überschrift, neuer Reihenfolge oder doppelter ID', () => {
   const rows = Array.from({ length: 20 }, (_, i) => ({
     id: 'r' + i,
@@ -553,10 +729,10 @@ test('Das Rad sendet nur ausdrücklich gewählte und noch verfügbare Modellopti
   const current = { model: row.id }
   const listing = { models: [row], current }
   const menu = ui.levels(listing),
-    choice = { ...current, effort: 'high' }
+    choice = { ...current, effort: 'high', previous: 'low' }
   assert.equal(menu.value, 'low')
-  assert.deepEqual(ui.sendLevel(menu, null), {})
-  assert.deepEqual(ui.sendLevel(menu, choice), { options: choice })
+  assert.throws(() => ui.verifyLevel({ ...menu, value: 'high' }, choice), ui.Notice)
+  assert.doesNotThrow(() => ui.verifyLevel(menu, choice))
   for (const changed of [
     { modelsKnown: false },
     { current: { model: 'other' } },
@@ -572,10 +748,10 @@ test('Das Rad sendet nur ausdrücklich gewählte und noch verfügbare Modellopti
   ]) {
     const m = ui.levels({ ...listing, ...changed })
     assert.equal(m, null)
-    assert.throws(() => ui.sendLevel(m, choice), ui.Notice)
+    assert.throws(() => ui.verifyLevel(m, choice), ui.Notice)
   }
-  assert.throws(() => ui.sendLevel({ ...menu, model: 'other' }, choice), ui.Notice)
-  assert.throws(() => ui.sendLevel({ ...menu, choices: ['low'] }, choice), ui.Notice)
+  assert.throws(() => ui.verifyLevel({ ...menu, model: 'other' }, choice), ui.Notice)
+  assert.throws(() => ui.verifyLevel({ ...menu, choices: ['low'] }, choice), ui.Notice)
 })
 test('Makros bleiben Text und akzeptieren keine Zugangsdaten oder mehrfach belegten Befehle', () => {
   const values = {}

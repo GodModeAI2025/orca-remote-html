@@ -33,9 +33,19 @@ const {
 const input = loc('#chat-input'),
   slot = (i) => loc('#seat-' + i + ' button')
 const fold = async () => {
-  await click('pad-fold')
+  await click((await loc('#pad-strip').isVisible()) ? 'pad-hide' : 'pad-fold')
   await visible('.desk.focus')
 }
+const position = () =>
+  loc('.key-grid button').evaluateAll((keys) =>
+    keys
+      .map((k) => {
+        const { left, top, width, height } = k.getBoundingClientRect()
+        return [left, top, width, height].map(Math.round)
+      })
+      .flat()
+      .join()
+  )
 const drag = async (selector, x, y, held) => {
   const target = loc(selector)
   const r = await target.boundingBox()
@@ -69,7 +79,7 @@ try {
           (key.matches('.encoder,.stick') ? 'none' : 'manipulation')
       )
     ),
-    'Schneller zweiter Tipp öffnet den Chat ohne Doppeltipp-Zoom, Rad und Joystick bleiben ziehbar'
+    'Ein zweiter Tipp vermeidet Doppeltipp-Zoom, Rad und Joystick bleiben ziehbar'
   )
   await checkText('.selected-chat', 'Vorschau prüfen', 'Erste offene Frage automatisch ausgewählt')
   if (await loc('.pad-expand').isVisible()) {
@@ -136,6 +146,7 @@ try {
       !(await d.dlg.isVisible()),
     'Abgebrochene Drehung geht zurück, ohne Klick oder Stufenwechsel'
   )
+  await allow()
   await page.mouse.move(cx + r, cy)
   await page.mouse.down()
   for (let i = 1; i <= 5; i++)
@@ -148,6 +159,8 @@ try {
   await checkText('#dial-label', 'Hoch', 'Rechts am Rad nach unten gedreht bedeutet im Uhrzeigersinn')
   await loc('.encoder').press('ArrowDown')
   await checkText('#dial-label', 'Mittel', 'Eine einzige Drehung, kein zusätzlicher Klick')
+  await click('toggle')
+  check(!(await unlocked()), 'Nach der Drehung wieder im Lesemodus')
   await slot(4).hover()
   const face = slot(4).locator('.capface')
   const base = await face.boundingBox()
@@ -163,15 +176,25 @@ try {
     'Die Kappe kehrt nach dem Chatwechsel zurück'
   )
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  const geometry = await position()
   await slot(4).tap()
+  check(
+    (await loc('.desk.focus').isVisible()) && !(await input.isVisible()) && !(await d.dlg.isVisible()),
+    'Erneutes Antippen öffnet keinen Verlauf'
+  )
+  await click('pad-show')
   await visible('main #chat-input')
   await fold()
   await slot(4).focus()
   await page.keyboard.press('1')
   await checkText('.selected-chat', 'Vorschau prüfen', 'Tastatur wählt A1')
   await click('pad-command')
-  await checkText('#sheet', 'Fehlersuche', 'Vorlagen öffnen')
-  await cancel()
+  await visible('#pad-strip #chat-input')
+  check(
+    (await input.inputValue()).includes('aktuellen Stand') && !(await d.dlg.isVisible()),
+    'Vorlagen direkt am Tastenfeld'
+  )
+  check((await position()) === geometry, 'Der Entwurf verschiebt keine Taste')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await drag('.stick', 36, 2, async (target) => {
     check(
@@ -193,8 +216,10 @@ try {
   )
   await page.emulateMedia({ reducedMotion: 'reduce' })
   check(
-    (await input.inputValue()).includes('lokalen Tests') && !(await unlocked()),
-    'Joystick rechts fügt im Lesemodus nur einen Entwurf ein'
+    (await input.inputValue()).includes('lokalen Tests') &&
+      !(await input.inputValue()).includes('aktuellen Stand') &&
+      !(await unlocked()),
+    'Joystick rechts ersetzt ausschließlich die unberührte Vorlage im Lesemodus'
   )
   await input.press('End')
   await input.press('4')
@@ -206,7 +231,8 @@ try {
   check((await input.inputValue()) === '', 'Kein fremder Entwurf im Nachbarchat')
   await fold()
   await click('pad-command', main)
-  await cancel()
+  await input.fill('')
+  await fold()
   await choose('pad-command', 'Erlauben')
   await checkText('#dialog-title', 'Steuerung erlauben', 'Befehlstaste prüft Schreibrecht')
   await cancel()
@@ -214,6 +240,12 @@ try {
   await allow()
   await choose('pad-command', 'Erlauben')
   await checkText('#sheet', 'Diesmal erlauben', 'Freigabe öffnet erst die konkrete Entscheidung')
+  check(
+    (await loc('.desk.focus').isVisible()) &&
+      (await loc('#dialog.command').isVisible()) &&
+      (await position()) === geometry,
+    'Die Bestätigung liegt über den unveränderten Tasten'
+  )
   await cancel()
   await choose('pad-command', 'Ablehnen')
   await checkText('#sheet', 'Diesmal ablehnen', 'Ablehnen benötigt ebenfalls Bestätigung')
@@ -223,6 +255,8 @@ try {
     'Erledigte Rückfrage aktualisiert das Licht'
   )
   await slot(0).tap()
+  await checkText('.selected-chat', 'A1', 'Orca bestätigt die Auswahl von A1')
+  await visible('.stick:enabled')
   await click('pad-show')
   check((await input.inputValue()) === draft, 'Eigener Entwurf nach Rückkehr erhalten')
   await fold()
@@ -235,6 +269,7 @@ try {
     'Reduzierte Bewegung lässt die Markierung direkt einrasten'
   )
   await loc('.encoder').press('ArrowRight')
+  await checkText('#dial-label', 'Hoch', 'Höhere Stufe vor dem Layoutwechsel übernommen')
   await click('pad-layout')
   await click('save-layout')
   await fill('layoutName', 'Studio')
@@ -243,33 +278,48 @@ try {
   await checkText(
     '#dial-label',
     'Hoch',
-    'Das Speichern des Layouts bewahrt die vorgemerkte Denkstufe',
+    'Das Speichern des Layouts bewahrt die wirksame Denkstufe',
     2000
   )
   await click('pad-setup')
   await submit()
   await d.dlg.waitFor({ state: 'hidden' })
-  await checkText('#dial-label', 'Hoch', 'Die Belegung ändert die vorgemerkte Stufe nicht', 2000)
+  await checkText('#dial-label', 'Hoch', 'Die Belegung ändert die wirksame Stufe nicht', 2000)
   await click('pad-show')
   check((await input.inputValue()) === draft, 'Entwurf nach Änderung an Layout und Belegung erhalten')
   await click('chat-send')
   await checkText('#timeline', 'Gewählte Stufe · high', 'Explizit gesendet mit der gewählten Stufe')
   check((await input.inputValue()) === '', 'Nach Bestätigung ist der Entwurf leer')
-  await checkText('#dial-label', 'Denkstufe', 'Manuelle Wahl nach dem Senden aufgehoben')
+  await checkText('#dial-label', 'Hoch', 'Bestätigte Stufe nach dem Senden erhalten')
   await fold()
   await click('pad-bank')
-  await checkText('.selected-chat', 'B1', 'Ebene B')
+  await checkText('.bank-disk', 'B', 'Ebene B')
   await slot(2).tap()
+  await checkText('#toast', 'ist frei', 'Freie Taste meldet den Zustand')
+  check(
+    (await loc('.selected-chat').textContent()).includes('A1') && !(await d.dlg.isVisible()),
+    'Blättern und freie Tasten wechseln den Empfänger nicht'
+  )
+  await click('pad-assign')
+  await field('slot').selectOption('8')
   await fill('query', 'Wetterkarte')
   await submit()
   await checkText('.selected-chat', 'Wetterkarte', 'Sitzung gezielt auf B3 gelegt')
   await click('pad-bank')
-  await checkText('.selected-chat', 'C1', 'Ebene C')
+  await checkText('.bank-disk', 'C', 'Ebene C')
   await click('pad-bank')
   check(await slot(3).evaluate((b) => b.classList.contains('free')), 'A4 ist nach dem Verschieben frei')
   await click('pad-bank')
   await slot(2).tap()
+  check(
+    await eventually(() => loc('#host-result').evaluate((n) => n.textContent.startsWith('B3'))),
+    'Erneutes Antippen bestätigt dieselbe Taste'
+  )
   await choose('pad-command', 'Stopp')
+  check(
+    (await loc('.desk.focus').isVisible()) && (await loc('#dialog.command').isVisible()),
+    'Auch Stopp lässt die Tastatur stehen'
+  )
   await cancel()
   await choose('pad-command', 'Stopp')
   await submit()
@@ -305,6 +355,16 @@ try {
     for (const name of ['SpeechRecognition', 'webkitSpeechRecognition'])
       Object.defineProperty(window, name, { value: fake, configurable: true })
   })
+  await click('pad-mic')
+  await checkText('#toast', 'Kein lokales Diktat', 'Ersatz für lokales Diktat bleibt im Tastenfeld')
+  check(
+    (await loc('#pad-strip #chat-input').isVisible()) &&
+      !(await d.dlg.isVisible()) &&
+      (await position()) === geometry,
+    'Mikrofon-Fallback öffnet kein zweites Bedienfeld'
+  )
+  await fold()
+  await click('pad-show')
   await click('pad-mic')
   await checkText('#mic-state', 'Kein lokales Diktat', 'Kein automatischer Wechsel zu Online-Sprache')
   await fill('dictation', 'Zweiter Satz')
@@ -346,6 +406,7 @@ try {
     }
     Object.defineProperty(window, 'SpeechRecognition', { value: Local, configurable: true })
   })
+  await click('pad-show')
   await click('pad-mic')
   await visible('[data-do=install-mic]')
   check(await page.evaluate(() => !window.testVoice.installs), 'Kein ungefragter Sprachdownload')
@@ -359,15 +420,36 @@ try {
   await submit()
   await visible('#chat-input')
   check((await input.inputValue()).endsWith('Geprüfter Text'), 'Geprüftes Diktat nur im Entwurf')
-  await fold()
   await click('pad-mic')
   await click('switch-mic')
   await cancel()
+  await fold()
+  await click('pad-mic')
+  await visible('.space-key.listening')
+  check(
+    (await input.evaluate((n) => n.readOnly)) &&
+      (await loc('#pad-strip [data-do=chat-send]').isDisabled()) &&
+      !(await d.dlg.isVisible()),
+    'Diktat läuft direkt an der Taste und sperrt Senden'
+  )
+  await click('pad-mic')
+  check(
+    await eventually(
+      async () =>
+        !(await input.evaluate((n) => n.readOnly)) &&
+        (await input.inputValue()).endsWith('Geprüfter Text Lokaler Test')
+    ),
+    'Zweiter Druck beendet lokales Diktat im Entwurf'
+  )
+  await page.evaluate(() => (window.testVoice.aborted = false))
+  await click('pad-mic')
+  await visible('.space-key.listening')
+  await fold()
   const voice = await page.evaluate(() => window.testVoice)
   check(
-    voice.starts === 2 &&
+    voice.starts === 4 &&
       voice.installs === 1 &&
-      voice.ends === 1 &&
+      voice.ends === 2 &&
       voice.aborted &&
       voice.network === 0,
     'Diktat beim Abbruch freigegeben, kein Online-Erkenner'

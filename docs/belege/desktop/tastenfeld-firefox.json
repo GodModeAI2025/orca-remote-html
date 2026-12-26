@@ -6,7 +6,7 @@
     "width": 1376,
     "height": 896
   },
-  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
+  "sha256": "fcc6f36912e23726790e1b0a996e0119361ce01ef45670aa24f9f102732932f0",
   "checks": [
     {
       "title": "Alle Tasten sind sofort im Lesemodus sichtbar",
@@ -17,7 +17,7 @@
       "ok": true
     },
     {
-      "title": "Schneller zweiter Tipp öffnet den Chat ohne Doppeltipp-Zoom, Rad und Joystick bleiben ziehbar",
+      "title": "Ein zweiter Tipp vermeidet Doppeltipp-Zoom, Rad und Joystick bleiben ziehbar",
       "ok": true
     },
     {
@@ -61,6 +61,10 @@
       "ok": true
     },
     {
+      "title": "Nach der Drehung wieder im Lesemodus",
+      "ok": true
+    },
+    {
       "title": "Beim Drücken sinkt die Kappe sichtbar ein",
       "ok": true
     },
@@ -73,11 +77,19 @@
       "ok": true
     },
     {
+      "title": "Erneutes Antippen öffnet keinen Verlauf",
+      "ok": true
+    },
+    {
       "title": "Tastatur wählt A1",
       "ok": true
     },
     {
-      "title": "Vorlagen öffnen",
+      "title": "Vorlagen direkt am Tastenfeld",
+      "ok": true
+    },
+    {
+      "title": "Der Entwurf verschiebt keine Taste",
       "ok": true
     },
     {
@@ -89,7 +101,7 @@
       "ok": true
     },
     {
-      "title": "Joystick rechts fügt im Lesemodus nur einen Entwurf ein",
+      "title": "Joystick rechts ersetzt ausschließlich die unberührte Vorlage im Lesemodus",
       "ok": true
     },
     {
@@ -113,11 +125,19 @@
       "ok": true
     },
     {
+      "title": "Die Bestätigung liegt über den unveränderten Tasten",
+      "ok": true
+    },
+    {
       "title": "Ablehnen benötigt ebenfalls Bestätigung",
       "ok": true
     },
     {
       "title": "Erledigte Rückfrage aktualisiert das Licht",
+      "ok": true
+    },
+    {
+      "title": "Orca bestätigt die Auswahl von A1",
       "ok": true
     },
     {
@@ -137,11 +157,15 @@
       "ok": true
     },
     {
-      "title": "Das Speichern des Layouts bewahrt die vorgemerkte Denkstufe",
+      "title": "Höhere Stufe vor dem Layoutwechsel übernommen",
       "ok": true
     },
     {
-      "title": "Die Belegung ändert die vorgemerkte Stufe nicht",
+      "title": "Das Speichern des Layouts bewahrt die wirksame Denkstufe",
+      "ok": true
+    },
+    {
+      "title": "Die Belegung ändert die wirksame Stufe nicht",
       "ok": true
     },
     {
@@ -157,11 +181,19 @@
       "ok": true
     },
     {
-      "title": "Manuelle Wahl nach dem Senden aufgehoben",
+      "title": "Bestätigte Stufe nach dem Senden erhalten",
       "ok": true
     },
     {
       "title": "Ebene B",
+      "ok": true
+    },
+    {
+      "title": "Freie Taste meldet den Zustand",
+      "ok": true
+    },
+    {
+      "title": "Blättern und freie Tasten wechseln den Empfänger nicht",
       "ok": true
     },
     {
@@ -174,6 +206,14 @@
     },
     {
       "title": "A4 ist nach dem Verschieben frei",
+      "ok": true
+    },
+    {
+      "title": "Erneutes Antippen bestätigt dieselbe Taste",
+      "ok": true
+    },
+    {
+      "title": "Auch Stopp lässt die Tastatur stehen",
       "ok": true
     },
     {
@@ -197,6 +237,14 @@
       "ok": true
     },
     {
+      "title": "Ersatz für lokales Diktat bleibt im Tastenfeld",
+      "ok": true
+    },
+    {
+      "title": "Mikrofon-Fallback öffnet kein zweites Bedienfeld",
+      "ok": true
+    },
+    {
       "title": "Kein automatischer Wechsel zu Online-Sprache",
       "ok": true
     },
@@ -214,6 +262,14 @@
     },
     {
       "title": "Geprüftes Diktat nur im Entwurf",
+      "ok": true
+    },
+    {
+      "title": "Diktat läuft direkt an der Taste und sperrt Senden",
+      "ok": true
+    },
+    {
+      "title": "Zweiter Druck beendet lokales Diktat im Entwurf",
       "ok": true
     },
     {
@@ -238,6 +294,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-26T08:36:14.693Z",
-  "finished": "2026-12-26T08:36:30.988Z"
+  "started": "2026-12-26T10:04:25.208Z",
+  "finished": "2026-12-26T10:04:45.014Z"
 }

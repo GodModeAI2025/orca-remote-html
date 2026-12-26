@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
+  "sha256": "fcc6f36912e23726790e1b0a996e0119361ce01ef45670aa24f9f102732932f0",
   "checks": [
     {
       "title": "Keine Bearbeitung ohne Bestätigung",
@@ -113,11 +113,27 @@
       "ok": true
     },
     {
-      "title": "Nächste Nachricht mit ausgewählter Stufe",
+      "title": "Orca meldet die Denkstufe vor einer weiteren Nachricht zurück",
       "ok": true
     },
     {
-      "title": "Vorgemerkte Stufe bleibt beim Layoutwechsel am selben Chat",
+      "title": "Drehen setzt die Stufe direkt in Orca",
+      "ok": true
+    },
+    {
+      "title": "Drehen behält das Tastenfeld",
+      "ok": true
+    },
+    {
+      "title": "Das Rad stellt die Stufe wieder her",
+      "ok": true
+    },
+    {
+      "title": "Drehen schickt keine Nachricht",
+      "ok": true
+    },
+    {
+      "title": "Bestätigte Stufe bleibt beim Layoutwechsel am selben Chat",
       "ok": true
     },
     {
@@ -137,7 +153,7 @@
       "ok": true
     },
     {
-      "title": "Auswahl nach Annahme zurückgesetzt",
+      "title": "Wirksame Stufe bleibt sichtbar",
       "ok": true
     },
     {
@@ -197,6 +213,38 @@
       "ok": true
     },
     {
+      "title": "Neuer Chat auf der nächsten freien Taste",
+      "ok": true
+    },
+    {
+      "title": "Neuer Chat ohne Auftrag und ohne Ansichtswechsel",
+      "ok": true
+    },
+    {
+      "title": "Vorlage wartet auf bewusste Übergabe",
+      "ok": true
+    },
+    {
+      "title": "Vorlage genau einmal im neuen Chat empfangen",
+      "ok": true
+    },
+    {
+      "title": "Ursprünglicher Chat über Taste wieder aktiv",
+      "ok": true
+    },
+    {
+      "title": "Erneutes Antippen bleibt auf den Tasten",
+      "ok": true
+    },
+    {
+      "title": "Alter Verlauf unverändert",
+      "ok": true
+    },
+    {
+      "title": "Nachricht ging ausschließlich an den neuen Chat",
+      "ok": true
+    },
+    {
       "title": "Keine unerwarteten Konsolenfehler",
       "ok": true
     },
@@ -206,6 +254,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-26T08:40:07.270Z",
-  "finished": "2026-12-26T08:41:10.139Z"
+  "started": "2026-12-26T10:07:43.664Z",
+  "finished": "2026-12-26T10:08:50.739Z"
 }

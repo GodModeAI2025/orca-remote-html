@@ -311,13 +311,14 @@ export function sheet({
   opened,
   onCancel,
   wide = false,
+  command = false,
   tools = '',
   intro = '',
   noClose = false
 }) {
   dismiss()
   const ticket = ++sheetId
-  modal.className = wide ? 'big' : ''
+  modal.className = wide ? 'big' : command ? 'command' : ''
   $('header', form).innerHTML =
     `<div>${intro ? `<div class="eyebrow">${e(intro)}</div>` : ''}<h2 id="dialog-title">${e(title)}</h2></div>${ib('cancel', 'Schließen', 'X')}`
   $('#sheet').innerHTML = body

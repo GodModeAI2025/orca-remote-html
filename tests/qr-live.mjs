@@ -1,5 +1,5 @@
 // Real, short-lived Orca offers. System networking, credentials and devices stay untouched.
-import { station, safeError } from './sandbox.mjs'
+import { station, safeError, expectedVersion } from './sandbox.mjs'
 import { attach, makeProof, launch, url, viewport, kit } from './driver.mjs'
 import { loopback } from './loopback.mjs'
 import { mobileCode, picture, noSecret } from './qr-support.mjs'
@@ -41,8 +41,8 @@ try {
       'Genau ein bestätigtes Ziel · ' + label
     )
     await checkText(
-      'main',
-      process.env.ORH_VERSION || '1.4.322',
+      'main.overview .eyebrow',
+      'Orca ' + version,
       'Status der wirklichen Orca-Laufzeit · ' + label
     )
     check(!(await unlocked()), 'Start im Lesemodus · ' + label)
@@ -69,6 +69,7 @@ try {
     traffic = []
   }
   host = await station()
+  const version = expectedVersion(host)
   await page.goto(url)
   await open()
   await fill('link', host.link)

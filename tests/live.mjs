@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises'
-import { station, safeError } from './sandbox.mjs'
+import { station, safeError, expectedVersion } from './sandbox.mjs'
 import { attach, makeProof, launch, url, viewport, kit } from './driver.mjs'
 
 let host, browser, proof, driver
@@ -42,10 +42,11 @@ try {
   host = await station()
   await page.goto(url)
   await pair(host.link)
+  const version = expectedVersion(host)
   await checkText(
-    'main',
-    process.env.ORH_VERSION || '1.4.322',
-    'Gekoppelter Orca-Server meldet ' + (process.env.ORH_VERSION || '1.4.322')
+    'main.overview .eyebrow',
+    'Orca ' + version,
+    'Gekoppelter Orca-Server meldet ' + version
   )
   check(!(await unlocked()), 'Steuerung standardmäßig gesperrt')
   const credentials = await page.evaluate(async () => {
