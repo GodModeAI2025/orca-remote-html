@@ -3,10 +3,10 @@
   "engine": "webkit",
   "version": "27.2",
   "viewport": {
-    "width": 1376,
-    "height": 896
+    "width": 390,
+    "height": 844
   },
-  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
+  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
   "checks": [
     {
       "title": "Name der Ebenentaste und 25 Beschriftungen · 320 · Tasten",
@@ -74,7 +74,7 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T22:56:16.406Z",
+  "started": "2026-12-26T08:34:23.683Z",
   "samples": [
     {
       "width": 320,
@@ -175,7 +175,7 @@
         {
           "text": "Vorlagen",
           "pixels": 284,
-          "ratio": 12.78
+          "ratio": 12.81
         },
         {
           "text": "Erlauben",
@@ -190,7 +190,7 @@
         {
           "text": "Neuer Chat",
           "pixels": 350,
-          "ratio": 12.78
+          "ratio": 12.55
         },
         {
           "text": "A",
@@ -200,7 +200,7 @@
         {
           "text": "Diktat",
           "pixels": 207,
-          "ratio": 12.77
+          "ratio": 12.78
         },
         {
           "text": "Stopp",
@@ -308,17 +308,17 @@
         {
           "text": "Vorlagen",
           "pixels": 162,
-          "ratio": 12.78
+          "ratio": 12.55
         },
         {
           "text": "Erlauben",
           "pixels": 168,
-          "ratio": 12.8
+          "ratio": 12.55
         },
         {
           "text": "Ablehnen",
           "pixels": 172,
-          "ratio": 12.78
+          "ratio": 12.55
         },
         {
           "text": "Neuer Chat",
@@ -327,18 +327,18 @@
         },
         {
           "text": "A",
-          "pixels": 26,
-          "ratio": 14.87
+          "pixels": 54,
+          "ratio": 14.83
         },
         {
           "text": "Diktat",
           "pixels": 111,
-          "ratio": 12.78
+          "ratio": 12.89
         },
         {
           "text": "Stopp",
           "pixels": 116,
-          "ratio": 12.84
+          "ratio": 12.9
         }
       ]
     },
@@ -441,12 +441,12 @@
         {
           "text": "Vorlagen",
           "pixels": 435,
-          "ratio": 12.78
+          "ratio": 12.83
         },
         {
           "text": "Erlauben",
           "pixels": 437,
-          "ratio": 12.78
+          "ratio": 12.81
         },
         {
           "text": "Ablehnen",
@@ -456,7 +456,7 @@
         {
           "text": "Neuer Chat",
           "pixels": 522,
-          "ratio": 12.81
+          "ratio": 12.58
         },
         {
           "text": "A",
@@ -466,7 +466,7 @@
         {
           "text": "Diktat",
           "pixels": 304,
-          "ratio": 12.78
+          "ratio": 12.81
         },
         {
           "text": "Stopp",
@@ -574,37 +574,37 @@
         {
           "text": "Vorlagen",
           "pixels": 160,
-          "ratio": 12.9
+          "ratio": 12.92
         },
         {
           "text": "Erlauben",
           "pixels": 166,
-          "ratio": 12.92
+          "ratio": 12.81
         },
         {
           "text": "Ablehnen",
           "pixels": 169,
-          "ratio": 12.9
+          "ratio": 12.81
         },
         {
           "text": "Neuer Chat",
           "pixels": 190,
-          "ratio": 12.83
+          "ratio": 12.7
         },
         {
           "text": "A",
-          "pixels": 37,
-          "ratio": 15.02
+          "pixels": 54,
+          "ratio": 14.87
         },
         {
           "text": "Diktat",
           "pixels": 111,
-          "ratio": 12.77
+          "ratio": 12.81
         },
         {
           "text": "Stopp",
           "pixels": 121,
-          "ratio": 12.81
+          "ratio": 12.89
         }
       ]
     },
@@ -707,12 +707,12 @@
         {
           "text": "Vorlagen",
           "pixels": 351,
-          "ratio": 12.78
+          "ratio": 12.89
         },
         {
           "text": "Erlauben",
           "pixels": 369,
-          "ratio": 12.82
+          "ratio": 12.89
         },
         {
           "text": "Ablehnen",
@@ -722,7 +722,7 @@
         {
           "text": "Neuer Chat",
           "pixels": 431,
-          "ratio": 12.81
+          "ratio": 12.64
         },
         {
           "text": "A",
@@ -732,12 +732,12 @@
         {
           "text": "Diktat",
           "pixels": 439,
-          "ratio": 12.69
+          "ratio": 12.78
         },
         {
           "text": "Stopp",
           "pixels": 249,
-          "ratio": 12.81
+          "ratio": 12.89
         }
       ]
     },
@@ -840,32 +840,32 @@
         {
           "text": "Vorlagen",
           "pixels": 166,
-          "ratio": 12.77
+          "ratio": 12.67
         },
         {
           "text": "Erlauben",
           "pixels": 162,
-          "ratio": 12.78
+          "ratio": 12.47
         },
         {
           "text": "Ablehnen",
           "pixels": 171,
-          "ratio": 12.78
+          "ratio": 12.47
         },
         {
           "text": "Neuer Chat",
           "pixels": 193,
-          "ratio": 12.67
+          "ratio": 12.77
         },
         {
           "text": "A",
-          "pixels": 25,
-          "ratio": 15.06
+          "pixels": 56,
+          "ratio": 14.48
         },
         {
           "text": "Diktat",
           "pixels": 117,
-          "ratio": 12.78
+          "ratio": 12.89
         },
         {
           "text": "Stopp",
@@ -973,22 +973,22 @@
         {
           "text": "Vorlagen",
           "pixels": 755,
-          "ratio": 12.81
+          "ratio": 12.83
         },
         {
           "text": "Erlauben",
           "pixels": 777,
-          "ratio": 12.89
+          "ratio": 12.9
         },
         {
           "text": "Ablehnen",
           "pixels": 813,
-          "ratio": 12.81
+          "ratio": 12.9
         },
         {
           "text": "Neuer Chat",
           "pixels": 912,
-          "ratio": 12.83
+          "ratio": 12.9
         },
         {
           "text": "A",
@@ -998,12 +998,12 @@
         {
           "text": "Diktat",
           "pixels": 552,
-          "ratio": 12.67
+          "ratio": 12.78
         },
         {
           "text": "Stopp",
           "pixels": 561,
-          "ratio": 12.83
+          "ratio": 12.9
         }
       ]
     },
@@ -1111,21 +1111,21 @@
         {
           "text": "Erlauben",
           "pixels": 254,
-          "ratio": 12.9
+          "ratio": 12.92
         },
         {
           "text": "Ablehnen",
           "pixels": 271,
-          "ratio": 12.81
+          "ratio": 12.89
         },
         {
           "text": "Neuer Chat",
           "pixels": 291,
-          "ratio": 12.81
+          "ratio": 12.54
         },
         {
           "text": "A",
-          "pixels": 63,
+          "pixels": 66,
           "ratio": 15.02
         },
         {
@@ -1136,10 +1136,10 @@
         {
           "text": "Stopp",
           "pixels": 170,
-          "ratio": 12.9
+          "ratio": 12.92
         }
       ]
     }
   ],
-  "finished": "2026-12-25T22:56:20.455Z"
+  "finished": "2026-12-26T08:34:28.136Z"
 }

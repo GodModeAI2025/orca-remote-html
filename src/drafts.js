@@ -1,6 +1,6 @@
 // Deliberately in memory, separate for each pairing. No unsent content in browser storage.
 import { need, clean } from './support.js'
-import { sheet, select, opt, area, hint } from './ui.js'
+import { sheet, select, opt, area, hint, download } from './ui.js'
 
 export class Drafts extends Map {
   #labels = new Map()
@@ -54,17 +54,10 @@ export class Drafts extends Map {
           'Der Entwurf ist nicht mehr aktuell. Öffne die Liste erneut.'
         )
         // Use the original text, not the textarea value (which normalizes CRLF).
-        const a = document.createElement('a')
-        a.download = 'Orca-Entwurf-' + String(Number(draft) + 1).padStart(2, '0') + '.txt'
-        const url = URL.createObjectURL(new Blob([entry.text], { type: 'text/plain;charset=utf-8' }))
-        a.href = url
-        try {
-          document.body.appendChild(a)
-          a.click()
-        } finally {
-          a.remove()
-          setTimeout(() => URL.revokeObjectURL(url), 20000)
-        }
+        download(
+          'Orca-Entwurf-' + String(Number(draft) + 1).padStart(2, '0') + '.txt',
+          new Blob([entry.text], { type: 'text/plain;charset=utf-8' })
+        )
         return true
       }
     })

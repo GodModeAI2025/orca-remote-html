@@ -47,6 +47,17 @@ import {
   TriangleAlert,
   Activity,
   GitBranch,
+  GitPullRequest,
+  Brain,
+  Sparkles,
+  Star,
+  Palette,
+  Bell,
+  Scaling,
+  Move,
+  RotateCcw,
+  Check,
+  LayoutGrid,
   GitFork,
   BookOpen,
   Eye,
@@ -125,6 +136,17 @@ const icons = {
   TriangleAlert,
   Activity,
   GitBranch,
+  GitPullRequest,
+  Brain,
+  Sparkles,
+  Star,
+  Palette,
+  Bell,
+  Scaling,
+  Move,
+  RotateCcw,
+  Check,
+  LayoutGrid,
   GitFork,
   BookOpen,
   Eye,
@@ -343,6 +365,19 @@ form.addEventListener('submit', async (event) => {
     if (work === pending) button.disabled = false
   }
 })
+export function download(name, blob) {
+  const a = document.createElement('a')
+  const url = URL.createObjectURL(blob)
+  a.download = name
+  a.href = url
+  try {
+    document.body.appendChild(a)
+    a.click()
+  } finally {
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 20000)
+  }
+}
 export async function copyText(value) {
   try {
     await navigator.clipboard.writeText(value)

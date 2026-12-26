@@ -36,7 +36,7 @@ const fold = async () => {
   await click('pad-fold')
   await visible('.desk.focus')
 }
-const drag = async (selector, x, y) => {
+const drag = async (selector, x, y, held) => {
   const target = loc(selector)
   const r = await target.boundingBox()
   const a = r.x + r.width / 2,
@@ -44,6 +44,7 @@ const drag = async (selector, x, y) => {
   await page.mouse.move(a, b)
   await page.mouse.down()
   await page.mouse.move(a + x, b + y, { steps: 5 })
+  if (held) await held(target)
   await page.mouse.up()
 }
 let outside = 0
@@ -111,16 +112,86 @@ try {
       'Vollbild verlassen'
     )
   }
+  await checkText('#dial-label', 'Mittel', 'Ausgangsstellung des Drehrads')
+  const wheel = loc('.knob i')
+  const pose = (el) => el.evaluate((n) => getComputedStyle(n).transform)
+  const initial = await pose(wheel)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const dial = await loc('.encoder').boundingBox()
+  const cx = dial.x + dial.width / 2,
+    cy = dial.y + dial.height / 2
+  const r = Math.min(dial.width, dial.height) * 0.39
+  await loc('.encoder').evaluate((n) => {
+    n.addEventListener('pointerdown', (ev) => (n.pointer = ev.pointerId), { once: true })
+  })
+  await page.mouse.move(cx, cy)
+  await page.mouse.down()
+  await page.mouse.move(cx, cy - 25)
+  await loc('.encoder').evaluate((n) => n.releasePointerCapture(n.pointer))
+  await page.mouse.move(cx, cy - 23)
+  await page.mouse.up()
+  check(
+    (await eventually(async () => (await pose(wheel)) === initial)) &&
+      (await loc('#dial-label').textContent()).includes('Mittel') &&
+      !(await d.dlg.isVisible()),
+    'Abgebrochene Drehung geht zurück, ohne Klick oder Stufenwechsel'
+  )
+  await page.mouse.move(cx + r, cy)
+  await page.mouse.down()
+  for (let i = 1; i <= 5; i++)
+    await page.mouse.move(cx + r * Math.cos((i * Math.PI) / 10), cy + r * Math.sin((i * Math.PI) / 10))
+  check(
+    (await pose(wheel)) !== initial && (await loc('#dial-label').textContent()).includes('Mittel'),
+    'Die Markierung folgt dem Finger am Rand, die Stufe bleibt bis zum Loslassen bestehen'
+  )
+  await page.mouse.up()
+  await checkText('#dial-label', 'Hoch', 'Rechts am Rad nach unten gedreht bedeutet im Uhrzeigersinn')
+  await loc('.encoder').press('ArrowDown')
+  await checkText('#dial-label', 'Mittel', 'Eine einzige Drehung, kein zusätzlicher Klick')
+  await slot(4).hover()
+  const face = slot(4).locator('.capface')
+  const base = await face.boundingBox()
+  await page.mouse.down()
+  check(
+    await eventually(async () => (await face.boundingBox()).y > base.y + 1, 1500),
+    'Beim Drücken sinkt die Kappe sichtbar ein'
+  )
+  await page.mouse.up()
+  await checkText('.selected-chat', 'Texte kürzen', 'Druck wählt A5')
+  check(
+    await eventually(async () => Math.abs((await face.boundingBox()).y - base.y) < 0.2, 1500),
+    'Die Kappe kehrt nach dem Chatwechsel zurück'
+  )
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await slot(4).tap()
-  await checkText('.selected-chat', 'Texte kürzen', 'Finger wählt A5')
+  await visible('main #chat-input')
+  await fold()
   await slot(4).focus()
   await page.keyboard.press('1')
   await checkText('.selected-chat', 'Vorschau prüfen', 'Tastatur wählt A1')
   await click('pad-command')
   await checkText('#sheet', 'Fehlersuche', 'Vorlagen öffnen')
   await cancel()
-  await drag('.stick', 36, 2)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await drag('.stick', 36, 2, async (target) => {
+    check(
+      await target.locator('.cap-stick').evaluate((n) => {
+        const m = new DOMMatrixReadOnly(getComputedStyle(n).transform)
+        return m.m41 > 3 && !m.is2D
+      }),
+      'Joystick bewegt und neigt sich nach rechts'
+    )
+  })
   await visible('#chat-input')
+  check(
+    await eventually(() =>
+      loc('.cap-stick').evaluate(
+        (n) => Math.abs(new DOMMatrixReadOnly(getComputedStyle(n).transform).m41) < 0.1
+      )
+    ),
+    'Joystick federt in die Mitte zurück'
+  )
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   check(
     (await input.inputValue()).includes('lokalen Tests') && !(await unlocked()),
     'Joystick rechts fügt im Lesemodus nur einen Entwurf ein'
@@ -159,8 +230,28 @@ try {
   await checkText('#dial-label', 'Hoch', 'Drehrad per Ziehen eine Stufe weiter')
   await loc('.encoder').press('ArrowDown')
   await checkText('#dial-label', 'Mittel', 'Drehrad per Tastatur zurück')
+  check(
+    await wheel.evaluate((n) => !n.getAnimations().length),
+    'Reduzierte Bewegung lässt die Markierung direkt einrasten'
+  )
   await loc('.encoder').press('ArrowRight')
+  await click('pad-layout')
+  await click('save-layout')
+  await fill('layoutName', 'Studio')
+  await click('apply-panel')
+  await d.dlg.waitFor({ state: 'hidden' })
+  await checkText(
+    '#dial-label',
+    'Hoch',
+    'Das Speichern des Layouts bewahrt die vorgemerkte Denkstufe',
+    2000
+  )
+  await click('pad-setup')
+  await submit()
+  await d.dlg.waitFor({ state: 'hidden' })
+  await checkText('#dial-label', 'Hoch', 'Die Belegung ändert die vorgemerkte Stufe nicht', 2000)
   await click('pad-show')
+  check((await input.inputValue()) === draft, 'Entwurf nach Änderung an Layout und Belegung erhalten')
   await click('chat-send')
   await checkText('#timeline', 'Gewählte Stufe · high', 'Explizit gesendet mit der gewählten Stufe')
   check((await input.inputValue()) === '', 'Nach Bestätigung ist der Entwurf leer')

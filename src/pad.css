@@ -515,8 +515,8 @@
   position: absolute;
   inset: 4%;
   border-radius: 50%;
-  transform: rotate(var(--angle, 45deg));
-  transition: transform 0.2s;
+  transform: rotate(calc(var(--angle, 45deg) + var(--turn, 0deg)));
+  transition: transform 240ms cubic-bezier(0.24, 1.24, 0.39, 1);
   background: linear-gradient(
     90deg,
     transparent 37%,
@@ -566,8 +566,13 @@
     inset 0 0.24cqmin 0.48cqmin #fff4,
     0.2cqmin 1.35cqmin 0.5cqmin #121519ed,
     0.64cqmin 2cqmin 1.9cqmin #14161977;
-  transform: translate(var(--x, 0), calc(var(--y, 0px) - 1cqmin));
-  transition: transform 0.08s;
+  transform: translate(calc(var(--x, 0) * 14%), calc(var(--y, 0) * 14% - 1cqmin)) perspective(480px)
+    rotateX(calc(var(--y, 0) * -15deg)) rotateY(calc(var(--x, 0) * 15deg));
+  transition: transform 245ms cubic-bezier(0.24, 1.45, 0.4, 1);
+}
+.tracking .cap-stick,
+.tracking .knob i {
+  transition: none;
 }
 .cap-stick i::before,
 .cap-stick i::after {
@@ -636,10 +641,22 @@
 .key-grid button:disabled {
   opacity: 0.67;
 }
-.key-grid button.keycap:active:not(:disabled),
+.keyboard button.keycap:active:not(:disabled),
 .try-demo:active .space-key {
-  transform: translateY(1cqmin);
   box-shadow: 0 0.22cqmin 0.5cqmin #0005;
+}
+.keyboard .key-grid button:enabled:active :is(.capface, .bank-disk, .knob, .cap-stick) {
+  filter: brightness(0.94);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .keyboard .key-grid button:enabled:active:not(.tracking) :is(.capface, .bank-disk, .knob, .cap-stick),
+  .try-demo:active .space-key .capface {
+    translate: 0 clamp(2px, 4cqmin, 7px);
+    scale: 0.966;
+    transition:
+      translate 55ms ease-out,
+      scale 55ms ease-out;
+  }
 }
 .key-grid * {
   touch-action: inherit;
@@ -1443,42 +1460,42 @@
 .focus .key-grid {
   gap: clamp(5px, 1.95cqmin, 24px);
 }
-.focus .key-grid > :is(.encoder, .stick, .bank-key) {
+.key-grid > button:is(.encoder, .stick, .bank-key) {
   container-type: size;
   background: none;
   outline: none;
   border-radius: 3cqmin;
 }
-.focus .encoder::before,
-.focus .stick::before {
+:is(.desk, .layout-editor) .encoder::before,
+:is(.desk, .layout-editor) .stick::before {
   content: '';
   position: absolute;
   inset: calc(50% - 49cqmin);
   border-radius: 50%;
   background: repeating-conic-gradient(#4e5357 0 1deg, transparent 1.5deg 15deg);
 }
-.focus .stick::before {
+:is(.desk, .layout-editor) .stick::before {
   border-radius: 20%;
   background: transparent;
   border: 1px dashed #626a74;
 }
-.focus .knob {
+:is(.desk, .layout-editor) .knob {
   inset: calc(50% - 44cqmin);
   box-shadow:
     0 3cqmin 0.7cqmin #9a9fa6,
     0 5cqmin 2cqmin #74797d,
     3cqmin 7cqmin 6cqmin #181e2759;
 }
-.focus .stick-seat {
+:is(.desk, .layout-editor) .stick-seat {
   inset: calc(50% - 44cqmin);
 }
-.focus .cap-stick {
+:is(.desk, .layout-editor) .cap-stick {
   box-shadow:
     inset 0 1cqmin 2cqmin #fff5,
     1cqmin 6cqmin 3cqmin #121519ed,
     3cqmin 9cqmin 6cqmin #17171b77;
 }
-.focus .bank-disk {
+:is(.desk, .layout-editor) .bank-disk {
   height: 59cqmin;
   width: 59cqmin;
   font-size: clamp(15px, 21cqmin, 40px);
@@ -1488,19 +1505,19 @@
     0 0 0 5cqmin #91969d,
     0 2.5cqmin 2cqmin 5cqmin #fff8;
 }
-.focus .lamps {
+:is(.desk, .layout-editor) .lamps {
   gap: 5cqmin;
   margin-right: 7cqmin;
 }
-.focus .lamps i {
+:is(.desk, .layout-editor) .lamps i {
   width: 7cqmin;
   height: 6cqmin;
   border-radius: 1cqmin;
 }
-.focus .keycap {
+:is(.focus, .placed) .keycap {
   container-type: size;
 }
-.focus .keycap .capface {
+:is(.focus, .placed) .keycap .capface {
   font-size: clamp(10px, min(15cqw, 17cqh), 22px);
   gap: 5cqmin;
   border-radius: 15cqmin;
@@ -1509,32 +1526,32 @@
   min-height: 0;
   line-height: 1.08;
 }
-.focus .keycap .glyph {
+:is(.focus, .placed) .keycap .glyph {
   width: 33cqmin;
   height: 33cqmin;
   max-width: 68px;
   max-height: 68px;
 }
-.focus .slot .capface .core {
+:is(.focus, .placed) .slot .capface .core {
   width: 26cqmin;
   height: 26cqmin;
   font-size: clamp(11px, 17cqmin, 46px);
   margin: -8cqmin 0 0;
 }
-.focus .slot.working .capface .core {
+:is(.focus, .placed) .slot.working .capface .core {
   font-size: clamp(8px, 11cqmin, 23px);
 }
-.focus .slot .capface .keyno {
+:is(.focus, .placed) .slot .capface .keyno {
   font-size: clamp(9px, 12cqmin, 21px);
   top: 11%;
   left: 12%;
 }
-.focus .slot .capface .keyname {
+:is(.focus, .placed) .slot .capface .keyname {
   font-size: clamp(10px, min(15cqw, 16cqh), 22px);
   max-width: 86%;
   bottom: 14%;
 }
-.focus .slot[aria-pressed='true'] .capface {
+:is(.focus, .placed) .slot[aria-pressed='true'] .capface {
   outline: clamp(2px, 2cqmin, 5px) solid #242b35;
   outline-offset: -2cqmin;
 }

@@ -4,7 +4,14 @@ Erweitere die vorhandene Browser-Fernbedienung um eine eigene Tastenansicht für
 
 Mit einem Blick möchte ich sehen, welcher Chat arbeitet, eine Eingabe braucht oder fertig ist. Ich möchte Chats auswählen, mit Vorlagen und Diktat arbeiten, die angebotene Denkstufe wählen und Entscheidungen über den richtigen Auftrag treffen. Die private Verbindung zum eigenen Rechner, die bestehenden Projekt-, Datei-, Terminal- und Botfunktionen und die unabhängige Offline-Demo sollen erhalten bleiben.
 
+Ich möchte alle Tasten samt Drehrad, Joystick und Ebenenschalter mit Finger oder Maus frei verschieben und skalieren. Meine Layouts möchte ich benennen, wechseln und nach einem Browserneustart wiederfinden. Schau dir die [Wechselkappen des Originals](https://openai.com/supply/co-lab/work-louder/) an. Entwickle eine eigene Auswahl an Kappen mit vertiefter Oberfläche, klaren Symbolen und gut lesbaren Beschriftungen. Beim Verschieben, Drehen, Drücken und Loslassen soll sich das jeweils bediente Teil sichtbar mitbewegen.
+
 ## Erkenntnisse aus der Umsetzung
+
+- Miss die nutzbare Fläche des Tastenfelds und speichere relative Maße für Hoch- und Querformat. Halte die Mitte einer 44 × 44 Pixel kleinen Taste zum Verschieben frei. Markiere Überlappungen und schütze die letzte gültige Fassung.
+- Trenne die Vorschau von der Fernsteuerung. Tausche Kappen unabhängig vom Befehl. Lass die Zustandsfarbe, das Statuszeichen und die Bestätigung einer Freigabe erkennbar. Prüfe auch weiße Schrift auf der dunkelsten Kappe.
+- Bewege die Oberfläche der Taste, während die Trefferfläche an ihrem Platz bleibt. Folge am Rand des Rads dem Bogen über die Winkelgrenze, in der Mitte dem Wisch. Löse eine Aktion erst beim Loslassen aus. Prüfe Abbruch, Doppeltipp, Tastatur und reduzierte Bewegung.
+- Speichere nur den Layoutnamen, Positionen, Größen, erlaubte Befehle und Kappen. Prüfe das Wiederöffnen nach einem echten Browserneustart, parallele Änderungen, blockierten Speicher und eine Sicherungsdatei auf einem anderen Gerät. Chatverbindungen, persönliche Vorlagen und Entwürfe gehören in keine Layoutdatei.
 
 - Nutze für das Tastenfeld die tatsächlich sichtbare Fläche nach Browserleisten und sicheren Rändern. Ein starres Quadrat verschenkt im Querformat Platz. Die Tasten sind in zwei bis fünf Reihen angeordnet. Rad und Joystick bleiben dabei rund.
 - Prüfe zwei schnelle Fingertipps auf dieselbe Chattaste in Safari. Kontrolliere den sichtbaren Maßstab und den Weg zurück. Der Doppeltipp soll den Chat öffnen, der Zwei-Finger-Zoom bleibt möglich.

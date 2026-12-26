@@ -21,6 +21,7 @@ const matrix = {
   state: { schmal: 'speicher' },
   keyboard: { desktop: 'tasten', mobil: 'tasten' },
   deck: { desktop: 'tastenfeld', mobil: 'tastenfeld' },
+  arrange: { desktop: 'layouts', mobil: 'layouts' },
   layout: { breiten: 'layout' },
   qr: { desktop: 'qr', schmal: 'qr' },
   'qr-live': { mobil: 'qr-live' },
@@ -92,6 +93,13 @@ for (const [i, r] of summary.reports.entries()) {
     for (const s of d.symbols) {
       assert.ok(s.ratio >= 4.5 && s.opaque && s.name.startsWith(s.text))
       total.symbols++
+    }
+  }
+  if (r.suite === 'arrange') {
+    assert.equal(new Set(d.audits.map((a) => a.name)).size, 4)
+    for (const a of d.audits) {
+      assert.deepEqual(a.violations, [])
+      total.axe++
     }
   }
   if (r.suite === 'layout') {

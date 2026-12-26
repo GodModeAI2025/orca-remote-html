@@ -40,7 +40,7 @@
       900
     ]
   ],
-  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
+  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
   "checks": [
     {
       "title": "Start · 320 × 640 · Schrift 100 %",
@@ -225,292 +225,292 @@
     {
       "title": "Tasten · 320 × 640 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 320 × 640 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 390 × 844 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 390 × 844 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 568 × 320 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 568 × 320 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 768 × 980 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 768 × 980 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 820 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 820 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 860 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 860 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 861 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 861 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1024 × 768 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1024 × 768 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1440 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1440 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 320 × 568 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 320 × 568 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 375 × 667 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 375 × 667 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 430 × 932 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 430 × 932 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 568 × 240 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 568 × 240 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 844 × 390 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 844 × 390 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 932 × 430 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 932 × 430 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1024 × 1366 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1024 × 1366 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1280 × 720 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1280 × 720 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1920 × 1080 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 1920 × 1080 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 2560 × 1080 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 2560 × 1080 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 3840 × 2160 · Schrift 100 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten · 3840 × 2160 · Schrift 135 %",
       "ok": true,
-      "controls": 24
+      "controls": 25
     },
     {
       "title": "Tasten und Chat · 320 × 640 · Schrift 100 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 320 × 640 · Schrift 135 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 390 × 844 · Schrift 100 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 390 × 844 · Schrift 135 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 568 × 320 · Schrift 100 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 568 × 320 · Schrift 135 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 768 × 980 · Schrift 100 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 768 × 980 · Schrift 135 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 820 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 820 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 860 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 860 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 41
+      "controls": 42
     },
     {
       "title": "Tasten und Chat · 861 × 850 · Schrift 100 %",
       "ok": true,
-      "controls": 52
+      "controls": 53
     },
     {
       "title": "Tasten und Chat · 861 × 850 · Schrift 135 %",
       "ok": true,
-      "controls": 52
+      "controls": 53
     },
     {
       "title": "Tasten und Chat · 1024 × 768 · Schrift 100 %",
       "ok": true,
-      "controls": 52
+      "controls": 53
     },
     {
       "title": "Tasten und Chat · 1024 × 768 · Schrift 135 %",
       "ok": true,
-      "controls": 52
+      "controls": 53
     },
     {
       "title": "Tasten und Chat · 1440 × 900 · Schrift 100 %",
       "ok": true,
-      "controls": 52
+      "controls": 53
     },
     {
       "title": "Tasten und Chat · 1440 × 900 · Schrift 135 %",
       "ok": true,
-      "controls": 52
+      "controls": 53
     },
     {
       "title": "Rechner · 320 × 640 · Schrift 100 %",
@@ -1066,8 +1066,8 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T22:57:16.181Z",
+  "started": "2026-12-26T08:35:14.482Z",
   "problems": [],
-  "controls": 4314,
-  "finished": "2026-12-25T22:57:25.775Z"
+  "controls": 4372,
+  "finished": "2026-12-26T08:35:25.125Z"
 }

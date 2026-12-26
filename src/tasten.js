@@ -14,6 +14,27 @@ export const presets = [
   ]
 ]
 export const direction = ['oben', 'rechts', 'unten', 'links']
+// From the hub, keep the one-handed swipe. On the rim, follow the arc across ±180°.
+export function dialMotion(x, y, radius) {
+  const distance = Math.hypot(x, y)
+  if (distance < radius * 0.55 || distance > radius * 1.15)
+    return (dx, dy) => 1.8 * (Math.abs(dx) > Math.abs(dy) ? dx : -dy)
+  let angle = 0,
+    a = x,
+    b = y
+  return (dx, dy) => {
+    const u = x + dx,
+      v = y + dy
+    if (Math.hypot(u, v) < radius * 0.24) {
+      a = b = angle = 0
+      return 0
+    }
+    if (a || b) angle += (Math.atan2(a * v - b * u, a * u + b * v) * 180) / Math.PI
+    a = u
+    b = v
+    return angle
+  }
+}
 export const commands = {
   actions: ['Vorlagen', 'Zap'],
   allow: ['Erlauben', 'CircleCheck'],
@@ -27,12 +48,18 @@ export const commands = {
   sync: ['Aktualisieren', 'RefreshCw']
 }
 export const defaults = ['actions', 'allow', 'reject', 'start', 'stop']
-export function settings(values) {
-  const keys = defaults.map((_, i) => values['key' + i])
+export function commandKeys(keys) {
   need(
-    new Set(keys).size === keys.length && keys.every((k) => Object.hasOwn(commands, k)),
+    Array.isArray(keys) &&
+      keys.length === defaults.length &&
+      new Set(keys).size === keys.length &&
+      keys.every((k) => typeof k === 'string' && Object.hasOwn(commands, k)),
     'Wähle für jede Taste eine andere Aktion.'
   )
+  return keys.slice()
+}
+export function settings(values) {
+  const keys = commandKeys(defaults.map((_, i) => values['key' + i]))
   const texts = presets.map((_, i) => {
     const name = clean(values['name' + i], 19),
       text = verifyText(values['text' + i], 4000).trim()

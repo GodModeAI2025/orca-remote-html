@@ -3,33 +3,42 @@ import { agentTitle } from './catalog.js'
 import { ic, key } from './ui.js'
 import { bank, code, commands, defaults, light, stateName, states } from './tasten.js'
 
+export function spring(node, from) {
+  if (node && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    node.animate([from, { translate: '0 0', scale: '1' }], {
+      duration: 230,
+      easing: 'cubic-bezier(.24,1.42,.39,1)'
+    })
+}
+
 export const legend = () =>
   `<div class="signals">${Object.entries(states)
     .map(([v, name]) => `<span><i class="led ${v}"></i>${name}</span>`)
     .join('')}</div>`
 
-export function keycap(agent, index, active, missing = false) {
+export function keycap(agent, index, active, missing = false, badge) {
   const title = agent ? agentTitle(agent) : missing ? 'Nicht verfügbar' : 'Belegen'
   const state = missing ? 'Getrennt' : stateName(agent)
   const led = agent ? light(agent) : 'free'
   return `<button type="button" class="keycap slot ${led}" data-do="pad-select"${key(index)}
    aria-pressed="${index === active}" title="${e(code(index) + ' · ' + title + ' · ' + state)}" aria-label="${e(code(index) + ' · ' + title + ' · ' + state)}">
-    <span class="capface"><span class="keyno">${code(index)}</span>${agent ? `<i class="core" aria-hidden="true">${{ ready: '–', working: '•••', waiting: '?', done: '✓', error: '!' }[led]}</i>` : ic(missing ? 'Unplug' : 'Plus', 20)}<span class="keyname" dir="auto">${e(title)}</span></span></button>`
+    <span class="capface"><span class="keyno">${code(index)}</span>${badge ? `<i class="key-badge">${ic(badge)}</i>` : ''}${agent ? `<i class="core" aria-hidden="true">${{ ready: '–', working: '•••', waiting: '?', done: '✓', error: '!' }[led]}</i>` : ic(missing ? 'Unplug' : 'Plus', 20)}<span class="keyname" dir="auto">${e(title)}</span></span></button>`
 }
-export function keypad(pad, entries = []) {
+export function keypad(pad, entries = [], editing = false) {
   const demo = !pad,
+    caps = pad?.layout?.caps ?? {},
     keys = pad?.keys ?? defaults,
     group = bank(pad?.selected ?? 0)
   const preview = ['done', 'waiting', 'working', 'ready', 'working', 'error']
-  const button = (action, label, cls, inside, k) =>
+  const button = (action, label, cls, inside, k, part = action.slice(4)) =>
     demo
       ? `<span class="${cls}">${inside}</span>`
-      : `<button type="button" class="${cls}" data-do="${action}" title="${e(label)}" aria-label="${e(label)}"${key(k)}>${inside}</button>`
+      : `<button type="button" class="${cls}" data-piece="${part}" data-tone="${caps[part]?.tone ?? 'plain'}" data-do="${action}" title="${e(label)}" aria-label="${e(label)}"${key(k)}>${inside}</button>`
   const slot = (i) => {
     if (demo)
       return `<span class="keycap slot ${preview[i]}"><span class="capface"><i class="core"></i></span></span>`
     const n = group * 6 + i
-    return `<span class="seat" id="seat-${i}">${keycap(entries[n], n, pad.selected, !!pad.slots[n] && !entries[n])}</span>`
+    return `<span class="seat" data-piece="s${i}" id="${editing ? 'edit-' : ''}seat-${i}">${keycap(entries[n], n, pad.selected, !!pad.slots[n] && !entries[n], caps['s' + i]?.icon)}</span>`
   }
   const action = (i) => {
     const [label, icon] = commands[keys[i]]
@@ -37,15 +46,16 @@ export function keypad(pad, entries = []) {
       'pad-command',
       label,
       'keycap function-key',
-      `<span class="capface">${ic(icon, 26)}${demo ? '' : '<span>' + e(label) + '</span>'}</span>`,
-      keys[i]
+      `<span class="capface">${ic(caps['k' + i]?.icon || icon, 26)}${demo ? '' : '<span>' + e(label) + '</span>'}</span>`,
+      keys[i],
+      'k' + i
     )
   }
   const microphone = button(
     'pad-mic',
     'Diktat',
     'keycap space-key function-key',
-    `<span class="capface">${ic('Mic', 26)}${demo ? '' : '<span>Diktat</span>'}</span>`
+    `<span class="capface">${ic(caps.mic?.icon || 'Mic', 26)}${demo ? '' : '<span>Diktat</span>'}</span>`
   )
   return `<span class="acrylic">
     <span class="plate"><i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>

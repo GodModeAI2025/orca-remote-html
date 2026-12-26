@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
+  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
   "checks": [
     {
       "title": "Kein Seitenüberlauf · Start",
@@ -282,7 +282,7 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T22:57:51.515Z",
+  "started": "2026-12-26T08:35:53.493Z",
   "accessibility": [
     {
       "name": "Start",
@@ -425,5 +425,5 @@
       "opaque": true
     }
   ],
-  "finished": "2026-12-25T22:58:14.594Z"
+  "finished": "2026-12-26T08:36:19.476Z"
 }

@@ -74,7 +74,9 @@ const cssText =
   '\n' +
   (await load('src/style.css')) +
   '\n' +
-  (await load('src/pad.css'))
+  (await load('src/pad.css')) +
+  '\n' +
+  (await load('src/layout.css'))
 const style = (
   await transform(cssText, {
     loader: 'css',

@@ -24,6 +24,7 @@ import {
   code,
   commands,
   defaults,
+  dialMotion,
   direction,
   effortLabel,
   levels,
@@ -35,49 +36,83 @@ import {
   settings,
   stateName
 } from './tasten.js'
-import { keypad, keycap, legend } from './pad.js'
+import { keypad, keycap, legend, spring } from './pad.js'
 import { dictate } from './dictate.js'
+import { arrange, positionKeys, restore } from './arrange.js'
 
 const name = (a) => [agentTitle(a), agentName(a.agent), clean(a.workspace)].filter(Boolean).join(' · ')
 const arrows = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft']
 const safely = (fn) => Promise.resolve().then(fn).catch(displayError)
 
 function controls(ctx, stick, knob, insert, turn) {
+  const grid = knob.closest('.key-grid')
+  grid.addEventListener('click', (ev) => {
+    const id = ev.target.closest('[data-piece]')?.dataset.piece
+    if (!id) return
+    // Chat and bank changes rebuild the keyboard before the next paint.
+    requestAnimationFrame(() => {
+      const cell = $('.key-grid [data-piece="' + id + '"]', ctx.root)
+      if (!cell) return
+      const face = $('.capface,.bank-disk,.knob,.cap-stick', cell)
+      const depth = Math.max(2, Math.min(7, cell.clientHeight * 0.045))
+      spring(face, { translate: '0 ' + depth + 'px', scale: '0.966' })
+    })
+  })
   function drag(target, isStick) {
     let start,
       dragged = false
     const reset = () => {
       start = null
+      target.classList.remove('tracking')
       target.style.removeProperty('--x')
       target.style.removeProperty('--y')
+      target.style.removeProperty('--turn')
     }
     target.addEventListener('pointerdown', (ev) => {
-      if (!ev.isPrimary || ev.button !== 0 || start) return
+      if (!ev.isPrimary || ev.button !== 0 || start || target.disabled) return
       dragged = false
-      start = { id: ev.pointerId, x: ev.clientX, y: ev.clientY }
+      const { left, top, width, height } = target.getBoundingClientRect()
+      const radius = Math.min(width, height) / 2
+      const x = ev.clientX,
+        y = ev.clientY
+      start = { id: ev.pointerId, x, y, radius }
+      if (!isStick) start.sweep = dialMotion(x - left - width / 2, y - top - height / 2, radius)
       target.setPointerCapture(ev.pointerId)
     })
-    target.addEventListener('pointermove', (ev) => {
-      if (ev.pointerId !== start?.id) return
+    function move(ev) {
       const x = ev.clientX - start.x,
         y = ev.clientY - start.y
-      if (Math.hypot(x, y) > 8) dragged = true
-      if (!isStick) return
-      const r = Math.max(1, Math.hypot(x, y) / 12)
-      target.style.setProperty('--x', x / r + 'px')
-      target.style.setProperty('--y', y / r + 'px')
+      const distance = Math.hypot(x, y)
+      if (distance > 8) dragged = true
+      if (dragged) target.classList.add('tracking')
+      if (!isStick) {
+        const angle = start.sweep(x, y)
+        target.style.setProperty('--turn', angle + 'deg')
+        return Math.abs(angle) >= 13 ? Math.sign(angle) : 0
+      }
+      const r = Math.max(12, start.radius * 0.36, distance)
+      target.style.setProperty('--x', x / r)
+      target.style.setProperty('--y', y / r)
+      if (Math.max(Math.abs(x), Math.abs(y)) < 14) return
+      return Math.abs(x) > Math.abs(y) ? (x > 0 ? 1 : 3) : y > 0 ? 2 : 0
+    }
+    target.addEventListener('pointermove', (ev) => {
+      if (ev.pointerId === start?.id) move(ev)
     })
     target.addEventListener('pointerup', (ev) => {
       if (ev.pointerId !== start?.id) return
-      const x = ev.clientX - start.x,
-        y = ev.clientY - start.y
+      const step = move(ev)
       reset()
-      if (!dragged || Math.max(Math.abs(x), Math.abs(y)) < 14) return
-      const i = Math.abs(x) > Math.abs(y) ? (x > 0 ? 1 : 3) : y > 0 ? 2 : 0
-      safely(() => (isStick ? insert(i) : turn(i < 2 ? 1 : -1)))
+      if (dragged && step !== undefined && (isStick || step))
+        safely(() => (isStick ? insert(step) : turn(step)))
     })
-    target.addEventListener('lostpointercapture', reset)
-    target.addEventListener('pointercancel', reset)
+    const cancel = (ev) => {
+      if (ev.pointerId !== start?.id) return
+      dragged = true
+      reset()
+    }
+    target.addEventListener('lostpointercapture', cancel)
+    target.addEventListener('pointercancel', cancel)
     target.addEventListener('click', (ev) => {
       if (dragged && ev.detail) {
         ev.preventDefault()
@@ -89,7 +124,10 @@ function controls(ctx, stick, knob, insert, turn) {
       const i = arrows.indexOf(ev.key)
       if (i < 0 || ev.ctrlKey || ev.altKey || ev.metaKey) return
       ev.preventDefault()
-      if (!ev.repeat) safely(() => (isStick ? insert(i) : turn(i < 2 ? 1 : -1)))
+      if (ev.repeat || start) return
+      if (isStick)
+        spring($('.cap-stick', stick), { translate: ['0 -14%', '14% 0', '0 14%', '-14% 0'][i] })
+      safely(() => (isStick ? insert(i) : turn(i < 2 ? 1 : -1)))
     })
   }
   drag(stick, true)
@@ -131,7 +169,7 @@ async function customize(ctx, pad) {
     title: 'Tasten anpassen',
     intro: ctx.peer.record.name,
     save: 'Übernehmen',
-    body: `<p>Diese Belegung gilt für die drei Ebenen dieses Rechners im aktuellen Tab.</p>
+    body: `<p>Diese Belegung gilt für die drei Ebenen dieses Rechners im aktuellen Tab. Um die fünf Befehle zu behalten, öffne danach „Layout“ und speichere deine Anordnung.</p>
    <div class="remap">${pad.keys
      .map((action, i) =>
        select(
@@ -161,12 +199,16 @@ async function customize(ctx, pad) {
   })
   if (!result || !ctx.live()) return
   Object.assign(pad, result)
-  return ctx.go({ view: 'deck' })
+  return true
 }
 
 export async function deck(ctx) {
   const { root, peer, model, on, live, go, data } = ctx
   const pad = (model.deck ??= makeDeck(data.hiddenSessions ? [] : data.agents))
+  if (!pad.layout) {
+    const warning = restore(pad)
+    if (warning) ctx.done(warning)
+  }
   let list = data.hiddenSessions ? [] : data.agents.filter(assignable)
   const entries = () => pad.slots.map((id) => (id ? list.find((x) => binding(x) === id) : null))
   const selected = pad.selected,
@@ -183,7 +225,7 @@ export async function deck(ctx) {
   const labels = pad.texts.map(([n], i) => direction[i] + ' · ' + n).join(' / ')
   root.innerHTML = `<div class="desk${pad.split ? '' : ' focus'}">
     <section class="keyboard" aria-label="Orca-Tasten">
-     <header class="pad-line"><h1>Tasten</h1><button type="button" class="selected-chat" data-do="pad-show"><span>${code(selected)}</span><strong dir="auto">${e(agent ? agentTitle(agent) : 'Chat wählen')}</strong>${ic('MessageCircle', 18)}</button><div class="tools">${ib('pad-help', 'Bedienung', 'Keyboard')}${ib('pad-setup', 'Tasten anpassen', 'SlidersHorizontal')}${ib('pad-fold', 'Tasten bildschirmfüllend', 'Grid2X2')}</div></header>
+     <header class="pad-line"><h1>Tasten</h1><button type="button" class="selected-chat" data-do="pad-show"><span>${code(selected)}</span><strong dir="auto">${e(agent ? agentTitle(agent) : 'Chat wählen')}</strong>${ic('MessageCircle', 18)}</button><div class="tools">${ib('pad-help', 'Bedienung', 'Keyboard')}${btn('pad-layout', 'Layout', 'LayoutGrid', 'text', undefined, 'aria-label="Layout bearbeiten" title="Layout bearbeiten · ' + e(pad.layout.name || 'Automatisch') + '"')}${ib('pad-setup', 'Tasten anpassen', 'SlidersHorizontal')}${ib('pad-fold', 'Tasten bildschirmfüllend', 'Grid2X2')}</div></header>
      <div class="hardware">${keypad(pad, entries())}</div>
      <div class="dial-line"><button type="button" data-do="pad-dial" id="dial-label"></button>${btn('pad-assign', 'Belegen', 'Pin', 'text', undefined, 'aria-label="Belegen" title="Chat auf Taste legen"')}</div>
      ${legend()}
@@ -196,6 +238,7 @@ export async function deck(ctx) {
      <div id="pad-reader"></div>
     </section>
   </div>`
+  positionKeys(ctx, pad.layout)
   const reader = $('#pad-reader', root),
     note = $('#pad-notice', root),
     dial = $('.encoder', root),
@@ -302,13 +345,23 @@ export async function deck(ctx) {
     return again(i)
   })
   on('pad-bank', () => again((first + 6) % pad.slots.length))
-  on('pad-setup', () => customize(ctx, pad))
+  const editKeys = async (result, button) => {
+    if (!(await result) || !live()) return
+    // Carry a pending effort through this redraw only. Never put it in a saved layout.
+    if (choice) pad.pendingLevel = { id, menu, choice }
+    await go({ view: 'deck' })
+    if (model.deck === pad && pad.selected === selected)
+      $('[data-do="' + button + '"]', root)?.focus({ preventScroll: true })
+  }
+  on('pad-setup', () => editKeys(customize(ctx, pad), 'pad-setup'))
+  on('pad-layout', () => editKeys(arrange(ctx, pad, entries()), 'pad-layout'))
   on('pad-help', () =>
     sheet({
       title: 'Dein Tastenfeld',
       intro: peer.record.name,
       body: `<p>Wähle einen Chat per Taste oder im Tastenfeld mit 1 bis 6. Tippe ein zweites Mal für den Verlauf. Mit dem Raster kehrst du zum großen Tastenfeld zurück. Der schwarze Knopf schaltet die Ebenen A, B und C mit je sechs Plätzen um.</p>
-      ${legend()}<h3>Drehrad</h3><p>Tippen, ziehen, scrollen oder bei Fokus die Pfeiltasten verwenden. Bietet das Modell Denkstufen an, wählst du eine für den Chat. Orca übernimmt sie beim Senden und kann sie beibehalten. Sonst wechselst du durch Drehen den Chat. Bei Bedarf fragst du die Modellliste durch Antippen ab.</p>
+      ${legend()}<h3>Layout</h3><p>Über „Layout“ verschiebst du die Tasten. Ziehe an der blauen Ecke für die Größe. „Kappe“ ändert das Symbol. Speichere unter einem Namen, um die Anordnung, die Kappen und die fünf Befehle in diesem Browser zu behalten. Über den Namen wechselst du das Layout.</p>
+      <h3>Drehrad</h3><p>Tippen, ziehen, scrollen oder bei Fokus die Pfeiltasten verwenden. Bietet das Modell Denkstufen an, wählst du eine für den Chat. Orca übernimmt sie beim Senden und kann sie beibehalten. Sonst wechselst du durch Drehen den Chat. Bei Bedarf fragst du die Modellliste durch Antippen ab.</p>
       <h3>Joystick</h3><p>Tippen öffnet alle Vorlagen. Ziehen oder eine Pfeiltaste fügt eine Vorlage als Entwurf ein.</p>
       <ul>${pad.texts.map(([n], i) => `<li>${direction[i]} · ${e(n)}</li>`).join('')}</ul>
       <h3>Befehlstasten</h3><p>${pad.keys.map((k) => e(commands[k][0])).join(' · ')}</p>
@@ -323,7 +376,10 @@ export async function deck(ctx) {
     const rows = entries()
     for (let i = first; i < first + 6; i++) {
       const a = rows[i]
-      patch($('#seat-' + (i % 6), root), keycap(a, i, selected, !!pad.slots[i] && !a))
+      patch(
+        $('#seat-' + (i % 6), root),
+        keycap(a, i, selected, !!pad.slots[i] && !a, pad.layout.caps['s' + (i % 6)]?.icon)
+      )
     }
     const a = rows[selected]
     patch(
@@ -420,6 +476,11 @@ export async function deck(ctx) {
     choice = null,
     running = null
   const canList = agent?.session && capable(peer, 'agent-session.send-options.v1')
+  if (canList && pad.pendingLevel?.id === id) {
+    menu = pad.pendingLevel.menu
+    choice = pad.pendingLevel.choice
+  }
+  delete pad.pendingLevel
   const chatKeys = root.querySelectorAll(
     '.key-grid :is([data-do=pad-mic],[data-do=pad-stick],[data-key=actions],[data-key=write],[data-key=allow],[data-key=reject],[data-key=stop])'
   )
@@ -597,7 +658,7 @@ export async function deck(ctx) {
       displayLevel()
     }
   }
-  if (canList) void readLevel()
+  if (canList && !choice) void readLevel()
   return chat(
     {
       ...ctx,

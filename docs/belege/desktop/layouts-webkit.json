@@ -1,0 +1,225 @@
+{
+  "name": "layouts",
+  "engine": "webkit",
+  "version": "27.2",
+  "viewport": {
+    "width": 1376,
+    "height": 896
+  },
+  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
+  "checks": [
+    {
+      "title": "Editor · alle 15 Tasten erreichbar []",
+      "ok": true
+    },
+    {
+      "title": "Zugänglichkeit · Layout",
+      "ok": true
+    },
+    {
+      "title": "Flaches Fenster mit großer Schrift · alle 15 Tasten erreichbar []",
+      "ok": true
+    },
+    {
+      "title": "Automatik ohne Überlappungen",
+      "ok": true
+    },
+    {
+      "title": "Editor löst keine Fernbefehle aus",
+      "ok": true
+    },
+    {
+      "title": "Zwei Chats tauschen ihre Position",
+      "ok": true
+    },
+    {
+      "title": "Schritt rückgängig",
+      "ok": true
+    },
+    {
+      "title": "An der Ecke frei in zwei Richtungen skaliert",
+      "ok": true
+    },
+    {
+      "title": "Frei zwischen Rasterpositionen verschoben",
+      "ok": true
+    },
+    {
+      "title": "Pfeile und Umschalt ändern Lage und Größe",
+      "ok": true
+    },
+    {
+      "title": "Zugänglichkeit · Maße",
+      "ok": true
+    },
+    {
+      "title": "Kleine Trefferflächen abgefangen",
+      "ok": true
+    },
+    {
+      "title": "Die Mitte einer 44-Pixel-Taste verschiebt sie, der Griff bleibt an der Ecke",
+      "ok": true
+    },
+    {
+      "title": "Alle 32 Symbolkappen verfügbar",
+      "ok": true
+    },
+    {
+      "title": "Zugänglichkeit · Tastenkappe",
+      "ok": true
+    },
+    {
+      "title": "Freie Anordnung · alle 15 Tasten erreichbar []",
+      "ok": true
+    },
+    {
+      "title": "Gedreht · alle 15 Tasten erreichbar []",
+      "ok": true
+    },
+    {
+      "title": "Rückkehr zur ersten Ausrichtung behält den Entwurf",
+      "ok": true
+    },
+    {
+      "title": "Beide Ausrichtungen und Befehle gespeichert",
+      "ok": true
+    },
+    {
+      "title": "Weder Chat noch Vorlage noch Verbindung im Layout",
+      "ok": true
+    },
+    {
+      "title": "Nach dem Speichern · alle 15 Tasten erreichbar []",
+      "ok": true
+    },
+    {
+      "title": "Nach dem Neuladen · alle 15 Tasten erreichbar []",
+      "ok": true
+    },
+    {
+      "title": "Tastenkappe nach Neustart",
+      "ok": true
+    },
+    {
+      "title": "Chatsymbol und Status bleiben getrennt",
+      "ok": true
+    },
+    {
+      "title": "Befehl wiederhergestellt, Lesemodus bleibt erhalten",
+      "ok": true
+    },
+    {
+      "title": "Befehl funktioniert mit neuer Kappe",
+      "ok": true
+    },
+    {
+      "title": "Ebene bleibt umschaltbar",
+      "ok": true
+    },
+    {
+      "title": "Beide überlappenden Tasten markiert",
+      "ok": true
+    },
+    {
+      "title": "Überlagerung verhindert Speichern",
+      "ok": true
+    },
+    {
+      "title": "Abbrechen bewahrt das gespeicherte Layout",
+      "ok": true
+    },
+    {
+      "title": "Zugänglichkeit · Profile",
+      "ok": true
+    },
+    {
+      "title": "Neuer Name speichert eine zweite Fassung",
+      "ok": true
+    },
+    {
+      "title": "Eigenes Layout aktiviert",
+      "ok": true
+    },
+    {
+      "title": "Gezielte Löschung lässt das andere Layout erhalten",
+      "ok": true
+    },
+    {
+      "title": "Weiße Symbole auf Graphit im Kasten",
+      "ok": true
+    },
+    {
+      "title": "Helle Beschriftung der Graphitkappe",
+      "ok": true
+    },
+    {
+      "title": "Paralleles Speichern erkennt den fremden Stand",
+      "ok": true
+    },
+    {
+      "title": "Kopie erhält beide Änderungen",
+      "ok": true
+    },
+    {
+      "title": "Layoutdatei ohne persönliche Inhalte",
+      "ok": true
+    },
+    {
+      "title": "Automatisches Raster wieder aktiv",
+      "ok": true
+    },
+    {
+      "title": "Fremdes Dateiformat abgewiesen",
+      "ok": true
+    },
+    {
+      "title": "Datei öffnet nur eine Vorschau",
+      "ok": true
+    },
+    {
+      "title": "Import überschreibt kein Layout",
+      "ok": true
+    },
+    {
+      "title": "Speicherfehler bleibt sichtbar",
+      "ok": true
+    },
+    {
+      "title": "Mit blockiertem Speicher bleibt die letzte Fassung erhalten",
+      "ok": true
+    },
+    {
+      "title": "Layoutbearbeitung ohne Netzverkehr",
+      "ok": true
+    },
+    {
+      "title": "Keine unerwarteten Konsolenfehler",
+      "ok": true
+    },
+    {
+      "title": "Lauf ohne Ausnahmen",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "started": "2026-12-26T08:35:07.957Z",
+  "audits": [
+    {
+      "name": "Layout",
+      "violations": []
+    },
+    {
+      "name": "Maße",
+      "violations": []
+    },
+    {
+      "name": "Tastenkappe",
+      "violations": []
+    },
+    {
+      "name": "Profile",
+      "violations": []
+    }
+  ],
+  "finished": "2026-12-26T08:35:13.218Z"
+}

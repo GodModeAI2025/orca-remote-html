@@ -6,7 +6,7 @@
     "width": 390,
     "height": 844
   },
-  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
+  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
   "checks": [
     {
       "title": "Keine Bearbeitung ohne Bestätigung",
@@ -117,6 +117,14 @@
       "ok": true
     },
     {
+      "title": "Vorgemerkte Stufe bleibt beim Layoutwechsel am selben Chat",
+      "ok": true
+    },
+    {
+      "title": "Stufe und Eingaben fehlen in der Layoutsicherung",
+      "ok": true
+    },
+    {
       "title": "Antwort auf TESTFREIGABE3",
       "ok": true
     },
@@ -198,6 +206,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T23:01:33.996Z",
-  "finished": "2026-12-25T23:02:45.598Z"
+  "started": "2026-12-26T08:40:07.270Z",
+  "finished": "2026-12-26T08:41:10.139Z"
 }

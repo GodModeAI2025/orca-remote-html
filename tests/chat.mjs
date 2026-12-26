@@ -132,6 +132,18 @@ try {
   await field('level').selectOption('high')
   await submit()
   await checkText('#dial-label', 'Hoch', 'Nächste Nachricht mit ausgewählter Stufe')
+  await click('pad-layout')
+  await click('save-layout')
+  await fill('layoutName', 'Studio')
+  await click('apply-panel')
+  await driver.dlg.waitFor({ state: 'hidden' })
+  await checkText('#dial-label', 'Hoch', 'Vorgemerkte Stufe bleibt beim Layoutwechsel am selben Chat')
+  check(
+    !/high|effort|TESTFREIGABE/.test(
+      await page.evaluate(() => localStorage.getItem('orcaRemote.layouts.1'))
+    ),
+    'Stufe und Eingaben fehlen in der Layoutsicherung'
+  )
   await ask('TESTFREIGABE3', 7)
   const changed = (await events()).find((x) => x.input === 'TESTFREIGABE3')
   check(changed.effort === 'high', 'Stufe hoch erreicht den lokalen Anbieter')

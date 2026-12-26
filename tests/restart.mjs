@@ -35,6 +35,17 @@ try {
   await open()
   const { data, check } = report
   await drive.pair(server.link, 'Station')
+  await drive.view('deck')
+  await drive.click('pad-layout')
+  await drive.click('cap')
+  await drive.loc('button[data-icon=Star]').click()
+  await drive.loc('button[data-tone=mint]').click()
+  await drive.click('apply-panel')
+  await drive.click('save-layout')
+  await drive.fill('layoutName', 'Werft')
+  await drive.click('apply-panel')
+  await drive.visible('main [data-piece=k0][data-tone=mint] .Star')
+  await drive.view('overview')
   await drive.pathTo(server.dir)
   await drive.click('update-work')
   await drive.fill('name', 'Anker')
@@ -59,6 +70,11 @@ try {
   )
   await drive.click('choose', drive.main)
   await drive.visible('main.deck .keyboard', 22000)
+  await drive.visible('main [data-piece=k0][data-tone=mint] .Star')
+  check(
+    (await drive.loc('main [data-do=pad-layout]').getAttribute('title')).includes('Werft'),
+    'Eigenes Layout und Kappe nach vollständigem Browserneustart wieder aktiv'
+  )
   await drive.view('overview')
   await drive.checkText('.summary', 'Anker', 'Wieder verbunden mit altem Geräteschlüssel', 24000)
   check(!(await drive.unlocked()), 'Steuerung nach Browserneustart gesperrt')

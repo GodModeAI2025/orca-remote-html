@@ -6,7 +6,7 @@
     "width": 1376,
     "height": 896
   },
-  "sha256": "2ecf677d15d1dc451907bea0caa048196be8e95c0ab6457e0e1bf0c445980fac",
+  "sha256": "71ca66f6fbbffa852f5f1933dea3c260bd87f9a98887bfbe30ff6cd455174060",
   "checks": [
     {
       "title": "Alle Tasten sind sofort im Lesemodus sichtbar",
@@ -41,7 +41,35 @@
       "ok": true
     },
     {
-      "title": "Finger wählt A5",
+      "title": "Ausgangsstellung des Drehrads",
+      "ok": true
+    },
+    {
+      "title": "Abgebrochene Drehung geht zurück, ohne Klick oder Stufenwechsel",
+      "ok": true
+    },
+    {
+      "title": "Die Markierung folgt dem Finger am Rand, die Stufe bleibt bis zum Loslassen bestehen",
+      "ok": true
+    },
+    {
+      "title": "Rechts am Rad nach unten gedreht bedeutet im Uhrzeigersinn",
+      "ok": true
+    },
+    {
+      "title": "Eine einzige Drehung, kein zusätzlicher Klick",
+      "ok": true
+    },
+    {
+      "title": "Beim Drücken sinkt die Kappe sichtbar ein",
+      "ok": true
+    },
+    {
+      "title": "Druck wählt A5",
+      "ok": true
+    },
+    {
+      "title": "Die Kappe kehrt nach dem Chatwechsel zurück",
       "ok": true
     },
     {
@@ -50,6 +78,14 @@
     },
     {
       "title": "Vorlagen öffnen",
+      "ok": true
+    },
+    {
+      "title": "Joystick bewegt und neigt sich nach rechts",
+      "ok": true
+    },
+    {
+      "title": "Joystick federt in die Mitte zurück",
       "ok": true
     },
     {
@@ -94,6 +130,22 @@
     },
     {
       "title": "Drehrad per Tastatur zurück",
+      "ok": true
+    },
+    {
+      "title": "Reduzierte Bewegung lässt die Markierung direkt einrasten",
+      "ok": true
+    },
+    {
+      "title": "Das Speichern des Layouts bewahrt die vorgemerkte Denkstufe",
+      "ok": true
+    },
+    {
+      "title": "Die Belegung ändert die vorgemerkte Stufe nicht",
+      "ok": true
+    },
+    {
+      "title": "Entwurf nach Änderung an Layout und Belegung erhalten",
       "ok": true
     },
     {
@@ -186,6 +238,6 @@
     }
   ],
   "errors": [],
-  "started": "2026-12-25T22:57:09.722Z",
-  "finished": "2026-12-25T22:57:15.376Z"
+  "started": "2026-12-26T08:34:59.446Z",
+  "finished": "2026-12-26T08:35:06.364Z"
 }

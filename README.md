@@ -23,6 +23,18 @@ Nach dem Verbinden nutzt die Tastatur den sichtbaren Bildschirm. Auf einem schma
 
 [Tasten und Chat im selben Fenster](docs/bilder/tasten-chat.png) · [Handy](docs/bilder/handy.png) · [Querformat](docs/bilder/querformat.png) · [Tablet](docs/bilder/tablet.png) · [Übersicht](docs/bilder/uebersicht.png) · [Bedienung](docs/ANLEITUNG.md#das-tastenfeld) · [Entwurf und Grenzen](docs/ARCHITEKTUR.md) · [Projektauftrag](PROMPT.md)
 
+## Eigene Tastatur zusammenstellen
+
+Öffne **Layout**, ziehe eine Taste an ihren Platz und ändere ihre Größe an der blauen Ecke. Ziehst du sie auf die Mitte einer anderen Taste, tauschen beide die Plätze. Das geht auch mit dem Drehrad, dem Joystick und dem Ebenenschalter. Die Vorschau löst keine Fernbefehle aus.
+
+Unter **Kappe** wählst du aus 32 Symbolen. Die Befehlstasten und das Mikrofon haben sieben Farben. Auf den Chattasten sitzt dein Symbol neben der Platznummer, damit das Licht weiterhin den Zustand anzeigt. Wie beim [Codex Micro](https://www.worklouder.cc/codex-micro) lassen sich die Kappen wechseln. Die Webversion zeichnet sie selbst.
+
+![Tastenkappen mit Symbolen und Farbauswahl](docs/bilder/kappen.png)
+
+**Speichern** merkt sich beide Ausrichtungen, Kappen und fünf Befehle unter einem Namen. Über den Namen oben links wechselst du das Layout. Ein neuer Name legt eine Kopie an. Für einen anderen Browser oder ein anderes Gerät gibt es **Als Datei sichern** und **Datei öffnen**. [Anleitung mit den Speichergrenzen](docs/ANLEITUNG.md#eigene-layouts)
+
+Beim Drücken sinken die Tasten ein. Das Drehrad folgt der Bewegung am Rand. Der Joystick neigt sich beim Ziehen und kehrt beim Loslassen in die Mitte zurück. Die Systemeinstellung für reduzierte Bewegung schaltet das Nachfedern aus.
+
 ## In drei Schritten verbinden
 
 1. Verbinde beide Geräte mit deinem Tailnet. Öffne am Zielrechner in den Orca-Einstellungen **Mobile** und zeige den QR-Code für die direkte Tailscale-Adresse.

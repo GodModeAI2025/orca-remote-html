@@ -25,7 +25,18 @@ const tests = await build({
     resolveDir: root,
     contents:
       "import './src/config.js'\n" +
-      ['support', 'catalog', 'pairing', 'remote', 'file-policy', 'task-policy', 'messages', 'tasten']
+      [
+        'support',
+        'catalog',
+        'pairing',
+        'remote',
+        'file-policy',
+        'task-policy',
+        'messages',
+        'tasten',
+        'layout',
+        'layout-store'
+      ]
         .map((m) => "export * from './src/" + m + ".js'")
         .join('\n')
   }
@@ -35,6 +46,19 @@ const ui = await import(
 )
 const key = Buffer.alloc(32, 14).toString('base64')
 const server = 'ws://100.64.10.17:6768'
+test('Drehrad folgt Wischrichtung und Kreisbogen auch über die Winkelgrenze', () => {
+  const swipe = ui.dialMotion(0, 0, 50)
+  assert.ok(swipe(0, -30) > 0 && swipe(-30, 0) < 0)
+  const arc = ui.dialMotion(0, -40, 50)
+  assert.equal(arc(40, 40), 90)
+  assert.equal(arc(0, 80), 180)
+  assert.equal(arc(-40, 40), 270)
+  assert.equal(arc(0, 0), 360)
+  assert.equal(arc(0, 40), 0)
+  const reverse = ui.dialMotion(-40, 0, 50)
+  assert.equal(reverse(40, 40), -90)
+  assert.ok(reverse(0, -3) > 0 && reverse(0, 3) < 0)
+})
 const code = (extra = {}) =>
   Buffer.from(
     JSON.stringify({
@@ -571,4 +595,137 @@ test('Makros bleiben Text und akzeptieren keine Zugangsdaten oder mehrfach beleg
     { text2: '🌱'.repeat(1500) }
   ])
     assert.throws(() => ui.settings({ ...values, ...changed }), ui.Notice)
+})
+
+const arrangement = () =>
+  Object.fromEntries(
+    ui.pieces.map((id, i) => [id, [(i % 5) * 2000, Math.floor(i / 5) * 3100, 1900, 3000]])
+  )
+test('Alle 15 Tasten bewegen sich frei, bleiben im Feld und tauschen auf Wunsch ihre Plätze', () => {
+  const boxes = arrangement()
+  assert.equal(Object.keys(boxes).length, 15)
+  assert.equal(ui.collisions(boxes).size, 0)
+  const free = ui.drop(boxes, 's0', [20, 31, 1512, 1480], [800, 770])
+  assert.deepEqual(free.s0, [20, 31, 1512, 1480])
+  const moved = ui.drop(free, 's0', [2400, 600, 1512, 1480], [3000, 1500])
+  assert.deepEqual(moved.s1, free.s0)
+  assert.deepEqual(moved.s0, boxes.s1)
+  assert.equal(ui.collisions(moved).size, 0)
+  assert.deepEqual(ui.adjust([-30, 9999, 20, 2], 1000, 500), [0, 9120, 440, 880])
+  assert.deepEqual(ui.adjust([1400, 3000, 10000, 9200], 1000, 500, true), [1400, 3000, 8600, 7000])
+  assert.deepEqual(boxes.s0, [0, 0, 1900, 3000])
+})
+test('Nur Anordnungen, Kappen, Namen und erlaubte Befehle gelangen ins Layout', () => {
+  const base = {
+    name: 'Mobil',
+    keys: ui.defaults,
+    caps: { k0: { icon: 'Brain', tone: 'ice' } },
+    hoch: arrangement()
+  }
+  const privateData = { deviceToken: 'privat', slots: ['privat'], texts: ['privat'], draft: 'privat' }
+  assert.deepEqual(
+    ui.validateLayout({ ...base, ...privateData, caps: { k0: { ...base.caps.k0, ...privateData } } }),
+    base
+  )
+  assert.equal(Object.keys(ui.symbols).length, 32)
+  for (const bad of [
+    { name: '' },
+    { name: 'orca://pair?code=test' },
+    { name: 'a'.repeat(41) },
+    { keys: ['__proto__', ...ui.defaults.slice(1)] },
+    { keys: Array(5).fill('start') },
+    { caps: { k0: { icon: 'constructor', tone: 'plain' } } },
+    { caps: { s0: { icon: 'Eye', tone: 'mint' } } },
+    { caps: { bank: { icon: 'Eye', tone: 'plain' } } },
+    { caps: { k0: { icon: 'Bot', tone: '" onload=1' } } },
+    { hoch: {} },
+    ...[
+      [0, 0, -1, 50],
+      [10000, 0, 50, 5],
+      [0, 0.4, 10, 10],
+      [0, 0, 0, 1],
+      [0, 1, 1, Infinity],
+      base.hoch.s1
+    ].map((s0) => ({ hoch: { ...base.hoch, s0 } }))
+  ])
+    assert.throws(() => ui.validateLayout({ ...base, ...bad }), ui.Notice)
+})
+test('Layoutkonflikte erhalten den fremden Stand und lassen Platz für eine eigene Kopie', async () => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const values = new Map([['orcaRemote.devices.1', 'Geräte']])
+  const store = {
+    getItem: (k) => values.get(k) ?? null,
+    setItem: (k, v) => values.set(k, v),
+    removeItem: (k) => values.delete(k)
+  }
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: store })
+  try {
+    const a = ui.readLayouts(),
+      save = { ...ui.automatic(), name: 'Reise', quer: arrangement() }
+    const b = await ui.writeLayouts(a, { save }, () => true)
+    assert.deepEqual(ui.selectedLayout(b), save)
+    assert.equal(b.revision, 1)
+    await assert.rejects(
+      ui.writeLayouts(a, { save, replace: 'Reise' }, () => true),
+      /anderen Tab/
+    )
+    await assert.rejects(
+      ui.writeLayouts(b, { remove: 'Reise' }, () => false),
+      /geschlossen/
+    )
+    const c = await ui.writeLayouts(a, { save: { ...save, name: 'Andere' } }, () => true)
+    assert.deepEqual(
+      c.items.map((x) => x.name),
+      ['Reise', 'Andere']
+    )
+    await assert.rejects(
+      ui.writeLayouts(c, { save: { ...save, name: 'reise' } }, () => true),
+      /vergeben/
+    )
+    await assert.rejects(
+      ui.writeLayouts(b, { remove: 'Reise' }, () => true),
+      /anderen Tab/
+    )
+    const d = await ui.writeLayouts(c, { remove: 'Andere' }, () => true)
+    assert.equal(ui.selectedLayout(d).name, '')
+    assert.equal(d.items.length, 1)
+    store.setItem('orcaRemote.layouts.1', '{')
+    const bad = ui.readLayouts()
+    assert.match(bad.error, /beschädigt/)
+    await assert.rejects(
+      ui.writeLayouts(bad, { save }, () => true),
+      /beschädigt/
+    )
+    assert.equal(store.getItem('orcaRemote.layouts.1'), '{')
+    assert.equal((await ui.writeLayouts(bad, { reset: true }, () => true)).items.length, 0)
+    assert.equal(store.getItem('orcaRemote.devices.1'), 'Geräte')
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor)
+    else delete globalThis.localStorage
+  }
+})
+
+test('Layoutdateien behalten nur das geprüfte Schema und werden vor dem Lesen begrenzt', async () => {
+  const x = {
+    name: 'Atelier',
+    keys: ui.defaults,
+    caps: { s0: { icon: 'Star', tone: 'plain' } },
+    quer: arrangement()
+  }
+  const file = ui.layoutFile({ ...x, deviceToken: 'privat' })
+  assert.deepEqual(await ui.readLayoutFile(file), x)
+  await assert.rejects(ui.readLayoutFile({ size: 16385, text: () => assert.fail('zu groß') }), /16 KiB/)
+  const original = JSON.parse(await file.text())
+  for (const content of [
+    null,
+    {},
+    [],
+    { ...original, format: 'fremd' },
+    { ...original, token: 'aus' },
+    { ...original, layout: { ...x, keys: ['start'] } },
+    { ...original, layout: { ...x, deviceToken: 'aus' } },
+    { ...original, layout: { ...x, caps: { s0: { ...x.caps.s0, code: 'aus' } } } }
+  ]) {
+    await assert.rejects(ui.readLayoutFile(new Blob([JSON.stringify(content)])), ui.Notice)
+  }
 })
